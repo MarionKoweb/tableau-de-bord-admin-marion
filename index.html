@@ -848,24 +848,57 @@
 #b .tdadd select{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:14px 'Karla';color:var(--ink);background:#fff}
 .chobjin{grid-column:1/-1;display:flex;align-items:center;gap:8px;font:600 13px 'Karla',sans-serif;color:#5E6F70}.chobjin input{width:110px;border:1px solid #D7DEDC;border-radius:9px;padding:7px 9px;font:600 14px 'Karla',sans-serif;color:#121A1C}
 #b .objw{grid-template-columns:auto auto 1fr}
+#b .resume[hidden],#b .pn[hidden]{display:none!important}
+#b .kowi[hidden]{display:none!important}
+#hd{--ink:#121A1C;--muted:#5E6F70;--line:#D7DEDC;--soft:#E6EBEA;--accent:#6566D6;--shadow:0 1px 2px rgba(18,26,28,.05),0 12px 28px -18px rgba(18,26,28,.35);font-family:'Karla',sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px 20px;position:relative;max-width:1280px;margin:0 auto 14px;box-sizing:border-box}
+#hd .mast{text-align:center}
+#hd .clk{display:inline-flex;gap:6px;align-items:center;background:#F3F0FF;border-radius:999px;padding:5px 12px;font:600 13px 'Karla';color:#4B2A86;margin-bottom:10px}
+#hd .clk span::first-letter{text-transform:uppercase}
+#hd .tb{font:600 26px/1.2 'Poppins';margin:0 0 6px}
+#hd .lede{color:var(--muted);font-size:15px;margin:0 auto;max-width:52ch}
+#hd .puces{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 20px}
+#hd .puce{border:1px solid var(--line);background:#fff;color:var(--muted);font:600 14px/1 'Karla';padding:10px 14px;border-radius:999px}
+#hd .puce.on{background:var(--accent);color:#fff;border-color:transparent}
+#hd .tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#hd .pn .tbl{flex:1}
+#hd .puce.ad{background:#121A1C;color:#fff;border-color:#121A1C;position:relative}
+#hd .cnt{position:absolute;top:-7px;right:-7px;background:#E24B4A;color:#fff;font:700 10.5px 'Karla';border-radius:999px;padding:2px 6px;border:2px solid #fff}
+#hd .srch{max-width:520px;margin:14px auto 0;border:1px solid var(--line);border-radius:999px;padding:11px 16px;display:flex;gap:10px;font-size:14px;color:#9AA5A6;text-align:left}
+#hd .klogo{height:74px;display:block;margin:0 auto 10px}
+#hd .env{position:absolute;top:18px;right:20px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;background:#fff;box-shadow:var(--shadow)}
+#hd .env .cnt{top:-6px;right:-6px}
+#hd .puce{cursor:pointer}
+#hd .env{background:#FC7220!important;border-color:#FC7220!important;width:56px!important;height:56px!important;font-size:26px!important;border-radius:16px!important;animation:shake 3.5s ease-in-out infinite}
+#hd .env .evc{background:#6926F1;font-size:12.5px;padding:3px 8px;top:-8px;right:-8px}
+#hd .srch{position:relative;align-items:center}
+#hd .srch .sq{flex:1;border:0;outline:0;font:14px 'Karla';color:var(--ink);background:transparent}
+#hd .sres{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;text-align:left}
+#hd .sres[hidden]{display:none}
+#hd .sr{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:9px;cursor:pointer;color:var(--ink);font-size:14px}
+#hd .sr:hover{background:#F3F0FF}
+#hd .sr small{color:var(--muted);font-weight:700;font-size:12px}
+#hd .sr.none{cursor:default;color:var(--muted)}
+#hd .puces{margin:18px 0 0}
+#b>.puces,#i .mast,#i .puces,#e .mast,#e .puces,#o .mast,#o .puces,.navx{display:none!important}
 </style></head><body>
 <div id="app">
 <aside id="side"><div id="sideL"></div><div id="sideF"><div class="sh sec2"><div class="st">Mes chiffres</div></div><div class="ls"><span class="lk prod chv" title="Mes ventes"><span class="ic emo" style="background:#3B6D11;color:#fff">💶</span><span class="nm">Mes ventes<small>Entrées et objectif du mois</small></span></span><span class="lk prod chc" title="Mes charges"><span class="ic emo" style="background:#A32D2D;color:#fff">🧾</span><span class="nm">Mes charges<small>Sorties et prélèvements</small></span></span></div><div class="sh sec2"><div class="st">Ma newsletter</div></div><div class="ls"><span class="lk prod nlrow" title="Préparer ma newsletter"><span class="ic emo" style="background:#3D2B1A;color:#fff">☕</span><span class="nm">Le coin café<small>Préparer mes éditions</small></span></span></div><div class="sh sec2"><div class="st">Ma création de contenu</div></div><div class="ls cc"><span class="lk prod rcrow" title="Mes contenus publiés"><span class="ic emo" style="background:#3B6D11;color:#fff">♻️</span><span class="nm">Mes contenus publiés<small>À recycler</small></span></span></div><div class="sh sec2"><div class="st">Mes formations</div></div><div class="ls prods"><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#99C7CA;color:#1E4E52">🤓</span><span class="nm">L'Audit clarté<small></small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#ED7777;color:#fff">😎</span><span class="nm">La trilogie qui convertit<small></small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#8A57F4;color:#fff">😍</span><span class="nm">Freebie Irrésistible<small>+ Le testeur de freebie</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#1296AE;color:#fff">📧</span><span class="nm">Connexion Authentique<small>+ Le testeur d'e-mails</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#FC7220;color:#fff">🧲</span><span class="nm">Page Magnétique<small>+ Le bâtisseur de structure</small></span></span></div><div class="sh sec2"><div class="st">Mes outils</div></div><div class="ls prods"><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#96730A;color:#fff">🔮</span><span class="nm">Copywriting Envoûtant<small>Les textes de tes pages</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#E7CFFA;color:#4B2A86">🤖</span><span class="nm">Bibliothèque IA<small>Des blocs prêts à coller</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#7D7EE1;color:#fff">🚀</span><span class="nm">Templates Express<small>Les templates Système.io</small></span></span></div></div></aside>
 <div id="main">
+<header id="hd"><span class="env" id="a_env" role="button">✉️<span class="cnt evc">3</span></span><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><div><div class="clk">🕰️ <span id="a_clk"></span></div></div><div class="tb" id="a_salut">Bonjour Marion ✨</div><p class="lede">Contente de te revoir ! Qu'est-ce qu'on fait aujourd'hui ?</p><div class="srch"><span>🔍</span><span class="ph">Rechercher partout : offres, pages, blocs, ressources…</span></div></div>
+ <div class="puces"><span class="puce on" data-t="acc">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span><span class="puce ad" data-t="adm">✦ Admin<span class="cnt">3</span></span></div></header>
 <section class="view" id="v-acc" hidden><div id="b">
- <span class="env" id="a_env" role="button">✉️<span class="cnt evc">3</span></span><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><div><div class="clk">🕰️ <span id="a_clk"></span></div></div><div class="tb" id="a_salut">Bonjour Marion ✨</div><p class="lede">Contente de te revoir ! Qu'est-ce qu'on fait aujourd'hui ?</p><div class="srch"><span>🔍</span><span class="ph">Rechercher partout : offres, pages, blocs, ressources…</span></div></div>
- <div class="puces"><span class="puce on" data-t="acc">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span><span class="puce ad" data-t="adm">✦ Admin<span class="cnt">3</span></span></div>
+ 
  
  <div data-p="acc"><div class="duo3 one" hidden><div class="box" id="ech_box"></div></div><div class="box tdbox" id="todo_box"></div> <div class="ready"><span id="a_rk"></span><div class="tx"><b>Ta semaine est prête ✨</b><br>Kowi t'a préparé 3 astuces, la newsletter #7 et 2 nouveautés. Il ne reste qu'à choisir et valider.</div><span class="btn" style="background:#7D7EE1;color:#fff">Je choisis →</span></div>
  <div class="h">📊 Mes ventes</div><div class="objw" id="obj_box"></div>
  <div class="ventes"><div class="kpi k4"><div class="k"><span>Clientes au total</span><b>312</b><i>+9 ce mois-ci</i></div><div class="k"><span>Ventes aujourd'hui</span><b>6</b><i>+2 vs hier</i></div><div class="k"><span>Chiffre du jour</span><b>214 €</b><i>+38 %</i></div><div class="k"><span>Ce mois-ci</span><b>1 870 €</b><i style="color:var(--muted)">objectif 3 000 €</i></div></div>
  <div class="vl"><div class="box2"><div class="bt">Les 7 derniers jours</div><svg viewBox="0 0 360 150" id="a_ch"></svg></div><div class="box2"><div class="bt">Par produit · ce mois-ci</div><div id="a_pp"></div></div></div><p class="exn">Chiffres d'exemple</p></div>
- <div class="h">Reprendre où tu en étais</div>
- <div class="resume" id="a_rs"><div class="tx"><b>Copywriting · Page de vente « Freebie »</b><br>4 sections validées sur 12<div class="bar"><i></i></div></div><span class="btn" style="background:#96730A">Reprendre</span></div>
+ <div class="h" hidden>Reprendre où tu en étais</div>
+ <div class="resume" id="a_rs" hidden><div class="tx"><b>Copywriting · Page de vente « Freebie »</b><br>4 sections validées sur 12<div class="bar"><i></i></div></div><span class="btn" style="background:#96730A">Reprendre</span></div>
 
 
- <div class="h">Mon travail en cours</div>
- <div class="pn"><div><div class="sub">🔍 Ce que Kowi a repéré</div><div class="alerts">
+ <div class="h" hidden>Mon travail en cours</div>
+ <div class="pn" hidden><div><div class="sub">🔍 Ce que Kowi a repéré</div><div class="alerts">
   <div class="al"><span class="ic">💬</span><div class="tx">Ta page de vente n'a pas encore de témoignages<small>Avec 5 avis, la probabilité d'achat grimpe nettement.</small></div><span class="lnk">Ajouter →</span></div>
   <div class="al"><span class="ic">🔍</span><div class="tx">Ta page de paiement est visible sur Google<small>Pense à la masquer des moteurs de recherche.</small></div><span class="lnk">Corriger →</span></div>
  </div></div><div><div class="sub">📄 Mes pages</div><div class="tbl"><table>
@@ -917,11 +950,11 @@
   <p class="exn">Chiffres d'exemple</p>
  </div>
 </div>
- <div class="kowi" id="a_kw">Parler à Kowi</div>
+ <div class="kowi" id="a_kw" hidden>Parler à Kowi</div>
 </div></section>
 <section class="view" id="v-rs" hidden><div id="r">
 <div class="navx"><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div></div><h3>Mes ressources</h3><p class="sub">Toutes les annexes de tes formations, au même endroit.</p>
-<div class="srch"><span>🔍</span><input id="rs_q" placeholder="Cherche une ressource : « CTA », « cible », « e-mail »…"></div>
+<div class="srch" style="display:none"><span>🔍</span><input id="rs_q" placeholder="Cherche une ressource : « CTA », « cible », « e-mail »…"></div>
 <div class="flt"><span class="fc on" data-f="all" data-c="#6566D6" style="background:#6566D6">Toutes</span><span class="fc" data-f="fi" data-c="#8A57F4"><i style="background:#8A57F4"></i>Freebie Irrésistible</span><span class="fc" data-f="ea" data-c="#1296AE"><i style="background:#1296AE"></i>Connexion Authentique</span><span class="fc" data-f="pm" data-c="#FC7220"><i style="background:#FC7220"></i>Page Magnétique</span></div>
 <div class="grid" id="rs_g"><div class="cd" style="--c:#8A57F4" data-f="fi" data-k="la formule cœur de cible tu ne peux pas résoudre un problème que tu ne comprends pas. cette annexe t'aide à entrer dans la tête de ta cible en 3 étapes : qui elle est et ce qu'elle veut vraiment, ses 3 plus grosses douleurs (et ce qui la bloque, à l'intérieur comme à l'extérieur), puis les questions à lui poser pour récolter ses vrais mots. cible douleur interview"><div class="cv"><img src="res-01.webp" alt="Couverture : La formule cœur de cible"></div><div class="in"><span class="fo">Freebie Irrésistible · Annexe 1</span><h4>La formule cœur de cible</h4><p>Tu ne peux pas résoudre un problème que tu ne comprends pas. Cette annexe t'aide à <b>entrer dans la tête de ta cible</b> en 3 étapes : qui elle est et ce qu'elle veut vraiment, <b>ses 3 plus grosses douleurs</b> (et ce qui la bloque, à l'intérieur comme à l'extérieur), puis les questions à lui poser pour <b>récolter ses vrais mots</b>.</p><div><span class="tg">Utilisée par : Copywriting</span><span class="tg">Utilisée par : Mon entreprise</span></div><div class="ft"><span class="meta">PDF · 7 pages</span><div class="btns"><span class="btn gh">Télécharger</span><span class="btn">Ouvrir</span></div></div></div></div><div class="cd" style="--c:#8A57F4" data-f="fi" data-k="la liste freebies en panne d'idée pour ton cadeau ? pioche dans des dizaines d'exemples rangés par format : pdf et checklists, templates prêts à l'emploi, quiz et tests. pour chaque format, tu sais aussi quand le choisir et pourquoi il plaît. freebie idées format quiz template"><div class="cv"><img src="res-02.webp" alt="Couverture : La liste freebies"></div><div class="in"><span class="fo">Freebie Irrésistible · Annexe 2</span><h4>La liste freebies</h4><p>En panne d'idée pour ton cadeau ? Pioche dans <b>des dizaines d'exemples</b> rangés par format : PDF et checklists, templates prêts à l'emploi, quiz et tests. Pour chaque format, tu sais aussi <b>quand le choisir et pourquoi il plaît</b>.</p><div></div><div class="ft"><span class="meta">PDF · 6 pages</span><div class="btns"><span class="btn gh">Télécharger</span><span class="btn">Ouvrir</span></div></div></div></div><div class="cd" style="--c:#8A57F4" data-f="fi" data-k="l'atelier naming un bon nom fait retenir ton offre et donne envie. en 3 étapes : tu listes 15 mots-clés (résultat, émotion, format), tu les combines en 5 noms qui claquent, puis tu testes tes 3 préférés auprès de ta communauté. nom naming offre"><div class="cv"><img src="res-03.webp" alt="Couverture : L'atelier naming"></div><div class="in"><span class="fo">Freebie Irrésistible · Annexe 3</span><h4>L'atelier naming</h4><p>Un bon nom <b>fait retenir ton offre et donne envie</b>. En 3 étapes : tu listes <b>15 mots-clés</b> (résultat, émotion, format), tu les combines en 5 noms qui claquent, puis <b>tu testes tes 3 préférés</b> auprès de ta communauté.</p><div><span class="tg">Utilisée par : Mes offres</span></div><div class="ft"><span class="meta">PDF · 3 pages</span><div class="btns"><span class="btn gh">Télécharger</span><span class="btn">Ouvrir</span></div></div></div></div><div class="cd" style="--c:#8A57F4" data-f="fi" data-k="la méthode catchy les 3 piliers et les 8 ingrédients d'une page de capture qui attire l'attention : la cible, la douleur, le résultat, le format, le temps… avec des dizaines de modèles à compléter pour ta bannière, ton titre et ton sous-titre. capture titre sous-titre bannière"><div class="cv"><img src="res-04.webp" alt="Couverture : La méthode catchy"></div><div class="in"><span class="fo">Freebie Irrésistible · Annexe 4</span><h4>La méthode catchy</h4><p><b>Les 3 piliers et les 8 ingrédients</b> d'une page de capture qui attire l'attention : la cible, la douleur, le résultat, le format, le temps… Avec <b>des dizaines de modèles à compléter</b> pour ta bannière, ton titre et ton sous-titre.</p><div><span class="tg">Utilisée par : Copywriting</span></div><div class="ft"><span class="meta">PDF · 5 pages</span><div class="btns"><span class="btn gh">Télécharger</span><span class="btn">Ouvrir</span></div></div></div></div><div class="cd" style="--c:#8A57F4" data-f="fi" data-k="les cta qui cliquent fini les boutons « valider » ! des dizaines de boutons prêts à l'emploi, classés par angle : simples et directs, orientés bénéfice, urgence ou curiosité. pour ta page de capture comme pour ta page de remerciement. cta bouton call to action"><div class="cv"><img src="res-05.webp" alt="Couverture : Les CTA qui cliquent"></div><div class="in"><span class="fo">Freebie Irrésistible · Annexe 5</span><h4>Les CTA qui cliquent</h4><p>Fini les boutons « Valider » ! <b>Des dizaines de boutons prêts à l'emploi</b>, <b>classés par angle</b> : simples et directs, orientés bénéfice, urgence ou curiosité. Pour ta page de capture comme pour ta page de remerciement.</p><div><span class="tg">Utilisée par : Copywriting</span></div><div class="ft"><span class="meta">PDF · 6 pages</span><div class="btns"><span class="btn gh">Télécharger</span><span class="btn">Ouvrir</span></div></div></div></div><div class="cd" style="--c:#8A57F4" data-f="fi" data-k="les 6 conversions supplémentaires ta page de remerciement peut encore convertir. découvre sa structure idéale en 3 éléments : la confirmation, le rappel des spams, puis 6 actions supplémentaires pour atteindre tes objectifs secondaires. avec des phrases toutes prêtes pour chaque élément. remerciement conversion spam"><div class="cv"><img src="res-06.webp" alt="Couverture : Les 6 conversions supplémentaires"></div><div class="in"><span class="fo">Freebie Irrésistible · Annexe 6</span><h4>Les 6 conversions supplémentaires</h4><p>Ta page de remerciement <b>peut encore convertir</b>. Découvre sa structure idéale en 3 éléments : la confirmation, le rappel des spams, puis <b>6 actions supplémentaires</b> pour atteindre tes objectifs secondaires. Avec <b>des phrases toutes prêtes</b> pour chaque élément.</p><div><span class="tg">Utilisée par : Copywriting</span></div><div class="ft"><span class="meta">PDF · 7 pages</span><div class="btns"><span class="btn gh">Télécharger</span><span class="btn">Ouvrir</span></div></div></div></div><div class="cd" style="--c:#1296AE" data-f="ea" data-k="la campagne to take away une campagne d'e-mails clé en main pour transformer tes inscrites en clientes : le rôle de chaque e-mail, ce qu'il faut y mettre (objet, pré-header, aida, bouton), comment personnaliser ton visuel et quels chiffres suivre. email e-mail campagne objet"><div class="cv"><img src="res-07.webp" alt="Couverture : La campagne to take away"></div><div class="in"><span class="fo">Connexion Authentique · Annexe 7</span><h4>La campagne to take away</h4><p>Une campagne d'e-mails <b>clé en main</b> pour <b>transformer tes inscrites en clientes</b> : le rôle de chaque e-mail, ce qu'il faut y mettre (objet, pré-header, AIDA, bouton), comment personnaliser ton visuel et <b>quels chiffres suivre</b>.</p><div></div><div class="ft"><span class="meta">PDF · 6 pages</span><div class="btns"><span class="btn gh">Télécharger</span><span class="btn">Ouvrir</span></div></div></div></div></div><div class="none" id="rs_none">Aucune ressource ici pour l'instant.</div></div></section>
 <section class="view" id="v-id" hidden><div id="i">
@@ -1032,7 +1065,7 @@ document.querySelectorAll('#a_apps .card')[1].insertAdjacentHTML('afterbegin','<
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 5.4 3.2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="#7D7EE1"/></svg>';
 const S=[
 ["1 · Son identité","L'habillage de l'offre",[
- ["Le logo et les couleurs","",0,`<label class="drop" id="of_drop">+<input type="file" accept="image/*" id="of_lf" hidden></label><span style="font-size:13px;color:var(--muted)">Le logo de l'offre<br><small>PNG avec fond transparent, idéalement</small></span><span class="tg" id="of_tg">Utiliser les couleurs de Mon identité<i></i></span><div class="cols" id="of_cols"><div class="sw"><label>Principale</label><input type="color" id="of_c1" value="#8A57F4"></div><div class="sw"><label>Secondaire</label><input type="color" id="of_c2" value="#EFE8FE"></div><div class="sw"><label>Boutons</label><input type="color" id="of_c3" value="#8A57F4"></div><div class="mini" id="of_mn"><b id="of_mt">Freebie</b><span id="of_mb">Je m'inscris</span></div></div>`,
+ ["Le logo et les couleurs","",0,`<label class="drop" id="of_drop">+<input type="file" accept="image/*" id="of_lf" hidden></label><span style="font-size:13px;color:var(--muted)">Le logo de l'offre<br><small>PNG avec fond transparent, idéalement</small></span><span class="tg" id="of_tg">Utiliser les couleurs de Mon identité<i></i></span><div class="cols" id="of_cols"><div class="sw"><label>Principale</label><input type="color" id="of_c1" value="#8A57F4"></div><div class="sw"><label>Secondaire</label><input type="color" id="of_c2" value="#EFE8FE"></div><div class="sw"><label>Boutons</label><input type="color" id="of_c3" value="#8A57F4"></div><div class="mini" id="of_mn" style="display:none"><b id="of_mt">Freebie</b><span id="of_mb">Je m'inscris</span></div></div>`,
  "Si ton offre a son propre logo et ses propres couleurs, ajoute-les ici : ses pages et ses maquettes s'habilleront avec. Sinon, active l'interrupteur.","Freebie Irrésistible en violet, Connexion Authentique en vert canard."]]],
 ["2 · Le hero","Le haut de ta page : ce qu'on voit en premier",[
  ["Les infos","",1,`<div class="f">Type<input class="in" value="Formation en ligne"></div><div class="f">Durée ou format<input class="in" value="Vidéos + 7 annexes"></div><div class="f">Lien de la page de vente<input class="in" placeholder="https://…"></div>`,
@@ -1520,7 +1553,7 @@ function rTabs(){
   OF.forEach(function(o,i){var c=couleur(o.n),on=o.n===cur,tx=clair(c)?'#121A1C':'#fff';h+='<div class="of plein'+(on?' on':'')+'" data-of="'+i+'" style="background:'+c+';border-color:'+c+';color:'+tx+(on?';box-shadow:0 0 0 3px #fff,0 0 0 5px '+c:'')+'"><b style="color:'+tx+'">'+esc(o.n)+'</b><small style="color:'+tx+'">'+esc(o.t||'Offre')+'</small></div>'});
   h+='<div class="of add" id="o_addof">+ Ajouter une offre</div>';
   box.innerHTML=h;
-  box.querySelectorAll('[data-of]').forEach(function(d){d.onclick=function(){switchTo(OF[+d.dataset.of].n)}});
+  box.querySelectorAll('[data-of]').forEach(function(d){d.onclick=function(){switchTo(OF[+d.dataset.of].n)};d.draggable=true;d.style.cursor='grab';d.ondragstart=function(e){e.dataTransfer.setData('text/plain',d.dataset.of);e.dataTransfer.effectAllowed='move';d.style.opacity='.5'};d.ondragend=function(){d.style.opacity=''};d.ondragover=function(e){e.preventDefault();d.style.outline='2px dashed #6566D6';d.style.outlineOffset='3px'};d.ondragleave=function(){d.style.outline=''};d.ondrop=function(e){e.preventDefault();d.style.outline='';var a=+e.dataTransfer.getData('text/plain'),b=+d.dataset.of;if(isNaN(a)||a===b)return;var m=OF.splice(a,1)[0];OF.splice(b,0,m);save();rOffer()}});
   $('o_addof').onclick=newOffer;
 }
 function switchTo(name){
@@ -1703,7 +1736,7 @@ function rSummary(){
 /* ================= ACCUEIL ================= */
 (function(){
   /* recherche */
-  var s=document.querySelector('#b .srch');
+  var s=document.querySelector('#hd .srch');
   if(s){
     s.innerHTML='<span>🔍</span><input class="ns sq" placeholder="Rechercher partout : offres, pages, blocs, ressources…"><div class="sres" hidden></div>';
     var q=s.querySelector('.sq'),r=s.querySelector('.sres');
@@ -1796,6 +1829,7 @@ function rLinks(){
 }
 function applique(){
   rows.forEach(function(r){
+    if(r.dataset.fm)return;
     var n=r.querySelector('.nm').firstChild.textContent,u=(L[n]||'').trim();
     if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
     r.classList.toggle('vide',!u);r.title=u?'Ouvrir '+n:'Ajoute le lien dans Paramètres';
@@ -2325,4 +2359,104 @@ function render(){
 render();
 document.querySelectorAll('.puce').forEach(function(p){p.addEventListener('click',render)});
 })();
-</script></body></html>
+</script><script>
+(function(){
+/* Mes offres : code hexa à taper à côté de chaque couleur */
+  var ids=['of_c1','of_c2','of_c3'],T={};
+  function propre(v){v=(v||'').replace(/[\s;,]/g,'').replace(/^#+/,'');if(/^[0-9a-fA-F]{3}$/.test(v))v=v[0]+v[0]+v[1]+v[1]+v[2]+v[2];return /^[0-9a-fA-F]{6}$/.test(v)?'#'+v.toUpperCase():''}
+  function sync(){ids.forEach(function(id){var c=document.getElementById(id),t=T[id];if(c&&t&&document.activeElement!==t)t.value=c.value.toUpperCase()})}
+  ids.forEach(function(id){
+    var c=document.getElementById(id);if(!c)return;
+    var t=document.createElement('input');t.type='text';t.className='pal-hex ns';t.maxLength=9;t.spellcheck=false;t.autocomplete='off';t.placeholder='#______';
+    t.setAttribute('aria-label','Code de la couleur');t.style.marginLeft='6px';
+    c.insertAdjacentElement('afterend',t);T[id]=t;
+    c.addEventListener('input',sync);c.addEventListener('change',sync);
+    t.addEventListener('input',function(){var v=propre(t.value);if(!v)return;c.value=v;c.dispatchEvent(new Event('input',{bubbles:true}));c.dispatchEvent(new Event('change',{bubbles:true}))});
+    t.addEventListener('blur',function(){t.value=c.value.toUpperCase()});
+    t.addEventListener('keydown',function(e){if(e.key==='Enter')t.blur()});
+  });
+  if(window.KW){var f=KW.ofUp;KW.ofUp=function(){var r=f.apply(this,arguments);sync();return r}}
+  sync();setInterval(sync,800);
+})();
+</script>
+<script>
+(function(){
+/* Mes formations : une fiche simplifiée par formation (logo, nom, tarifs et pages de vente) */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var K='koweb-formations',F;try{F=JSON.parse(localStorage.getItem(K))}catch(e){}F=F||{};
+function save(){try{localStorage.setItem(K,JSON.stringify(F))}catch(e){}}
+function url(u){u=(u||'').trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;return u}
+function ouvreLien(u){u=url(u);if(!u)return;var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+var BASE=['Boutique','Membre','Publicité'];
+function fiche(n){var d=F[n];if(!d){d=F[n]={nom:n,logo:'',tarifs:BASE.map(function(l){return{l:l,p:'',u:''}})}}return d}
+var titres=[].slice.call(document.querySelectorAll('#sideF .sh')),box=null;
+titres.forEach(function(t){if(t.textContent.trim()==='Mes formations')box=t.nextElementSibling});
+if(!box)return;
+var rows=[].slice.call(box.querySelectorAll('.lk.prod'));
+var sec=document.createElement('section');sec.className='view';sec.id='v-fm';sec.hidden=true;
+sec.innerHTML='<div class="soon param"><h3 class="pt" id="fm_t"></h3><div id="fm_b"></div></div>';
+var p=$('v-param');p.parentNode.insertBefore(sec,p.nextSibling);
+var CUR=null,ROW=null;
+function rFiche(){
+  var n=CUR,d=fiche(n),ic=ROW.querySelector('.ic');
+  $('fm_t').textContent=n;
+  var h='<div class="pbox"><div class="pbt">Son identité</div><div class="fm-id">'
+   +'<label class="fm-logo" title="Ajouter le logo">'+(d.logo?'<img src="'+d.logo+'" alt="">':'<span class="fm-emo" style="'+esc(ic.getAttribute('style')||'')+'">'+esc(ic.textContent)+'</span><small>+ Logo</small>')+'<input type="file" accept="image/*" class="ns" id="fm_lf" hidden></label>'
+   +'<div class="fm-f">Nom<input class="in ns" id="fm_nom" value="'+esc(d.nom)+'"></div>'
+   +(d.logo?'<span class="fm-x" id="fm_lx">Retirer le logo</span>':'')
+   +'<span class="pbtn" id="fm_go">Ouvrir la formation ↗</span></div></div>';
+  h+='<div class="pbox"><div class="pbt">Tarifs et pages de vente</div><div class="fm-tab"><div class="fm-hd"><span>Tarif</span><span>Prix</span><span>Lien de la page de vente</span><span></span></div>';
+  d.tarifs.forEach(function(t,i){var fixe=i<BASE.length&&t.l===BASE[i];
+    h+='<div class="fm-r">'+(fixe?'<b>'+esc(t.l)+'</b>':'<input class="in ns" data-i="'+i+'" data-k="l" value="'+esc(t.l)+'" placeholder="Ex. : Lancement">')
+     +'<span class="fm-px"><input class="in ns" data-i="'+i+'" data-k="p" value="'+esc(t.p)+'" placeholder="0"><i>€</i></span>'
+     +'<input class="in ns" data-i="'+i+'" data-k="u" value="'+esc(t.u)+'" placeholder="https://…">'
+     +'<span class="fm-ac"><span class="fm-o'+(t.u?'':' off')+'" data-o="'+i+'" title="Ouvrir la page">↗</span>'+(fixe?'':'<span class="fm-del" data-d="'+i+'" title="Supprimer ce tarif">×</span>')+'</span></div>'});
+  h+='</div><span class="fm-add" id="fm_add">+ Ajouter un tarif</span></div>';
+  $('fm_b').innerHTML=h;
+  $('fm_nom').oninput=function(){d.nom=this.value;save()};
+  $('fm_b').querySelectorAll('[data-k]').forEach(function(x){x.oninput=function(){d.tarifs[+x.dataset.i][x.dataset.k]=x.value;save();if(x.dataset.k==='u'){var o=$('fm_b').querySelector('[data-o="'+x.dataset.i+'"]');o.classList.toggle('off',!x.value.trim())}}});
+  $('fm_b').querySelectorAll('[data-o]').forEach(function(x){x.onclick=function(){ouvreLien(d.tarifs[+x.dataset.o].u)}});
+  $('fm_b').querySelectorAll('[data-d]').forEach(function(x){x.onclick=function(){d.tarifs.splice(+x.dataset.d,1);save();rFiche()}});
+  $('fm_add').onclick=function(){d.tarifs.push({l:'',p:'',u:''});save();rFiche();var L=$('fm_b').querySelectorAll('[data-k="l"]');if(L.length)L[L.length-1].focus()};
+  var go=$('fm_go'),L={};try{L=JSON.parse(localStorage.getItem('koweb-prodlinks'))||{}}catch(e){}
+  var lien=(L[n]||'').trim();go.classList.toggle('off',!lien);go.title=lien?'':'Ajoute le lien de la formation dans Paramètres';
+  go.onclick=function(){if(lien)ouvreLien(lien);else{var g=$('gear');if(g)g.click()}};
+  var lx=$('fm_lx');if(lx)lx.onclick=function(){d.logo='';save();rFiche()};
+  $('fm_lf').onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var m=240,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);d.logo=c.toDataURL('image/png');save();rFiche()};im.src=rd.result};rd.readAsDataURL(f)};
+}
+rows.forEach(function(r){
+  r.dataset.fm='1';r.classList.remove('vide');r.title='Ouvrir la fiche';
+  r.onclick=function(){
+    CUR=r.querySelector('.nm').firstChild.textContent;ROW=r;
+    document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-fm'});
+    document.querySelectorAll('.puce,#gear,#sideF .lk').forEach(function(x){x.classList.remove('on')});
+    r.classList.add('on');r.title='Ouvrir la fiche';rFiche();window.scrollTo(0,0);
+  };
+});
+document.querySelectorAll('.puce,#gear,#sideF .lk').forEach(function(x){x.addEventListener('click',function(){if(rows.indexOf(x)<0)rows.forEach(function(r){r.classList.remove('on')})})});
+})();
+</script>
+<style>
+#v-fm .pt{margin-top:0}
+.param .fm-id{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.fm-logo{width:84px;height:84px;border:1px dashed #D7DEDC;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;overflow:hidden;background:#FAF9FF}
+.fm-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.fm-emo{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.fm-logo small{font:600 11.5px 'Karla',sans-serif;color:#5E6F70}
+.fm-f{display:flex;flex-direction:column;gap:4px;font:600 12.5px 'Karla',sans-serif;color:#5E6F70;flex:1;min-width:220px}
+.param .in{border:1px solid #D7DEDC;border-radius:9px;padding:9px 10px;font:14px 'Karla',sans-serif;color:#121A1C;box-sizing:border-box;width:100%}
+.fm-x{font:600 12.5px 'Karla',sans-serif;color:#A32D2D;cursor:pointer}
+.param .pbtn.off{opacity:.45}
+.fm-tab{display:flex;flex-direction:column;gap:8px}
+.fm-hd,.fm-r{display:grid;grid-template-columns:170px 130px 1fr 64px;gap:10px;align-items:center}
+.fm-hd span{font:600 12px 'Karla',sans-serif;color:#5E6F70;text-transform:uppercase;letter-spacing:.04em}
+.fm-r b{font:600 14px 'Poppins',sans-serif}
+.fm-px{position:relative}.fm-px i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;color:#5E6F70}.fm-px .in{padding-right:24px}
+.fm-ac{display:flex;gap:6px}
+.fm-o,.fm-del{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700}
+.fm-o{background:#6566D6;color:#fff}.fm-o.off{opacity:.3;pointer-events:none}
+.fm-del{border:1px solid #D7DEDC;color:#A32D2D}
+.fm-add{display:inline-block;margin-top:12px;font:600 13.5px 'Karla',sans-serif;color:#6566D6;cursor:pointer}
+</style>
+</body></html>
