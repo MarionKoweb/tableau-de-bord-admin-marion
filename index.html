@@ -785,15 +785,78 @@
 #annivpop p{margin:4px 0;color:#5E6F70;font-size:14.5px}#annivpop .apn{background:#F8F2FE;border-radius:10px;padding:8px 10px;color:#4B2A86}
 #annivpop .apok{display:inline-block;margin-top:16px;background:#6926F1;color:#fff;font:700 14px 'Karla',sans-serif;border-radius:999px;padding:11px 20px;cursor:pointer}
 .padd.pimp{background:#fff;border-style:solid;border-color:#D7DEDC;color:#121A1C}
+#side .lk.chv,#side .lk.chc{cursor:pointer}#side .lk.chv.on,#side .lk.chc.on{background:#F3F0FF}
+.chm{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.chm b{font:600 17px 'Poppins',sans-serif;min-width:170px;text-align:center;text-transform:capitalize}
+.chb{width:32px;height:32px;border-radius:9px;border:1px solid #D7DEDC;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;background:#fff}
+.chtoday{font:700 12.5px 'Karla',sans-serif;color:#6566D6;cursor:pointer}
+.chobj{border:1px solid #D7DEDC;border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center}
+.chobj .chl{display:block;font:700 12px 'Karla',sans-serif;color:#5E6F70}
+.chobj b{font:600 26px 'Poppins',sans-serif}.chobj .chs{color:#5E6F70}.chobj em{font:700 16px 'Karla',sans-serif;font-style:normal;color:#3B6D11}
+.chobj .objbar{grid-column:1/-1;height:10px;background:#E6EBEA;border-radius:99px;overflow:hidden}.chobj .objbar i{display:block;height:100%;background:linear-gradient(90deg,#6566D6,#3B6D11)}
+.chobj small{grid-column:1/-1;color:#5E6F70;font-size:12px}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.chk>div{border:1px solid #D7DEDC;border-radius:12px;padding:11px 13px}
+.chk span{display:block;font:700 11px 'Karla',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5E6F70}
+.chk b{display:block;font:600 21px 'Poppins',sans-serif;margin-top:3px}.chk small{color:#5E6F70;font-size:12px}
+.chk .neg,.chtab .neg{color:#A32D2D}.chk .pos,.chtab .pos{color:#3B6D11}
+.chform{border:1px solid #D7DEDC;border-radius:14px;padding:14px 16px;margin-bottom:14px;background:#FAFAFC}
+.chft{font:600 15px 'Poppins',sans-serif;margin-bottom:10px}
+.chrow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.chrow label{display:flex;flex-direction:column;gap:4px;font:600 12px 'Karla',sans-serif;color:#5E6F70;flex:1 1 140px}
+.chrow label.wide{flex:2 1 220px}
+.chrow input,.chrow select{border:1px solid #D7DEDC;border-radius:9px;padding:9px 10px;font:14px 'Karla',sans-serif;color:#121A1C;background:#fff}
+.chrow input.bad{border-color:#E24B4A}
+.chrow .chk2{flex-direction:row;align-items:center;gap:6px;flex:0 1 auto;padding-bottom:10px}
+.chadd{font:700 13.5px 'Karla',sans-serif;background:#6566D6;color:#fff;border-radius:9px;padding:11px 18px;cursor:pointer}
+.chh{display:block;margin-top:8px;color:#5E6F70;font-size:12px}
+.chtab{border:1px solid #D7DEDC;border-radius:14px;padding:14px 16px;margin-bottom:14px;overflow-x:auto}
+.chtab table{width:100%;border-collapse:collapse;font:13.5px 'Karla',sans-serif}
+.chtab th{text-align:left;font:700 11px 'Karla',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5E6F70;padding:8px 10px;border-bottom:1px solid #D7DEDC;background:#FAFAFC}
+.chtab td{padding:9px 10px;border-bottom:1px solid #E6EBEA}.chtab .r{text-align:right}
+.chtab tr.on td{background:#F3F0FF}.chtab tr.tot td{font-weight:700;background:#FAFAFC}
+.chtag{font:700 11px 'Karla',sans-serif;border-radius:999px;padding:2px 8px}.chtag.dig{background:#F3F0FF;color:#4B2A86}.chtag.pre{background:#E1F5EE;color:#085041}.chtag.rec{background:#E6F6FA;color:#0E6E85}
+.chdel{font:700 12px 'Karla',sans-serif;color:#A32D2D;cursor:pointer;white-space:nowrap}
+.chvide{color:#5E6F70;margin:0;font-size:13.5px}
+#b .chlink{font:700 12.5px 'Karla';color:var(--accent);cursor:pointer}
+#b .ech.renouv .ej{background:#E6F6FA;color:#0E6E85}
+#b .tdbox{margin-bottom:18px;box-shadow:var(--shadow)}
+#b .tdbox .bt{display:flex;align-items:center;gap:8px;text-transform:none}
+#b .tdc{margin-left:auto;font:700 12.5px 'Karla';color:var(--muted)}
+#b .tdbar{height:7px;background:var(--soft);border-radius:99px;overflow:hidden;margin-bottom:8px}#b .tdbar i{display:block;height:100%;background:#3B6D11}
+#b .td{display:flex;align-items:center;gap:12px;padding:8px 2px;border-top:1px solid var(--soft)}
+#b .td:first-child{border-top:0}
+#b .tdx{width:22px;height:22px;flex:none;border:2px solid #C3C4EE;border-radius:7px;display:flex;align-items:center;justify-content:center;font:800 13px 'Karla';color:#fff;cursor:pointer;background:#fff}
+#b .td.ok .tdx{background:#3B6D11;border-color:#3B6D11}
+#b .td.auto .tdx{cursor:default;border-color:#E6DCCB}#b .td.auto.ok .tdx{background:#3D2B1A;border-color:#3D2B1A}
+#b .tdt{flex:1;font-size:14px;font-weight:600}#b .tdt small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+#b .td.ok .tdt{color:var(--muted);text-decoration:line-through}#b .td.ok .tdt small{text-decoration:none}
+#b .td.late .tdt small{color:#A32D2D}
+#b .tdgo{font:700 12.5px 'Karla';color:#A96A39;cursor:pointer;white-space:nowrap}
+#b .tddel{font:700 12px 'Karla';color:#A32D2D;cursor:pointer;opacity:0;padding:4px}#b .td:hover .tddel{opacity:.7}
+#b .tdv{margin:4px 0;color:var(--muted);font-size:13.5px}
+#b .tdplus{display:block;margin-top:8px;border:1.5px dashed #C3C4EE;border-radius:9px;padding:8px;text-align:center;font:700 12.5px 'Karla';color:var(--accent);background:#FAFAFF;cursor:pointer}
+#b .tdadd{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+#b .tdadd input:not([type=checkbox]){border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:14px 'Karla';color:var(--ink)}
+#b #td_t{flex:1 1 280px}
+#b .tdadd label{font:600 12.5px 'Karla';color:var(--muted);display:flex;gap:4px;align-items:center}
+#b .tdok{font:700 13px 'Karla';background:#6566D6;color:#fff;border-radius:9px;padding:9px 14px;cursor:pointer}
+#b .tdcan{font:700 12.5px 'Karla';color:var(--muted);cursor:pointer}
+#b .tdg{margin-top:6px}
+#b .tdgh{font:700 12px 'Karla';letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px}
+#b .tdgh small{font-weight:600;letter-spacing:0;text-transform:none;margin-left:6px}
+#b .tdadd select{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:14px 'Karla';color:var(--ink);background:#fff}
+.chobjin{grid-column:1/-1;display:flex;align-items:center;gap:8px;font:600 13px 'Karla',sans-serif;color:#5E6F70}.chobjin input{width:110px;border:1px solid #D7DEDC;border-radius:9px;padding:7px 9px;font:600 14px 'Karla',sans-serif;color:#121A1C}
+#b .objw{grid-template-columns:auto auto 1fr}
 </style></head><body>
 <div id="app">
-<aside id="side"><div id="sideL"></div><div id="sideF"><div class="sh sec2"><div class="st">Ma newsletter</div></div><div class="ls"><span class="lk prod nlrow" title="Préparer ma newsletter"><span class="ic emo" style="background:#3D2B1A;color:#fff">☕</span><span class="nm">Le coin café<small>Préparer mes éditions</small></span></span></div><div class="sh sec2"><div class="st">Ma création de contenu</div></div><div class="ls cc"><span class="lk prod rcrow" title="Mes contenus publiés"><span class="ic emo" style="background:#3B6D11;color:#fff">♻️</span><span class="nm">Mes contenus publiés<small>À recycler</small></span></span></div><div class="sh sec2"><div class="st">Mes formations</div></div><div class="ls prods"><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#99C7CA;color:#1E4E52">🤓</span><span class="nm">L'Audit clarté<small></small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#ED7777;color:#fff">😎</span><span class="nm">La trilogie qui convertit<small></small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#8A57F4;color:#fff">😍</span><span class="nm">Freebie Irrésistible<small>+ Le testeur de freebie</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#1296AE;color:#fff">📧</span><span class="nm">Connexion Authentique<small>+ Le testeur d'e-mails</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#FC7220;color:#fff">🧲</span><span class="nm">Page Magnétique<small>+ Le bâtisseur de structure</small></span></span></div><div class="sh sec2"><div class="st">Mes outils</div></div><div class="ls prods"><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#96730A;color:#fff">🔮</span><span class="nm">Copywriting Envoûtant<small>Les textes de tes pages</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#E7CFFA;color:#4B2A86">🤖</span><span class="nm">Bibliothèque IA<small>Des blocs prêts à coller</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#7D7EE1;color:#fff">🚀</span><span class="nm">Templates Express<small>Les templates Système.io</small></span></span></div></div></aside>
+<aside id="side"><div id="sideL"></div><div id="sideF"><div class="sh sec2"><div class="st">Mes chiffres</div></div><div class="ls"><span class="lk prod chv" title="Mes ventes"><span class="ic emo" style="background:#3B6D11;color:#fff">💶</span><span class="nm">Mes ventes<small>Entrées et objectif du mois</small></span></span><span class="lk prod chc" title="Mes charges"><span class="ic emo" style="background:#A32D2D;color:#fff">🧾</span><span class="nm">Mes charges<small>Sorties et prélèvements</small></span></span></div><div class="sh sec2"><div class="st">Ma newsletter</div></div><div class="ls"><span class="lk prod nlrow" title="Préparer ma newsletter"><span class="ic emo" style="background:#3D2B1A;color:#fff">☕</span><span class="nm">Le coin café<small>Préparer mes éditions</small></span></span></div><div class="sh sec2"><div class="st">Ma création de contenu</div></div><div class="ls cc"><span class="lk prod rcrow" title="Mes contenus publiés"><span class="ic emo" style="background:#3B6D11;color:#fff">♻️</span><span class="nm">Mes contenus publiés<small>À recycler</small></span></span></div><div class="sh sec2"><div class="st">Mes formations</div></div><div class="ls prods"><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#99C7CA;color:#1E4E52">🤓</span><span class="nm">L'Audit clarté<small></small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#ED7777;color:#fff">😎</span><span class="nm">La trilogie qui convertit<small></small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#8A57F4;color:#fff">😍</span><span class="nm">Freebie Irrésistible<small>+ Le testeur de freebie</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#1296AE;color:#fff">📧</span><span class="nm">Connexion Authentique<small>+ Le testeur d'e-mails</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#FC7220;color:#fff">🧲</span><span class="nm">Page Magnétique<small>+ Le bâtisseur de structure</small></span></span></div><div class="sh sec2"><div class="st">Mes outils</div></div><div class="ls prods"><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#96730A;color:#fff">🔮</span><span class="nm">Copywriting Envoûtant<small>Les textes de tes pages</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#E7CFFA;color:#4B2A86">🤖</span><span class="nm">Bibliothèque IA<small>Des blocs prêts à coller</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#7D7EE1;color:#fff">🚀</span><span class="nm">Templates Express<small>Les templates Système.io</small></span></span></div></div></aside>
 <div id="main">
 <section class="view" id="v-acc" hidden><div id="b">
  <span class="env" id="a_env" role="button">✉️<span class="cnt evc">3</span></span><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><div><div class="clk">🕰️ <span id="a_clk"></span></div></div><div class="tb" id="a_salut">Bonjour Marion ✨</div><p class="lede">Contente de te revoir ! Qu'est-ce qu'on fait aujourd'hui ?</p><div class="srch"><span>🔍</span><span class="ph">Rechercher partout : offres, pages, blocs, ressources…</span></div></div>
  <div class="puces"><span class="puce on" data-t="acc">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span><span class="puce ad" data-t="adm">✦ Admin<span class="cnt">3</span></span></div>
  
- <div data-p="acc"><div class="duo3 one" hidden><div class="box" id="ech_box"></div></div> <div class="ready"><span id="a_rk"></span><div class="tx"><b>Ta semaine est prête ✨</b><br>Kowi t'a préparé 3 astuces, la newsletter #7 et 2 nouveautés. Il ne reste qu'à choisir et valider.</div><span class="btn" style="background:#7D7EE1;color:#fff">Je choisis →</span></div>
+ <div data-p="acc"><div class="duo3 one" hidden><div class="box" id="ech_box"></div></div><div class="box tdbox" id="todo_box"></div> <div class="ready"><span id="a_rk"></span><div class="tx"><b>Ta semaine est prête ✨</b><br>Kowi t'a préparé 3 astuces, la newsletter #7 et 2 nouveautés. Il ne reste qu'à choisir et valider.</div><span class="btn" style="background:#7D7EE1;color:#fff">Je choisis →</span></div>
  <div class="h">📊 Mes ventes</div><div class="objw" id="obj_box"></div>
  <div class="ventes"><div class="kpi k4"><div class="k"><span>Clientes au total</span><b>312</b><i>+9 ce mois-ci</i></div><div class="k"><span>Ventes aujourd'hui</span><b>6</b><i>+2 vs hier</i></div><div class="k"><span>Chiffre du jour</span><b>214 €</b><i>+38 %</i></div><div class="k"><span>Ce mois-ci</span><b>1 870 €</b><i style="color:var(--muted)">objectif 3 000 €</i></div></div>
  <div class="vl"><div class="box2"><div class="bt">Les 7 derniers jours</div><svg viewBox="0 0 360 150" id="a_ch"></svg></div><div class="box2"><div class="bt">Par produit · ce mois-ci</div><div id="a_pp"></div></div></div><p class="exn">Chiffres d'exemple</p></div>
@@ -931,7 +994,7 @@
  <div class="gen">⚠️ Pour générer ta page de vente, il te manque : <b>Mon histoire</b> et <b>1 bénéfice</b>.<span class="g">Générer ma page</span></div>
  <div class="used">Utilisée par :<span class="app" style="background:#96730A">Copywriting</span><span class="app" style="background:#1296AE">Connexion Authentique</span><span class="app" style="background:#FC7220">Page Magnétique</span><span class="ok">✓ Enregistré automatiquement</span></div>
 </div></section>
-<section class="view" id="v-nl" hidden><div id="n"><div class="navx"><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div></div><div class="nlban"><span class="ey">☕ Ma newsletter</span><b>Le coin café.</b><p>Une fiche par édition, rangée selon ta structure. Clique sur « Comprendre » pour revoir le rôle de chaque section.</p></div><div id="n_body"></div></div></section><section class="view" id="v-rc" hidden><div class="soon param"><div class="navx"><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div></div><h3 class="pt">♻️ Mes contenus publiés <small id="rc_n"></small></h3><p class="phelp">Chaque publication marquée « ✓ Publié » est rangée ici. « Recycler » la remet dans « À faire », avec tes notes, pour lui donner une seconde vie.</p><input class="rcq" id="rc_q" placeholder="Chercher : un sujet, un format, un pilier…"><div id="rc_list"></div></div></section><section class="view" id="v-param" hidden><div class="soon param"><div class="navx"><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div></div><h3 class="pt">⚙️ Paramètres</h3><div class="pbox"><div class="pbt">Ma sauvegarde</div><p class="phelp">Tout ce que tu saisis reste dans l'appli, sur cet ordinateur. Télécharge une sauvegarde de temps en temps : tu pourras tout récupérer sur un autre ordinateur ou après avoir vidé ton navigateur.</p><div class="prow"><span class="pbtn" id="p_save">⬇ Télécharger ma sauvegarde</span><label class="pbtn gh">⬆ Restaurer une sauvegarde<input type="file" accept=".json,application/json" id="p_file" class="ns" hidden></label><span class="pbtn warn" id="p_conf" hidden>Oui, remplacer par cette sauvegarde</span></div><p class="pmsg" id="p_msg"></p><p class="pinfo" id="p_last"></p><p class="pinfo" id="p_size"></p></div><div class="pbox" id="p_ech_box"><div class="pbt">📅 Mes échéances</div><p class="phelp">Elles n'apparaissent sur l'accueil qu'à partir de J-30.</p><div id="p_ech"></div></div><div class="pbox"><div class="pbt">🎂 Les anniversaires de mes proches</div><p class="phelp">Une pop-up s'ouvre la veille et le jour J. L'anniversaire apparaît aussi dans tes rappels sur l'accueil, 7 jours avant. Pour ton propre anniversaire, écris « Moi » comme prénom.</p><div id="p_anniv"></div></div><div class="pbox"><div class="pbt">Liens de mes formations et outils</div><p class="phelp">Colle ici le lien de chaque formation dans ton espace Système.io : un clic dans la colonne de gauche t'y emmène.</p><div class="plinks" id="p_links"></div></div></div></section>
+<section class="view" id="v-nl" hidden><div id="n"><div class="navx"><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div></div><div class="nlban"><span class="ey">☕ Ma newsletter</span><b>Le coin café.</b><p>Une fiche par édition, rangée selon ta structure. Clique sur « Comprendre » pour revoir le rôle de chaque section.</p></div><div id="n_body"></div></div></section><section class="view" id="v-rc" hidden><div class="soon param"><div class="navx"><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div></div><h3 class="pt">♻️ Mes contenus publiés <small id="rc_n"></small></h3><p class="phelp">Chaque publication marquée « ✓ Publié » est rangée ici. « Recycler » la remet dans « À faire », avec tes notes, pour lui donner une seconde vie.</p><input class="rcq" id="rc_q" placeholder="Chercher : un sujet, un format, un pilier…"><div id="rc_list"></div></div></section><section class="view" id="v-ventes" hidden><div class="soon param"><div class="navx"><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div></div><h3 class="pt">💶 Mes ventes</h3><p class="phelp">Tes entrées d'argent, mois par mois. Elles remplissent ton objectif du mois et la section « Mes ventes » de l'accueil.</p><div id="ch_v"></div></div></section><section class="view" id="v-charges" hidden><div class="soon param"><div class="navx"><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div></div><h3 class="pt">🧾 Mes charges</h3><p class="phelp">Tes sorties d'argent. Les prélèvements mensuels s'ajoutent tout seuls chaque mois, au bon jour.</p><div id="ch_c"></div></div></section><section class="view" id="v-param" hidden><div class="soon param"><div class="navx"><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div></div><h3 class="pt">⚙️ Paramètres</h3><div class="pbox"><div class="pbt">Ma sauvegarde</div><p class="phelp">Tout ce que tu saisis reste dans l'appli, sur cet ordinateur. Télécharge une sauvegarde de temps en temps : tu pourras tout récupérer sur un autre ordinateur ou après avoir vidé ton navigateur.</p><div class="prow"><span class="pbtn" id="p_save">⬇ Télécharger ma sauvegarde</span><label class="pbtn gh">⬆ Restaurer une sauvegarde<input type="file" accept=".json,application/json" id="p_file" class="ns" hidden></label><span class="pbtn warn" id="p_conf" hidden>Oui, remplacer par cette sauvegarde</span></div><p class="pmsg" id="p_msg"></p><p class="pinfo" id="p_last"></p><p class="pinfo" id="p_size"></p></div><div class="pbox" id="p_ech_box"><div class="pbt">📅 Mes échéances</div><p class="phelp">Elles n'apparaissent sur l'accueil qu'à partir de J-30.</p><div id="p_ech"></div></div><div class="pbox"><div class="pbt">🎂 Les anniversaires de mes proches</div><p class="phelp">Une pop-up s'ouvre la veille et le jour J. L'anniversaire apparaît aussi dans tes rappels sur l'accueil, 7 jours avant. Pour ton propre anniversaire, écris « Moi » comme prénom.</p><div id="p_anniv"></div></div><div class="pbox"><div class="pbt">Liens de mes formations et outils</div><p class="phelp">Colle ici le lien de chaque formation dans ton espace Système.io : un clic dans la colonne de gauche t'y emmène.</p><div class="plinks" id="p_links"></div></div></div></section>
 </div>
 </div>
 <script>
@@ -1725,7 +1788,7 @@ $('p_conf').onclick=function(){
 
 /* liens des formations et outils */
 var LK='koweb-prodlinks',L={};try{L=JSON.parse(localStorage.getItem(LK))||{}}catch(e){}
-var rows=document.querySelectorAll('#sideF .lk.prod:not(.nlrow):not(.rcrow)');
+var rows=document.querySelectorAll('#sideF .lk.prod:not(.nlrow):not(.rcrow):not(.chv):not(.chc)');
 function rLinks(){
   var h='';rows.forEach(function(r){var n=r.querySelector('.nm').firstChild.textContent;h+='<div class="f">'+esc(n)+'<input class="in ns" data-n="'+esc(n)+'" value="'+esc(L[n]||'')+'" placeholder="https://… (la formation dans ton espace Système.io)"></div>'});
   $('p_links').innerHTML=h;
@@ -1781,12 +1844,12 @@ function prochainJeudi(){var d=new Date();d.setDate(d.getDate()+((11-d.getDay())
 function nouvelle(){
   var n=D.eds.reduce(function(m,e){return Math.max(m,+e.num||0)},0)+1;
   var last=D.eds[D.eds.length-1],th=last?(last.theme===THEMES[0]?THEMES[1]:THEMES[0]):THEMES[0];
-  var dt=prochainJeudi();if(last&&last.date){var x=new Date(last.date+'T12:00:00');x.setDate(x.getDate()+14);dt=x.toISOString().slice(0,10)}
+  var dt=prochainJeudi();if(last&&last.date){var x=new Date(last.date+'T12:00:00');x.setDate(x.getDate()+7);dt=x.toISOString().slice(0,10)}
   var e={id:'n'+Date.now().toString(36),num:n,date:dt,theme:th,statut:'Idée',sujet:'',objet:'',pre:'',s:{}};
   D.eds.push(e);D.cur=e.id;save();return e;
 }
 function cur(){var e=D.eds.filter(function(x){return x.id===D.cur})[0];if(!e)e=D.eds[D.eds.length-1]||nouvelle();D.cur=e.id;return e}
-function offres(){var o=[];try{(JSON.parse(localStorage.getItem('koweb-v2'))||{}).offres.forEach(function(x){o.push(x.n)})}catch(e){}return o}
+function offres(){var o=[];try{((window.KW&&window.KW.DB.offres)||(JSON.parse(localStorage.getItem('koweb-v2'))||{}).offres||[]).forEach(function(x){o.push(x.n)})}catch(e){}return o}
 function mots(e){var t=[e.objet,e.pre];SECS.forEach(function(s){var v=e.s[s[0]]||{};t.push(v.t||'',v.x||'')});return t.join(' ').trim().split(/\s+/).filter(Boolean).length}
 function dateFr(d){try{return new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}catch(x){return d}}
 
@@ -1980,15 +2043,13 @@ document.querySelectorAll('.puce,#gear,#sideF .nlrow').forEach(function(p){p.add
 
 /* ---------- objectif du mois ---------- */
 function rObj(){
-  var box=$('obj_box');if(!box)return;var o=D.obj,c=+o.cible||0,a=+o.actuel||0,p=c?Math.min(100,Math.round(a/c*100)):0;
+  var box=$('obj_box');if(!box)return;var o=D.obj,c=+o.cible||0,a=window.KCH?window.KCH.totalVentes(window.KCH.mois()):(+o.actuel||0),p=c?Math.min(100,Math.round(a/c*100)):0;
   var mois=new Date().toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
   box.innerHTML='<div class="objt">🎯 Mon objectif du mois <small>'+esc(mois)+'</small></div>'+
    '<div class="objn"><b>'+a.toLocaleString('fr-FR')+' €</b><span>sur '+c.toLocaleString('fr-FR')+' €</span><em>'+p+' %</em></div>'+
    '<div class="objbar"><i style="width:'+p+'%"></i></div>'+
-   '<div class="objf"><label>Objectif<input type="number" min="0" id="obj_c" value="'+esc(c)+'"> €</label><label>Déjà fait<input type="number" min="0" id="obj_a" value="'+esc(a)+'"> €</label></div>'+
-   '<small class="objh">À remplir à la main pour l\'instant, en attendant que tes vraies ventes soient branchées.</small>';
-  $('obj_c').onchange=function(){D.obj.cible=this.value;save();rObj()};
-  $('obj_a').onchange=function(){D.obj.actuel=this.value;save();rObj()};
+   '<small class="objh">Calculé avec « Mes ventes ». L\'objectif se règle dans Mes chiffres → Mes ventes.</small>';
+
 }
 /* ---------- rappels : échéances à J-30 et anniversaires ---------- */
 D.anniv=D.anniv||[];
@@ -1999,6 +2060,7 @@ function age(a,d){if(!a.an)return '';var n=+d.slice(0,4)-(+a.an);return n>0?n+' 
 function rEch(){
   var box=$('ech_box');if(!box)return;
   var L=D.ech.filter(function(x){if(!x.d)return false;var j=jours(x.d);return j<=30&&j>=-14}).map(function(x){return {t:x.t,d:x.d,note:x.note,c:x.c,k:'ech'}});
+  try{(JSON.parse(localStorage.getItem('koweb-chiffres'))||{charges:[]}).charges.forEach(function(x){if(x.ren&&!x.fin){var j=jours(x.ren);if(j<=10&&j>=-3)L.push({t:'🔁 Renouvellement : '+x.lib+' ('+String(x.mt).replace('.',',')+' €)',d:x.ren,note:'Garde-le ou résilie-le avant cette date.',k:'renouv'})}})}catch(e){}
   D.anniv.forEach(function(a){var d=prochainAnniv(a.md);if(d&&jours(d)<=7)L.push({t:/^moi$/i.test((a.n||'').trim())?'🎉 Ton anniversaire'+(age(a,d)?' ('+age(a,d)+')':''):'🎂 Anniversaire '+de(a.n)+a.n+(age(a,d)?' ('+age(a,d)+')':''),d:d,note:a.note,k:'anniv'})});
   L.sort(function(a,b){return a.d.localeCompare(b.d)});
   var wrap=box.closest('.duo3');
@@ -2051,6 +2113,216 @@ function popup(){
   var fin=function(){L.forEach(function(a){vus[a.id]=auj});try{localStorage.setItem('koweb-anniv-vu',JSON.stringify(vus))}catch(e){}ov.remove()};
   $('ap_ok').onclick=fin;ov.onclick=function(e){if(e.target===ov)fin()};
 }
+window.KCC={getObj:function(){return +D.obj.cible||0},setObj:function(v){D.obj.cible=v;save();rObj();window.dispatchEvent(new Event('koweb-obj'))}};
+if(!localStorage.getItem(K))save();
 rCC();rObj();rEch();rParamEch();rParamAnniv();setTimeout(popup,600);
+window.addEventListener('koweb-chiffres',function(){rObj();rEch()});
+})();
+</script><script>
+(function(){
+/* Mes chiffres : mes ventes (avec l'objectif du mois) et mes charges (avec les abonnements) */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var K='koweb-chiffres',C;try{C=JSON.parse(localStorage.getItem(K))}catch(e){}
+C=C||{};C.ventes=C.ventes||[];C.charges=C.charges||[];
+function save(){try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}window.dispatchEvent(new Event('koweb-chiffres'))}
+function uid(){return 'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function num(v){v=String(v==null?'':v).replace(/\s/g,'').replace(',','.');var n=parseFloat(v);return isNaN(n)?0:n}
+function eur(n,dec){return (Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:dec?2:0,maximumFractionDigits:2})+' €'}
+function auj(){return new Date().toISOString().slice(0,10)}
+function moisDe(d){return (d||'').slice(0,7)}
+var M=auj().slice(0,7);
+function nomMois(m,court){var d=new Date(m+'-15T12:00:00');return d.toLocaleDateString('fr-FR',court?{month:'long'}:{month:'long',year:'numeric'})}
+function decale(m,n){var d=new Date(m+'-15T12:00:00');d.setMonth(d.getMonth()+n);return d.toISOString().slice(0,7)}
+function offres(){var o=[];try{((window.KW&&window.KW.DB.offres)||(JSON.parse(localStorage.getItem('koweb-v2'))||{}).offres||[]).forEach(function(x){o.push(x.n)})}catch(e){}return o}
+var CATV=['Produit digital','Prestation de service'];
+var CATC=['Outils et abonnements','Comptable et administratif','Banque et paiement','Publicité','Formation','Matériel','Autre'];
+/* les ventes d'un mois */
+function ventesDu(m){return C.ventes.filter(function(v){return moisDe(v.d)===m})}
+function totalVentes(m){return ventesDu(m).reduce(function(s,v){return s+num(v.mt)},0)}
+/* les charges d'un mois : celles du mois + celles qui reviennent chaque mois */
+function chargesDu(m){
+  var L=[];
+  C.charges.forEach(function(c){
+    if(c.rec){var deb=moisDe(c.d);if(deb<=m&&(!c.fin||m<c.fin))L.push({c:c,d:m+'-'+(c.d||'').slice(8,10)})}
+    else if(moisDe(c.d)===m)L.push({c:c,d:c.d});
+  });
+  return L.sort(function(a,b){return b.d.localeCompare(a.d)});
+}
+function totalCharges(m){return chargesDu(m).reduce(function(s,x){return s+num(x.c.mt)},0)}
+function fraisDu(m){return ventesDu(m).reduce(function(s,v){return s+num(v.frais)},0)}
+window.KCH={totalVentes:totalVentes,ventesDu:ventesDu,data:function(){return C},mois:function(){return auj().slice(0,7)}};
+
+function sel(opts,v,attr){return '<select '+attr+'>'+opts.map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>'}
+function barreMois(id){return '<div class="chm"><span class="chb" data-m="-1" data-for="'+id+'">‹</span><b>'+esc(nomMois(M))+'</b><span class="chb" data-m="1" data-for="'+id+'">›</span>'+(M!==auj().slice(0,7)?'<span class="chtoday" data-m="0" data-for="'+id+'">Revenir à ce mois-ci</span>':'')+'</div>'}
+
+/* ---------- MES VENTES ---------- */
+function rVentes(){
+  var box=$('ch_v');if(!box)return;
+  var L=ventesDu(M).sort(function(a,b){return b.d.localeCompare(a.d)}),tot=totalVentes(M),fr=fraisDu(M);
+  var obj=window.KCC?window.KCC.getObj():0;
+  var p=obj?Math.min(100,Math.round(tot/obj*100)):0;
+  var parCat=CATV.map(function(c){return [c,L.filter(function(v){return v.cat===c}).reduce(function(s,v){return s+num(v.mt)},0)]});
+  var o=offres().concat(['Autre']);
+  var h=barreMois('v');
+  h+='<div class="chobj"><div><span class="chl">🎯 Objectif de '+esc(nomMois(M,1))+'</span><b>'+eur(tot)+'</b> <span class="chs">sur '+eur(obj)+'</span></div><em>'+p+' %</em><div class="objbar"><i style="width:'+p+'%"></i></div><label class="chobjin">Mon objectif du mois<input type="number" min="0" id="v_obj" value="'+obj+'"> €</label><small>Le montant se calcule tout seul avec tes ventes, et s\'affiche aussi sur l\'accueil.</small></div>';
+  h+='<div class="chk"><div><span>CA encaissé</span><b>'+eur(tot)+'</b><small>'+L.length+' vente'+(L.length>1?'s':'')+'</small></div><div><span>Panier moyen</span><b>'+(L.length?eur(tot/L.length):'–')+'</b></div><div><span>Frais de paiement</span><b>'+eur(fr,1)+'</b><small>Stripe, GoCardless…</small></div>'+parCat.map(function(c){return '<div><span>'+esc(c[0])+'</span><b>'+eur(c[1])+'</b></div>'}).join('')+'</div>';
+  h+='<div class="chform"><div class="chft">Ajouter une vente</div><div class="chrow">'+
+     '<label>Date<input type="date" id="v_d" value="'+auj()+'"></label>'+
+     '<label>Offre'+sel(o,o[0],'id="v_o"')+'</label>'+
+     '<label>Type'+sel(CATV,CATV[0],'id="v_c"')+'</label>'+
+     '<label>Montant encaissé (€)<input id="v_mt" inputmode="decimal" placeholder="Ex. : 27"></label>'+
+     '<label>Frais (€)<input id="v_fr" inputmode="decimal" placeholder="Facultatif"></label>'+
+     '<label class="wide">Cliente ou note<input id="v_n" placeholder="Facultatif"></label>'+
+     '<span class="chadd" id="v_add">Ajouter</span></div></div>';
+  h+='<div class="chtab"><div class="chft">Ventes de '+esc(nomMois(M,1))+'</div>'+(L.length?'<table><tr><th>Date</th><th>Offre</th><th>Type</th><th>Cliente / note</th><th class="r">Frais</th><th class="r">Montant</th><th></th></tr>'+L.map(function(v){return '<tr><td>'+esc(v.d.slice(8,10)+'/'+v.d.slice(5,7))+'</td><td>'+esc(v.offre)+'</td><td><span class="chtag '+(v.cat===CATV[0]?'dig':'pre')+'">'+esc(v.cat)+'</span></td><td>'+esc(v.note||'')+'</td><td class="r">'+(num(v.frais)?eur(num(v.frais),1):'')+'</td><td class="r"><b>'+eur(num(v.mt),1)+'</b></td><td class="r"><span class="chdel" data-vdel="'+v.id+'">Supprimer</span></td></tr>'}).join('')+'</table>':'<p class="chvide">Aucune vente notée pour ce mois.</p>')+'</div>';
+  box.innerHTML=h;
+  $('v_obj').onchange=function(){if(window.KCC)window.KCC.setObj(num(this.value));rVentes()};
+  $('v_add').onclick=function(){
+    var mt=num($('v_mt').value);if(!mt){$('v_mt').focus();$('v_mt').classList.add('bad');return}
+    C.ventes.push({id:uid(),d:$('v_d').value||auj(),offre:$('v_o').value,cat:$('v_c').value,mt:mt,frais:num($('v_fr').value),note:$('v_n').value.trim()});
+    M=moisDe($('v_d').value||auj());save();rVentes();
+  };
+  box.querySelectorAll('[data-vdel]').forEach(function(b){b.onclick=function(){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Sûre ?';return}C.ventes=C.ventes.filter(function(v){return v.id!==b.dataset.vdel});save();rVentes()}});
+}
+
+/* ---------- MES CHARGES ---------- */
+function rCharges(){
+  var box=$('ch_c');if(!box)return;
+  var L=chargesDu(M),tot=totalCharges(M),ab=L.filter(function(x){return x.c.rec}).reduce(function(s,x){return s+num(x.c.mt)},0);
+  var h=barreMois('c');
+  h+='<div class="chk"><div><span>Charges du mois</span><b>'+eur(tot,1)+'</b><small>'+L.length+' ligne'+(L.length>1?'s':'')+'</small></div><div><span>Dont abonnements</span><b>'+eur(ab,1)+'</b><small>qui reviennent chaque mois</small></div><div><span>Encaissé ce mois</span><b>'+eur(totalVentes(M))+'</b></div><div><span>Reste après charges et frais</span><b class="'+(totalVentes(M)-tot-fraisDu(M)<0?'neg':'pos')+'">'+eur(totalVentes(M)-tot-fraisDu(M),1)+'</b><small>avant salaire et impôts</small></div></div>';
+  h+='<div class="chform"><div class="chft">Ajouter une charge</div><div class="chrow">'+
+     '<label>Date (jour de prélèvement)<input type="date" id="c_d" value="'+auj()+'"></label>'+
+     '<label class="wide">Libellé<input id="c_l" placeholder="Ex. : Canva"></label>'+
+     '<label>Montant (€)<input id="c_mt" inputmode="decimal" placeholder="Ex. : 12,99"></label>'+
+     '<label>Catégorie'+sel(CATC,CATC[0],'id="c_c"')+'</label>'+
+     '<label class="chk2"><input type="checkbox" id="c_r"> Prélevé chaque mois</label>'+
+     '<label>Renouvellement annuel<input type="date" id="c_ren" title="Facultatif : pour être prévenue avant"></label>'+
+     '<span class="chadd" id="c_add">Ajouter</span></div><small class="chh">Le renouvellement annuel est facultatif : s\'il est rempli, tu es prévenue dans « Mes rappels » 10 jours avant. Une charge « Prélevée chaque mois » s\'ajoute toute seule chaque mois, au même jour, jusqu\'à ce que tu cliques sur « Arrêter dès ce mois ».</small></div>';
+  h+='<div class="chtab"><div class="chft">Charges de '+esc(nomMois(M,1))+'</div>'+(L.length?'<table><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Renouvellement</th><th class="r">Montant</th><th></th></tr>'+L.map(function(x){var c=x.c;return '<tr><td>'+esc(x.d.slice(8,10)+'/'+x.d.slice(5,7))+'</td><td>'+esc(c.lib)+(c.rec?' <span class="chtag rec">Chaque mois</span>':'')+'</td><td>'+esc(c.cat)+'</td><td>'+(c.ren?esc(new Date(c.ren+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})):'')+'</td><td class="r"><b>'+eur(num(c.mt),1)+'</b></td><td class="r">'+(c.rec?'<span class="chdel" data-cstop="'+c.id+'">Arrêter dès ce mois</span>':'<span class="chdel" data-cdel="'+c.id+'">Supprimer</span>')+'</td></tr>'}).join('')+'</table>':'<p class="chvide">Aucune charge pour ce mois.</p>')+'</div>';
+  /* récap de l'année */
+  var y=M.slice(0,4),rows='',T=[0,0,0,0];
+  for(var i=1;i<=12;i++){var m=y+'-'+String(i).padStart(2,'0');if(m>auj().slice(0,7)&&m!==M)continue;var e=totalVentes(m),f=fraisDu(m),c=totalCharges(m),r=e-f-c;if(!e&&!c&&m!==M)continue;T[0]+=e;T[1]+=f;T[2]+=c;T[3]+=r;
+    rows+='<tr'+(m===M?' class="on"':'')+'><td>'+esc(nomMois(m,1))+'</td><td class="r">'+eur(e)+'</td><td class="r">'+eur(f,1)+'</td><td class="r">'+eur(c)+'</td><td class="r '+(r<0?'neg':'pos')+'">'+eur(r)+'</td></tr>'}
+  h+='<div class="chtab"><div class="chft">Récap '+esc(y)+'</div><table><tr><th>Mois</th><th class="r">Encaissé</th><th class="r">Frais</th><th class="r">Charges</th><th class="r">Reste</th></tr>'+rows+'<tr class="tot"><td>Total '+esc(y)+'</td><td class="r">'+eur(T[0])+'</td><td class="r">'+eur(T[1],1)+'</td><td class="r">'+eur(T[2])+'</td><td class="r '+(T[3]<0?'neg':'pos')+'">'+eur(T[3])+'</td></tr></table><small class="chh">« Reste » = encaissé − frais − charges, avant ton salaire, les charges sociales et l\'impôt sur les sociétés (vus avec ton comptable).</small></div>';
+  box.innerHTML=h;
+  $('c_add').onclick=function(){
+    var mt=num($('c_mt').value),l=$('c_l').value.trim();if(!l){$('c_l').focus();$('c_l').classList.add('bad');return}if(!mt){$('c_mt').focus();$('c_mt').classList.add('bad');return}
+    C.charges.push({id:uid(),d:$('c_d').value||auj(),lib:l,mt:mt,cat:$('c_c').value,rec:$('c_r').checked,fin:null,ren:$('c_ren').value||''});
+    M=moisDe($('c_d').value||auj());save();rCharges();
+  };
+  box.querySelectorAll('[data-cdel]').forEach(function(b){b.onclick=function(){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Sûre ?';return}C.charges=C.charges.filter(function(c){return c.id!==b.dataset.cdel});save();rCharges()}});
+  box.querySelectorAll('[data-cstop]').forEach(function(b){b.onclick=function(){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Sûre ?';return}var c=C.charges.filter(function(x){return x.id===b.dataset.cstop})[0];if(moisDe(c.d)>=M)C.charges=C.charges.filter(function(x){return x!==c});else c.fin=M;save();rCharges()}});
+}
+/* navigation entre les mois */
+document.addEventListener('click',function(e){var b=e.target.closest('[data-for]');if(!b)return;var n=+b.dataset.m;M=n?decale(M,n):auj().slice(0,7);b.dataset.for==='v'?rVentes():rCharges()});
+/* ouverture depuis la colonne */
+function ouvre(id,row,fn){
+  document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!==id});
+  document.querySelectorAll('.puce,#gear,#sideF .lk').forEach(function(p){p.classList.remove('on')});
+  row.classList.add('on');M=auj().slice(0,7);fn();window.scrollTo(0,0);
+}
+var rv=document.querySelector('#sideF .chv'),rc=document.querySelector('#sideF .chc');
+if(rv)rv.onclick=function(){ouvre('v-ventes',rv,rVentes)};
+if(rc)rc.onclick=function(){ouvre('v-charges',rc,rCharges)};
+document.querySelectorAll('.puce,#gear,#sideF .nlrow,#sideF .rcrow').forEach(function(p){p.addEventListener('click',function(){if(rv)rv.classList.remove('on');if(rc)rc.classList.remove('on')})});
+
+/* ---------- l'accueil avec les vrais chiffres ---------- */
+function rAccueil(){
+  var v=$('b');if(!v)return;var m=auj().slice(0,7),L=ventesDu(m),tot=totalVentes(m),today=C.ventes.filter(function(x){return x.d===auj()});
+  var hier=new Date();hier.setDate(hier.getDate()-1);hier=hier.toISOString().slice(0,10);
+  var tj=today.reduce(function(s,x){return s+num(x.mt)},0),th=C.ventes.filter(function(x){return x.d===hier}).reduce(function(s,x){return s+num(x.mt)},0);
+  var obj=window.KCC?window.KCC.getObj():0;
+  var k=v.querySelector('.ventes .kpi');
+  if(k)k.innerHTML='<div class="k"><span>Ventes ce mois-ci</span><b>'+L.length+'</b><i style="color:var(--muted)">'+esc(nomMois(m,1))+'</i></div><div class="k"><span>Ventes aujourd\'hui</span><b>'+today.length+'</b><i style="color:var(--muted)">hier : '+eur(th)+'</i></div><div class="k"><span>Chiffre du jour</span><b>'+eur(tj)+'</b><i style="color:var(--muted)">'+(today.length?'':'pas encore de vente')+'</i></div><div class="k"><span>Ce mois-ci</span><b>'+eur(tot)+'</b><i style="color:var(--muted)">objectif '+eur(obj)+'</i></div>';
+  /* les 7 derniers jours */
+  var ch=$('a_ch');
+  if(ch){var D=[],mx=0;for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var iso=d.toISOString().slice(0,10),val=C.ventes.filter(function(x){return x.d===iso}).reduce(function(s,x){return s+num(x.mt)},0);D.push([i?d.toLocaleDateString('fr-FR',{weekday:'short'}):'auj.',val]);mx=Math.max(mx,val)}
+    var W=360,H=150,bw=34,g=(W-20-bw*7)/6,s='';mx=mx||1;
+    D.forEach(function(p,i){var h=p[1]/mx*(H-36),x=10+i*(bw+g),y=H-22-h,l=i===6;s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(h,2)+'" rx="5" fill="'+(l?'#6566D6':'#C3C4EE')+'"/><text x="'+(x+bw/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="#5E6F70" font-family="Karla">'+p[0]+'</text>'+(p[1]?'<text x="'+(x+bw/2)+'" y="'+(y-5)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#4B2A86" font-family="Karla">'+Math.round(p[1])+' €</text>':'')});
+    ch.innerHTML=s;}
+  /* par offre */
+  var pp=$('a_pp');
+  if(pp){var by={};L.forEach(function(x){by[x.offre]=(by[x.offre]||0)+num(x.mt)});var P=Object.keys(by).map(function(n){return [n,by[n]]}).sort(function(a,b){return b[1]-a[1]}),mx2=P.length?P[0][1]:1,cols=['#8A57F4','#7D7EE1','#C9A6EE','#1296AE','#FC7220','#96730A'];
+    pp.innerHTML=P.length?P.map(function(p,i){return '<div class="pr"><span class="dt" style="background:'+cols[i%cols.length]+'"></span><span class="nm">'+esc(p[0])+'</span><span class="br"><i style="width:'+(p[1]/mx2*100)+'%;background:'+cols[i%cols.length]+'"></i></span><b>'+eur(p[1])+'</b></div>'}).join(''):'<p style="margin:0;font-size:13px;color:var(--muted)">Pas encore de vente ce mois-ci.</p>'}
+  var ex=v.querySelector('.ventes .exn');if(ex)ex.innerHTML='<span class="chlink" id="a_chv">Noter une vente →</span>';
+  var a=$('a_chv');if(a)a.onclick=function(){if(rv)rv.click()};
+}
+rAccueil();
+window.addEventListener('koweb-chiffres',rAccueil);window.addEventListener('koweb-obj',rAccueil);
+window.dispatchEvent(new Event('koweb-chiffres'));
+document.querySelectorAll('.puce').forEach(function(p){p.addEventListener('click',rAccueil)});
+})();
+</script><script>
+(function(){
+/* Ma to-do : cette semaine (post, newsletter…) et ce mois-ci (Bibliothèque IA…) */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function lundi(d){d=new Date(d||Date.now());d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
+function semaine(){return iso(lundi())}
+function mois(){return iso(new Date()).slice(0,7)}
+var K='koweb-todo',T;try{T=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!T)T={tasks:[],done:{}};
+/* ancienne version : rec = chaque mois */
+T.tasks.forEach(function(x){if(!x.freq){x.freq=x.rec?'mois':'une';x.start=x.freq==='mois'?(x.m||mois()):(x.m||mois());delete x.rec}});
+if(!T.v2){
+  if(!T.tasks.some(function(x){return /Biblioth/.test(x.t)}))T.tasks.push({id:'t1',t:'Ajouter 5 nouveaux éléments à la Bibliothèque IA',freq:'mois',start:mois(),d:''});
+  T.tasks.push({id:'t2',t:'Publier 1 post',freq:'semaine',start:semaine(),d:''});
+  T.v2=1;
+}
+function save(){try{localStorage.setItem(K,JSON.stringify(T))}catch(e){}}
+save();
+function uid(){return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function dfr(d,o){try{return new Date(d+'T12:00:00').toLocaleDateString('fr-FR',o||{weekday:'short',day:'numeric',month:'short'})}catch(e){return d}}
+function fait(id,k){return !!((T.done[k]||{})[id])}
+function newsletters(){try{return (JSON.parse(localStorage.getItem('koweb-newsletter'))||{eds:[]}).eds}catch(x){return []}}
+
+function listes(){
+  var w=semaine(),wf=iso(new Date(lundi().getTime()+6*864e5)),m=mois(),S=[],M=[];
+  /* newsletter de la semaine */
+  var nl=newsletters().filter(function(e){return e.date>=w&&e.date<=wf});
+  if(nl.length)nl.forEach(function(e){S.push({nl:e,done:e.statut==='Envoyée'})});
+  else S.push({nlvide:true,done:false});
+  T.tasks.forEach(function(x){
+    if(x.freq==='semaine'){if(x.start<=w)S.push({x:x,k:w,done:fait(x.id,w)})}
+    else if(x.freq==='mois'){if(x.start<=m)M.push({x:x,k:m,done:fait(x.id,m)})}
+    else{
+      var k=x.start,done=fait(x.id,k);
+      if(x.d&&x.d>=w&&x.d<=wf)S.push({x:x,k:k,done:done});
+      else if(k===m||(x.d&&x.d.slice(0,7)===m))M.push({x:x,k:k,done:done});
+      else if(k<m&&!done)M.push({x:x,k:k,done:false,retard:true});
+    }
+  });
+  return {S:S,M:M,w:w,wf:wf};
+}
+var ADD=false;
+function ligne(t){
+  if(t.nlvide)return '<div class="td auto"><span class="tdx"></span><div class="tdt">☕ Newsletter de la semaine<small>Aucune édition prévue cette semaine</small></div><span class="tdgo" data-nlnew>Préparer →</span></div>';
+  if(t.nl){var e=t.nl;return '<div class="td auto'+(t.done?' ok':'')+'"><span class="tdx">'+(t.done?'✓':'')+'</span><div class="tdt">☕ Envoyer la newsletter #'+esc(e.num)+(e.sujet?' · '+esc(e.sujet):'')+'<small>'+esc(dfr(e.date))+' · '+esc(e.statut)+'</small></div><span class="tdgo" data-nl>Ouvrir →</span></div>'}
+  var x=t.x,f={semaine:'🔁 Chaque semaine',mois:'🔁 Chaque mois',une:'Une fois'}[x.freq];
+  return '<div class="td'+(t.done?' ok':'')+(t.retard?' late':'')+'" data-t="'+x.id+'" data-k="'+t.k+'"><span class="tdx" data-chk>'+(t.done?'✓':'')+'</span><div class="tdt">'+esc(x.t)+'<small>'+(t.retard?'En retard · ':'')+f+(x.d?' · avant le '+esc(dfr(x.d)):'')+'</small></div><span class="tddel" data-del title="Supprimer">✕</span></div>';
+}
+function render(){
+  var box=$('todo_box');if(!box)return;var L=listes(),all=L.S.concat(L.M);
+  var tot=all.filter(function(t){return !t.nlvide}).length+L.S.filter(function(t){return t.nlvide}).length,ok=all.filter(function(t){return t.done}).length,p=tot?Math.round(ok/tot*100):0;
+  var h='<div class="bt">✅ Ma to-do<span class="tdc">'+ok+' / '+tot+'</span></div><div class="tdbar"><i style="width:'+p+'%"></i></div>';
+  h+='<div class="tdg"><div class="tdgh">Cette semaine <small>du '+esc(dfr(L.w,{day:'numeric',month:'short'}))+' au '+esc(dfr(L.wf,{day:'numeric',month:'short'}))+'</small></div><div class="tdl">'+L.S.map(ligne).join('')+'</div></div>';
+  h+='<div class="tdg"><div class="tdgh">Ce mois-ci <small>'+esc(new Date().toLocaleDateString('fr-FR',{month:'long'}))+'</small></div><div class="tdl">'+(L.M.length?L.M.map(ligne).join(''):'<p class="tdv">Rien de prévu pour le mois.</p>')+'</div></div>';
+  if(ADD)h+='<div class="tdadd"><input id="td_t" placeholder="Ce que tu dois faire"><select id="td_f"><option value="une">Une fois</option><option value="semaine">Chaque semaine</option><option value="mois">Chaque mois</option></select><input type="date" id="td_d" title="Facultatif : à faire avant le…"><span class="tdok" id="td_ok">Ajouter</span><span class="tdcan" id="td_can">Annuler</span></div>';
+  else h+='<span class="tdplus" id="td_plus">+ Ajouter une tâche</span>';
+  box.innerHTML=h;
+  if(ADD){$('td_t').focus();
+    var go=function(){var v=$('td_t').value.trim();if(!v)return;var f=$('td_f').value;T.tasks.push({id:uid(),t:v,freq:f,start:f==='semaine'?semaine():mois(),d:$('td_d').value||''});ADD=false;save();render()};
+    $('td_ok').onclick=go;$('td_t').onkeydown=function(e){if(e.key==='Enter')go();if(e.key==='Escape'){ADD=false;render()}};$('td_can').onclick=function(){ADD=false;render()};}
+  else $('td_plus').onclick=function(){ADD=true;render()};
+  box.querySelectorAll('[data-chk]').forEach(function(c){c.onclick=function(){var r=c.closest('.td'),k=r.dataset.k,id=r.dataset.t;T.done[k]=T.done[k]||{};if(T.done[k][id])delete T.done[k][id];else T.done[k][id]=true;save();render()}});
+  box.querySelectorAll('[data-del]').forEach(function(c){c.onclick=function(){if(!c.dataset.sure){c.dataset.sure=1;c.textContent='Sûre ?';return}var id=c.closest('.td').dataset.t;T.tasks=T.tasks.filter(function(x){return x.id!==id});save();render()}});
+  box.querySelectorAll('[data-nl]').forEach(function(c){c.onclick=function(){var r=document.querySelector('#sideF .nlrow');if(r)r.click()}});
+  box.querySelectorAll('[data-nlnew]').forEach(function(c){c.onclick=function(){var b=document.getElementById('nl_go');if(b)b.click()}});
+}
+render();
+document.querySelectorAll('.puce').forEach(function(p){p.addEventListener('click',render)});
 })();
 </script></body></html>
