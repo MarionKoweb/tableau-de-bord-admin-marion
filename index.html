@@ -262,9 +262,6 @@
 #i .sw{display:flex;align-items:center;gap:10px}
 #i .sw label{font-size:13px;color:var(--muted);font-weight:500}
 #i .sw input[type=color]{width:42px;height:34px;padding:0;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer}
-#i .pal{display:flex;gap:6px}
-#i .pal span{width:34px;height:34px;border-radius:9px;border:1px solid var(--line)}
-#i .pal .vide{border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:16px}
 #i select{font:13px 'Karla';border:1px solid var(--line);border-radius:9px;padding:8px 9px;min-width:150px;background:#fff}
 #i .reset{border:1px solid var(--line);background:#F6F8F7;color:var(--muted);font:500 13px/1 'Karla';padding:10px 14px;border-radius:9px;cursor:pointer}
 #i .drop{width:60px;height:60px;border:1.5px dashed #C3C4EE;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--accent);overflow:hidden;cursor:pointer;background:#FAFAFF}
@@ -453,6 +450,13 @@
 #side .ad{display:block;margin-top:6px;border:1.5px dashed #C3C4EE;border-radius:9px;padding:6px 8px;text-align:center;font:700 12.5px 'Karla';color:#6566D6;background:#FAFAFF;cursor:pointer}
 #side .fd2{margin-top:10px}
 #side .fd.top .ls{padding-left:0}#side .fd.top{margin-bottom:10px}
+#side .hd{cursor:grab;color:#9AA5A6;font-size:15px;line-height:1;padding:6px 2px 0;user-select:none;flex:none}
+#side .hd:active{cursor:grabbing}
+#side .fh .hd{padding-top:0}
+#side .drg{opacity:.4}
+#side .ovt{box-shadow:inset 0 3px 0 #6566D6}
+#side .ovb{box-shadow:inset 0 -3px 0 #6566D6}
+#side .ovin{background:#F3F0FF;border-radius:9px;outline:1.5px dashed #6566D6}
 @media(max-width:900px){#app{grid-template-columns:1fr}#side{position:static}}
 .navx{font-family:'Karla',sans-serif;color:#121A1C;margin-bottom:18px}
 .navx .mast{text-align:center}
@@ -461,6 +465,59 @@
 .navx .puces{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
 .navx .puce{border:1px solid #D7DEDC;background:#fff;color:#5E6F70;font:600 13.5px/1 'Karla';padding:9px 13px;border-radius:999px;cursor:pointer}
 .navx .puce.on{background:#6566D6;color:#fff;border-color:transparent}
+#i .pal{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.pal-case{display:flex;align-items:center;gap:6px}
+.pal-slot{position:relative;width:34px;height:34px;flex:0 0 auto}
+.pal-slot input[type=color]{width:34px;height:34px;padding:0;border:1px solid #D7DEDC;border-radius:9px;background:#fff;cursor:pointer}
+.pal-slot.vide input[type=color]{opacity:0}
+.pal-slot.vide::after{content:"+";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:1px dashed #D7DEDC;border-radius:9px;color:#5E6F70;font:600 17px/1 'Karla',sans-serif;pointer-events:none}
+.pal-x{position:absolute;top:-6px;right:-6px;width:17px;height:17px;border-radius:50%;border:1px solid #D7DEDC;background:#fff;color:#5E6F70;font:600 11px/1 'Karla',sans-serif;cursor:pointer;padding:0;display:none;align-items:center;justify-content:center}
+.pal-slot:hover .pal-x,.pal-x:focus-visible{display:flex}
+.pal-slot.vide .pal-x{display:none}
+.pal-hex{width:88px;box-sizing:border-box;font:500 13px/1 'Karla',sans-serif;color:#121A1C;background:#F6F8F7;border:1px solid #D7DEDC;border-radius:9px;padding:10px 8px;text-transform:uppercase}
+.pal-hex::placeholder{color:#5E6F70;opacity:.6;text-transform:none}
+.pal-hex:focus{outline:2px solid #6566D6;outline-offset:1px;border-color:transparent}
+.coul{position:relative;display:inline-flex}
+.coul-btn{position:absolute;inset:0;opacity:0;border:0;padding:0;background:transparent;cursor:pointer}
+.coul.sans-palette .coul-btn{display:none}
+.coul-pop{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);z-index:40;background:#fff;border:1px solid #D7DEDC;border-radius:13px;padding:11px;box-shadow:0 1px 2px rgba(18,26,28,.05),0 12px 28px -18px rgba(18,26,28,.35);display:flex;flex-direction:column;gap:9px}
+.coul-pop[hidden]{display:none}
+.pastilles{display:flex;gap:5px;align-items:center;flex-wrap:wrap;max-width:132px}
+.pastille{width:16px;height:16px;border-radius:50%;border:1px solid rgba(27,30,43,.18);padding:0;cursor:pointer;transition:transform .12s ease}
+.pastille:hover{transform:scale(1.2)}
+.coul-autre{border:1px solid #D7DEDC;background:#F6F8F7;color:#5E6F70;font:500 12.5px/1 'Karla',sans-serif;padding:8px 10px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.coul-autre:hover{color:#121A1C;border-color:#5E6F70}
+.puce,.spi,.it,.pr2,.fc,.of,.q,.shp,.chip,.btn,.sm,.add,.reset,.lnk,.gar,#o .tg,.drop,.cl,.x,.env,.kowi,button,[role=button],[data-a]{cursor:pointer}
+#e .cact{display:flex;gap:12px;align-items:center}
+#e .cmod{font:600 12px 'Karla';color:var(--accent);cursor:pointer}
+#e .cdel{font:600 12px 'Karla';color:#A32D2D;cursor:pointer}
+#e .cin{flex:1;margin-right:12px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font:600 14px 'Poppins';color:var(--ink);background:#fff}
+#e .cta{flex:1 1 220px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:13.5px/1.45 'Karla';color:var(--ink);resize:vertical;min-height:38px}
+#e .cr .vide{color:#9AA5A6;font-style:normal}
+#e .cible+.cible{margin-top:10px}
+.chin{border:0;outline:0;background:transparent;font:600 12.5px 'Karla';color:var(--ink,#121A1C);width:150px;padding:0}
+#o .lrow,#o .pair{position:relative;display:flex;gap:8px;align-items:center;width:100%}
+#o .lrow .in{flex:1;box-sizing:border-box}
+#o .del{color:#A32D2D;font:700 12px 'Karla';cursor:pointer;padding:4px;flex:none;opacity:.6}
+#o .del:hover{opacity:1}
+#o .bonus,#o .ob2>div,#o .pf{position:relative}
+#o .bdel{position:absolute;top:4px;right:6px;z-index:2}
+#o .ob2 .obq{display:block;width:calc(100% - 24px);box-sizing:border-box;border:0;padding:0 0 4px;font:700 12.5px 'Karla';color:#854F0B;background:transparent;outline:0}
+#o .ob2 .obr{display:block;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:13px/1.45 'Karla';color:var(--ink);resize:vertical}
+#o .pf .th img{width:100%;height:100%;object-fit:cover}
+#o .pf.add{cursor:pointer}
+#o .head h3{outline:0;border-radius:6px;padding:0 4px;margin-left:-4px}
+#o .head h3:hover,#o .head h3:focus{background:#F3F0FF}
+#o .gen .g{cursor:pointer}
+#b .srch{position:relative;align-items:center}
+#b .srch .sq{flex:1;border:0;outline:0;font:14px 'Karla';color:var(--ink);background:transparent}
+#b .sres{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;text-align:left}
+#b .sres[hidden]{display:none}
+#b .sr{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:9px;cursor:pointer;color:var(--ink);font-size:14px}
+#b .sr:hover{background:#F3F0FF}#b .sr small{color:var(--muted);font-weight:700;font-size:12px}
+#b .sr.none{cursor:default;color:var(--muted)}
+#b textarea.rep{width:100%;box-sizing:border-box;font:13.5px/1.5 'Karla';color:var(--ink);resize:vertical}
+#kw_full{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;background:#791F1F;color:#fff;font:600 14px 'Karla',sans-serif;padding:12px 16px;border-radius:12px;box-shadow:0 12px 28px -12px rgba(0,0,0,.5);max-width:640px}
 </style></head><body>
 <div id="app">
 <aside id="side"></aside>
@@ -547,7 +604,7 @@
  <p class="intro">Remplis-la une seule fois : toutes tes applis s'habillent à ton image.</p>
  <div class="bord">
   <div class="grp"><span class="tit">Mon logo</span><div class="lig"><label class="drop" id="id_drop">+<input type="file" accept="image/*" id="id_lf" hidden></label><span class="aide">Clique pour ajouter ton logo (PNG avec fond transparent, idéalement).</span></div></div>
-  <div class="grp"><span class="tit">Mon identité visuelle</span><div class="lig"><div class="pal"><span style="background:#7D7EE1"></span><span style="background:#C6BCFF"></span><span class="vide">+</span><span class="vide">+</span></div><span class="aide">Range ici les couleurs de ta marque.</span></div></div>
+  <div class="grp"><span class="tit">Mon identité visuelle</span><div class="lig"><div class="pal" id="id_pal"></div><span class="aide">Range ici les couleurs de ta marque.</span></div></div>
   <div class="grp"><span class="tit">Tes couleurs</span><div class="lig">
    <div class="sw"><label for="id_c1">Principale</label><input type="color" id="id_c1" value="#7D7EE1"></div>
    <div class="sw"><label for="id_c3">Secondaire</label><input type="color" id="id_c3" value="#C6BCFF"></div>
@@ -619,8 +676,8 @@
 const $=i=>document.getElementById(i);
 const KEY='koweb-v2';
 let DB={};try{DB=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){DB={}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
-const ctrls=root=>[...root.querySelectorAll('input:not([type=file]),textarea,select')];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));const w=document.getElementById('kw_full');if(w)w.remove()}catch(e){if(!document.getElementById('kw_full')){const w=document.createElement('div');w.id='kw_full';w.textContent='⚠️ Mémoire pleine : tes derniers changements ne sont pas enregistrés. Retire quelques images (preuves, logos) pour libérer de la place.';document.body.appendChild(w)}}};
+const ctrls=root=>[...root.querySelectorAll('input:not([type=file]):not(.ns),textarea:not(.ns),select:not(.ns)')];
 const vals=root=>ctrls(root).map(c=>c.value);
 const fill=(root,arr)=>{if(Array.isArray(arr))ctrls(root).forEach((c,k)=>{if(arr[k]!==undefined)c.value=arr[k]})};
 const tgl=(el,on)=>el.classList.toggle('on',on);
@@ -682,7 +739,7 @@ const S=[
  ["Les bonus","Bonus",0,`<div class="list" style="width:100%"><div class="bonus"><div class="f">Titre du bonus<input class="in" value="Atelier « Ma semaine type »"></div><div class="f">Valeur<input class="in" style="text-align:right;font-weight:700" value="67 €"></div><div class="f full">Description<input class="in" value="Un atelier vidéo de 45 minutes pour construire ta semaine idéale, avec le modèle à remplir."></div></div><span class="add">+ Ajouter un bonus</span></div>`,
  "Chaque bonus avec un titre, une description et sa valeur en euros. Seulement s'il complète vraiment l'offre.","Une session de questions en direct · 97 €"]]],
 ["6 · Ce qui la rassure","Lever ses derniers doutes",[
- ["Le prix · mes 3 tarifs","Prix et valeur",1,`<div class="tar"><div class="tc" style="border-color:#7D7EE1"><div class="nm">🏪 Tarif boutique</div><div class="ds">Le prix plein, celui de Shopify.</div><input class="in" value="… €"></div><div class="tc" style="border-color:#C9A227"><div class="nm">${HEART}Tarif membre</div><div class="ds">Pour tes clientes, dans leur tableau de bord.</div><input class="in" value="… €"></div><div class="tc" style="border-color:#1296AE"><div class="nm">📣 Tarif publicité</div><div class="ds">Le plus bas, pour tes pages liées à tes pubs.</div><input class="in" value="… €"></div></div><div class="f">Valeur totale<input class="in" value="… €"></div><div class="f">Paiement en plusieurs fois<input class="in" placeholder="Seulement si tu le proposes"></div>`,
+ ["Le prix · mes 3 tarifs","Prix et valeur",1,`<div class="tar"><div class="tc" style="border-color:#7D7EE1"><div class="nm">🏪 Tarif boutique</div><div class="ds">Le prix plein, celui de Shopify.</div><input class="in" placeholder="… €"></div><div class="tc" style="border-color:#C9A227"><div class="nm">${HEART}Tarif membre</div><div class="ds">Pour tes clientes, dans leur tableau de bord.</div><input class="in" placeholder="… €"></div><div class="tc" style="border-color:#1296AE"><div class="nm">📣 Tarif publicité</div><div class="ds">Le plus bas, pour tes pages liées à tes pubs.</div><input class="in" placeholder="… €"></div></div><div class="f">Valeur totale<input class="in" placeholder="… €"></div><div class="f">Paiement en plusieurs fois<input class="in" placeholder="Seulement si tu le proposes"></div>`,
  "Changé une fois ici, chaque tarif est mis à jour partout où il apparaît. La valeur totale d'abord, puis le vrai prix.","Valeur 311 € → aujourd'hui 297 €, ou 3 × 99 €."],
  ["La garantie","Garantie",0,`<span class="chip on gar">Satisfaite ou remboursée</span><span class="chip gar">Garantie de résultat sous conditions</span><span class="chip gar">Accès à vie et mises à jour</span><span class="chip gar">Aide si elle bloque</span><span class="chip gar">Pas de garantie</span><div class="f" style="flex:0 1 200px">Détail<input class="in" placeholder="Ex. : 14 jours"></div>`,
  "Pas obligatoire, mais elle rassure beaucoup. Pas de remboursement possible ? Rassure autrement : accès à vie, aide si elle bloque.","« Satisfaite ou remboursée pendant 14 jours. »"],
@@ -778,7 +835,7 @@ $('id_rs').onclick=()=>{
 $('id_lf').onchange=e=>{
   const f=e.target.files[0]; if(!f)return;
   const rd=new FileReader();
-  rd.onload=()=>{DB.logo=rd.result;save();showLogo('id_drop',DB.logo);$('id_pl').innerHTML=`<img src="${DB.logo}" alt="">`};
+  rd.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);DB.logo=c.toDataURL('image/png');save();showLogo('id_drop',DB.logo);$('id_pl').innerHTML=`<img src="${DB.logo}" alt="">`};im.src=rd.result};const _x=()=>{DB.logo=rd.result;save();showLogo('id_drop',DB.logo);$('id_pl').innerHTML=`<img src="${DB.logo}" alt="">`};
   rd.readAsDataURL(f);
 };
 
@@ -833,6 +890,7 @@ fill($('e'),DB.e);
 OFF_DEF=vals($('o'));
 fill($('o'),(DB.o||{})[CUR]); ofUp();
 fill($('r'),DB.r); rUp();
+window.KW={DB:DB,save:save,vals:vals,fill:fill,ofUp:ofUp,go:go,ctrls:ctrls,getCur:function(){return CUR},setCur:function(v){CUR=v},offDef:function(){return OFF_DEF},setOffDef:function(v){OFF_DEF=v}};
 go('acc');
 })();
 
@@ -855,13 +913,13 @@ function render(){
  F.forEach(function(f,fi){
   h+='<div class="fd'+(f.o||f.top?' on':'')+(f.top?' top':'')+'">';
   if(f.top){}
-  else if(EDIT) h+='<div class="fh"><span class="ic" style="background:'+esc(f.c||'#6566D6')+'" data-a="colf" data-f="'+fi+'" title="Changer la couleur">'+esc(ini(f.n))+'</span><input class="fi" data-f="'+fi+'" data-k="n" value="'+esc(f.n)+'" placeholder="Nom du dossier"><span class="x" data-a="delf" data-f="'+fi+'" title="Supprimer le dossier">✕</span></div>';
+  else if(EDIT) h+='<div class="fh" data-fold="'+fi+'"><span class="hd" draggable="true" data-df="'+fi+'" title="Glisser">⠿</span><span class="ic" style="background:'+esc(f.c||'#6566D6')+'" data-a="colf" data-f="'+fi+'" title="Changer la couleur">'+esc(ini(f.n))+'</span><input class="fi" data-f="'+fi+'" data-k="n" value="'+esc(f.n)+'" placeholder="Nom du dossier"><span class="x" data-a="delf" data-f="'+fi+'" title="Supprimer le dossier">✕</span></div>';
   else h+='<div class="fh" data-a="tog" data-f="'+fi+'"><span class="ch">▸</span><span class="ic" style="background:'+esc(f.c||'#6566D6')+'">'+esc(ini(f.n))+'</span>'+esc(f.n)+'<small>'+f.l.length+'</small></div>';
   if(f.o||EDIT||f.top){
-   h+='<div class="ls">';
+   h+='<div class="ls" data-zone="'+fi+'">';
    f.l.forEach(function(l,li){
     if(EDIT){
-     h+='<div class="le"><span class="ic" style="background:'+esc(l.c)+'" data-a="col" data-f="'+fi+'" data-l="'+li+'" title="Changer la couleur">'+esc(ini(l.n))+'</span><div class="lf"><input class="fi" data-f="'+fi+'" data-l="'+li+'" data-k="n" value="'+esc(l.n)+'" placeholder="Nom"><input class="fi" data-f="'+fi+'" data-l="'+li+'" data-k="u" value="'+esc(l.u)+'" placeholder="Lien https://…"></div><span class="x" data-a="dell" data-f="'+fi+'" data-l="'+li+'" title="Supprimer">✕</span></div>';
+     h+='<div class="le" data-f="'+fi+'" data-l="'+li+'"><span class="hd" draggable="true" data-dl="'+fi+':'+li+'" title="Glisser">⠿</span><span class="ic" style="background:'+esc(l.c)+'" data-a="col" data-f="'+fi+'" data-l="'+li+'" title="Changer la couleur">'+esc(ini(l.n))+'</span><div class="lf"><input class="fi" data-f="'+fi+'" data-l="'+li+'" data-k="n" value="'+esc(l.n)+'" placeholder="Nom"><input class="fi" data-f="'+fi+'" data-l="'+li+'" data-k="u" value="'+esc(l.u)+'" placeholder="Lien https://…"></div><span class="x" data-a="dell" data-f="'+fi+'" data-l="'+li+'" title="Supprimer">✕</span></div>';
     } else {
      var u=href(l.u);
      h+=(u?'<a class="lk" href="'+esc(u)+'" target="_blank" rel="noopener">':'<span class="lk off" title="Lien à ajouter dans « Modifier »">')+'<span class="ic" style="background:'+esc(l.c)+'">'+esc(ini(l.n))+'</span><span class="nm">'+esc(l.n)+'</span>'+(u?'<span class="go">↗</span></a>':'</span>');
@@ -894,6 +952,46 @@ S.addEventListener('input',function(e){
  o[t.dataset.k]=t.value;save();
  if(t.dataset.k==='n'&&t.dataset.l!=null){var ic=t.closest('.le').querySelector('.ic');ic.textContent=ini(t.value)}
 });
+var DR=null;
+function clr(){S.querySelectorAll('.ovt,.ovb,.ovin').forEach(function(x){x.classList.remove('ovt','ovb','ovin')})}
+function spot(e){
+ clr(); if(!DR)return null;
+ var y=e.clientY;
+ if(DR.t==='l'){
+  var row=e.target.closest('.le');
+  if(row){var r=row.getBoundingClientRect(),af=y>r.top+r.height/2;row.classList.add(af?'ovb':'ovt');return{f:+row.dataset.f,i:+row.dataset.l+(af?1:0)}}
+  var z=e.target.closest('[data-zone]')||(e.target.closest('.fd')&&e.target.closest('.fd').querySelector('[data-zone]'));
+  if(z){z.classList.add('ovin');return{f:+z.dataset.zone,i:F[+z.dataset.zone].l.length}}
+ } else {
+  var fd=e.target.closest('.fd');
+  if(fd&&!fd.classList.contains('top')){var h=fd.querySelector('[data-fold]'),k=+h.dataset.fold,r2=fd.getBoundingClientRect(),af2=y>r2.top+r2.height/2;fd.classList.add(af2?'ovb':'ovt');return{i:k+(af2?1:0)}}
+ }
+ return null;
+}
+S.addEventListener('dragstart',function(e){
+ var t=e.target.closest&&e.target.closest('[data-dl],[data-df]');if(!t)return;
+ if(t.dataset.dl){var p=t.dataset.dl.split(':');DR={t:'l',f:+p[0],l:+p[1]};var row=t.closest('.le')}
+ else{DR={t:'f',f:+t.dataset.df};var row=t.closest('.fd')}
+ try{e.dataTransfer.setData('text/plain','');e.dataTransfer.effectAllowed='move';e.dataTransfer.setDragImage(row,10,10)}catch(x){}
+ setTimeout(function(){row.classList.add('drg')},0);
+});
+S.addEventListener('dragover',function(e){if(!DR)return;if(spot(e)){e.preventDefault();e.dataTransfer.dropEffect='move'}});
+S.addEventListener('dragleave',function(e){if(!S.contains(e.relatedTarget))clr()});
+S.addEventListener('drop',function(e){
+ if(!DR)return;var p=spot(e);clr();if(!p)return;e.preventDefault();
+ if(DR.t==='l'){
+  var it=F[DR.f].l.splice(DR.l,1)[0],i=p.i;
+  if(p.f===DR.f&&DR.l<i)i--;
+  F[p.f].l.splice(i,0,it);F[p.f].o=true;
+ } else {
+  var fo=F.splice(DR.f,1)[0],j=p.i;
+  if(DR.f<j)j--;
+  if(j<1)j=1;
+  F.splice(j,0,fo);
+ }
+ DR=null;save();render();
+});
+S.addEventListener('dragend',function(){DR=null;clr();S.querySelectorAll('.drg').forEach(function(x){x.classList.remove('drg')})});
 render();
 })();
 </script><script>
@@ -903,5 +1001,405 @@ render();
   if(!app)return;
   function plein(){try{window.moveTo(screen.availLeft||0,screen.availTop||0);window.resizeTo(screen.availWidth,screen.availHeight)}catch(e){}}
   plein();window.addEventListener('load',plein);
+})();
+</script><script>
+(function(){
+  /* Ma palette (comme la Bibliothèque IA) : 5 couleurs de marque, avec leur code */
+  var boite=document.getElementById('id_pal'); if(!boite) return;
+  var K='koweb-palette', NB=5;
+  var CIBLES=[['id_c1','principale'],['id_c3','secondaire'],['id_cb','des boutons'],['of_c1','principale'],['of_c2','secondaire'],['of_c3','des boutons']];
+  var PAL;try{PAL=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!(PAL instanceof Array)) PAL=['#7D7EE1','#C6BCFF'];
+  while(PAL.length<NB) PAL.push(''); PAL=PAL.slice(0,NB);
+  function garde(){try{localStorage.setItem(K,JSON.stringify(PAL))}catch(e){}}
+  function valide(v){return typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v)}
+  function propre(v){
+    if(typeof v!=='string') return '';
+    v=v.replace(/[\s;,]/g,'').replace(/^#+/,'');
+    if(/^[0-9a-fA-F]{3}$/.test(v)) v=v[0]+v[0]+v[1]+v[1]+v[2]+v[2];
+    if(!/^[0-9a-fA-F]{6}$/.test(v)) return '';
+    return '#'+v.toUpperCase();
+  }
+  var champs=[];
+  for(var i=0;i<NB;i++){
+    var c=document.createElement('span'); c.className='pal-case';
+    var slot=document.createElement('span'); slot.className='pal-slot';
+    var inp=document.createElement('input'); inp.type='color'; inp.className='ns';
+    inp.setAttribute('aria-label','Couleur '+(i+1)+' de ma palette');
+    var x=document.createElement('button'); x.type='button'; x.className='pal-x'; x.innerHTML='&times;'; x.title='Retirer cette couleur';
+    slot.appendChild(inp); slot.appendChild(x);
+    var txt=document.createElement('input'); txt.type='text'; txt.className='pal-hex ns';
+    txt.maxLength=9; txt.spellcheck=false; txt.autocomplete='off'; txt.placeholder='#______';
+    txt.setAttribute('aria-label','Code de la couleur '+(i+1));
+    c.appendChild(slot); c.appendChild(txt); boite.appendChild(c);
+    champs.push({slot:slot,inp:inp,txt:txt});
+    (function(n,inp2,slot2,x2,txt2){
+      inp2.addEventListener('input',function(e){e.stopPropagation();PAL[n]=propre(inp2.value)||inp2.value;garde();slot2.classList.remove('vide');txt2.value=PAL[n];dessine()});
+      x2.addEventListener('click',function(){PAL[n]='';garde();montre();dessine()});
+      txt2.addEventListener('input',function(e){e.stopPropagation();var v=propre(txt2.value);if(!v)return;PAL[n]=v;garde();inp2.value=v;slot2.classList.remove('vide');dessine()});
+      txt2.addEventListener('blur',function(){var v=propre(txt2.value);if(v)PAL[n]=v;else if(txt2.value.replace(/[\s#]/g,'')==='')PAL[n]='';garde();montre();dessine()});
+      txt2.addEventListener('keydown',function(e){if(e.key==='Enter')txt2.blur()});
+    })(i,inp,slot,x,txt);
+  }
+  function montre(){
+    for(var i=0;i<NB;i++){var ok=valide(PAL[i]);champs[i].inp.value=ok?PAL[i]:'#FFFFFF';champs[i].txt.value=ok?PAL[i].toUpperCase():'';champs[i].slot.classList.toggle('vide',!ok)}
+  }
+  /* le petit panneau qui s'ouvre au clic sur une couleur */
+  var OUVERT=null;
+  function ferme(){if(!OUVERT)return;OUVERT.querySelector('.coul-pop').hidden=true;OUVERT=null}
+  document.addEventListener('click',function(e){if(OUVERT&&!OUVERT.contains(e.target))ferme()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')ferme()});
+  function enveloppe(id){
+    var inp=document.getElementById(id); if(!inp) return null;
+    if(inp.parentNode.classList.contains('coul')) return inp.parentNode;
+    var env=document.createElement('span'); env.className='coul sans-palette';
+    inp.parentNode.insertBefore(env,inp); env.appendChild(inp);
+    var bt=document.createElement('button'); bt.type='button'; bt.className='coul-btn'; bt.setAttribute('aria-label','Choisir parmi les couleurs de ma marque');
+    var pop=document.createElement('div'); pop.className='coul-pop'; pop.hidden=true;
+    var r=document.createElement('span'); r.className='pastilles';
+    var autre=document.createElement('button'); autre.type='button'; autre.className='coul-autre'; autre.textContent='Autre couleur…';
+    pop.appendChild(r); pop.appendChild(autre); env.appendChild(bt); env.appendChild(pop);
+    bt.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var deja=(OUVERT===env);ferme();if(deja)return;pop.hidden=false;OUVERT=env});
+    autre.addEventListener('click',function(){ferme();inp.click()});
+    return env;
+  }
+  function dessine(){
+    var aucune=!PAL.some(valide);
+    CIBLES.forEach(function(cb){
+      var env=enveloppe(cb[0]); if(!env) return;
+      env.classList.toggle('sans-palette',aucune);
+      var r=env.querySelector('.pastilles'); r.innerHTML='';
+      PAL.forEach(function(hex){
+        if(!valide(hex)) return;
+        var b=document.createElement('button'); b.type='button'; b.className='pastille'; b.style.background=hex;
+        b.title='Mettre cette couleur en couleur '+cb[1];
+        b.addEventListener('click',function(){var e=document.getElementById(cb[0]);e.value=hex.toLowerCase();e.dispatchEvent(new Event('input',{bubbles:true}));ferme()});
+        r.appendChild(b);
+      });
+    });
+  }
+  montre(); dessine();
+})();
+</script><script>
+(function(){
+/* Rend cliquables et modifiables les parties des maquettes qui étaient figées */
+var KW=window.KW; if(!KW) return;
+var DB=KW.DB, $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function save(){KW.save()}
+function grp(root,titre){var r=null;root.querySelectorAll('.grp').forEach(function(g){var t=g.querySelector('.tit');if(t&&t.firstChild&&t.firstChild.textContent.trim()===titre)r=g});return r}
+function lig(root,titre){var g=grp(root,titre);return g?g.querySelector('.lig'):null}
+function toast(msg){var t=$('of_toast');if(!t)return;t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function addChip(el,label,onAdd){ /* « + Ajouter » qui devient un petit champ */
+  el.onclick=function(){
+    if(el.querySelector('input'))return;
+    el.innerHTML='<input class="ns chin" placeholder="'+esc(label)+'">';
+    var i=el.querySelector('input');i.focus();
+    var done=false,fin=function(ok){if(done)return;done=true;var v=i.value.trim();if(ok&&v)onAdd(v);else el.textContent='+ Ajouter'+(el.dataset.suite||'')};
+    i.onkeydown=function(e){if(e.key==='Enter')fin(true);if(e.key==='Escape')fin(false)};
+    i.onblur=function(){fin(true)};
+  };
+}
+
+/* ================= MON ENTREPRISE ================= */
+var E=DB.ent=DB.ent||{tu:'Tutoiement',ton:'Ton chaleureux',ban:['booster','hack'],cibles:[
+  {id:'c1',nom:'👩‍👧 Sophie, la maman débordée',f:['34 ans, maman de 2 enfants, salariée qui lance son activité de coach le soir','« Je n\'ai jamais le temps », « je me sens nulle en technique »','Vivre de son activité, avoir des soirées libres','Peur de perdre son argent, « ça ne marchera pas pour moi »','Des vidéos YouTube gratuites, une formation trop technique','« J\'ai l\'impression de courir après le temps toute la journée »','Instagram, groupes Facebook de mamans entrepreneures']}]};
+var CR=[['Qui elle est et sa situation',1],['Ses douleurs',1],['Ses désirs',1],['Ses peurs et ses doutes',0],['Ce qu\'elle a déjà essayé',0],['Ses phrases à elle',0],['Où la trouver',0]];
+var EDITC=null;
+function rRegles(){
+  var L=lig($('e'),'Mes règles');if(!L)return;
+  var h='';
+  [['Tutoiement','Vouvoiement','tu'],['Ton chaleureux','Ton expert','ton']].forEach(function(p){p.slice(0,2).forEach(function(n){h+='<span class="chip'+(E[p[2]]===n?' on':'')+'" data-k="'+p[2]+'" data-v="'+esc(n)+'">'+esc(n)+'</span>'})});
+  h+='<div style="width:100%;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:4px">Mots à bannir</div>';
+  E.ban.forEach(function(w,i){h+='<span class="chip ban" data-ban="'+i+'" title="Retirer">'+esc(w)+' ✕</span>'});
+  h+='<span class="chip add" id="e_addban">+ Ajouter</span>';
+  L.innerHTML=h;
+  L.querySelectorAll('[data-k]').forEach(function(c){c.onclick=function(){E[c.dataset.k]=c.dataset.v;save();rRegles()}});
+  L.querySelectorAll('[data-ban]').forEach(function(c){c.onclick=function(){E.ban.splice(+c.dataset.ban,1);save();rRegles();rMotsO()}});
+  addChip($('e_addban'),'Un mot, puis Entrée',function(v){E.ban.push(v);save();rRegles();rMotsO()});
+}
+function rCibles(){
+  var L=lig($('e'),'Mes cibles');if(!L)return;
+  var h='';
+  E.cibles.forEach(function(c,ci){
+    var ed=EDITC===c.id;
+    h+='<div class="cible" data-c="'+c.id+'"><div class="ch">'+(ed?'<input class="ns cin" data-cn="'+ci+'" value="'+esc(c.nom)+'" placeholder="Prénom et petit portrait (ex. : 👩 Julie, la reconvertie)">':'<span>'+esc(c.nom||'Nouvelle cible')+'</span>')+
+       '<span class="cact">'+(ed?'<span class="cdel" data-cdel="'+ci+'">Supprimer</span>':'')+'<span class="cmod" data-cmod="'+c.id+'">'+(ed?'✓ Terminé':'Modifier')+'</span></span></div>';
+    CR.forEach(function(r,ri){
+      h+='<div class="cr"><b>'+esc(r[0])+(r[1]?'<span class="ob">Obligatoire</span>':'')+'</b>'+(ed?'<textarea class="ns cta" data-ci="'+ci+'" data-ri="'+ri+'" rows="2">'+esc(c.f[ri]||'')+'</textarea>':'<span>'+(c.f[ri]?esc(c.f[ri]):'<i class="vide">À remplir</i>')+'</span>')+'</div>';
+    });
+    h+='</div>';
+  });
+  h+='<span class="chip add" id="e_addc">+ Ajouter une cible</span>';
+  L.innerHTML=h;
+  L.querySelectorAll('[data-cmod]').forEach(function(b){b.onclick=function(){EDITC=EDITC===b.dataset.cmod?null:b.dataset.cmod;rCibles();rCiblesO();fillE()}});
+  L.querySelectorAll('[data-cdel]').forEach(function(b){b.onclick=function(){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Sûre ? Clique encore';return}var id=E.cibles[+b.dataset.cdel].id;E.cibles.splice(+b.dataset.cdel,1);EDITC=null;Object.keys(DB.od||{}).forEach(function(k){var o=DB.od[k];if(o.cibles)o.cibles=o.cibles.filter(function(x){return x!==id})});save();rCibles();rCiblesO();fillE()}});
+  L.querySelectorAll('[data-cn]').forEach(function(i){i.oninput=function(){E.cibles[+i.dataset.cn].nom=i.value;save()}});
+  L.querySelectorAll('[data-ci]').forEach(function(i){i.oninput=function(){E.cibles[+i.dataset.ci].f[+i.dataset.ri]=i.value;save();fillE()}});
+  $('e_addc').onclick=function(){var c={id:uid(),nom:'',f:['','','','','','','']};E.cibles.push(c);EDITC=c.id;save();rCibles();rCiblesO();fillE();var i=L.querySelector('[data-c="'+c.id+'"] .cin');if(i)i.focus()};
+}
+function fillE(){
+  var root=$('e'),n=0,t=0;
+  root.querySelectorAll('.bord > .grp input.in, .bord > .grp textarea.in').forEach(function(c){t++;if(c.value.trim())n++});
+  t++;if(E.cibles.some(function(c){return c.f[0]&&c.f[1]&&c.f[2]}))n++;
+  t++;if(OF.length)n++;
+  var p=Math.round(n/t*100),f=root.querySelector('.fill');
+  if(f){f.firstChild.textContent='Ton entreprise est remplie à '+p+' %';f.querySelector('i').style.width=p+'%'}
+}
+
+/* ================= MES OFFRES ================= */
+var O=$('o');
+/* champs fixes qui deviennent des listes : on les retire du DOM et on reclasse les données déjà enregistrées */
+var DYN=['Pour qui','Ses douleurs','Ta méthode','Les avant / après','Les bénéfices','Ce qu\'elle reçoit','Les bonus','Les objections','Mes preuves','Mots à bannir','Mots-clés'];
+var before=KW.ctrls(O);
+var extract={};
+DYN.forEach(function(t){var L=lig(O,t);if(!L)return;extract[t]=[].slice.call(L.querySelectorAll('input,textarea,select')).map(function(c){return before.indexOf(c)}).filter(function(i){return i>=0})});
+var gone=[].concat.apply([],Object.keys(extract).map(function(k){return extract[k]}));
+var keep=before.map(function(c,i){return i}).filter(function(i){return gone.indexOf(i)<0});
+function remap(a){return Array.isArray(a)?keep.map(function(i){return a[i]}):a}
+var oldDef=KW.offDef();
+if(!DB.omig){
+  DB.od=DB.od||{};
+  Object.keys(DB.o||{}).forEach(function(k){
+    var a=DB.o[k];if(!Array.isArray(a))return;
+    var d=DB.od[k]=DB.od[k]||{};
+    var bi=extract['Les bonus']||[];
+    if(bi.length===3&&a[bi[0]]!==undefined)d.bonus=[{t:a[bi[0]]||'',v:a[bi[1]]||'',d:a[bi[2]]||''}];
+    DB.o[k]=remap(a);
+  });
+  DB.omig=1;save();
+}
+DYN.forEach(function(t){var L=lig(O,t);if(L)L.innerHTML=''});
+KW.setOffDef(remap(oldDef).map(function(v){return /^#[0-9a-f]{6}$/i.test(v||'')?v:''})); /* une nouvelle offre part vide */
+var STAT=KW.ctrls(O); /* champs fixes, dans l'ordre */
+if(DB.o&&DB.o[KW.getCur()])KW.fill(O,DB.o[KW.getCur()]); /* on remplit à nouveau, dans le bon ordre */
+function idxOf(label){var r=-1;STAT.forEach(function(c,i){var f=c.closest('.f');if(r<0&&f&&f.firstChild&&f.firstChild.textContent.trim()===label)r=i});return r}
+var I_TYPE=idxOf('Type'),I_PRIX=STAT.indexOf(O.querySelector('.tc .in'));
+
+var OF=DB.offres=DB.offres||[{n:'Templates Express',t:'Templates'},{n:'Freebie Irrésistible',t:'Formation'}];
+var DEFOD=function(){return{cibles:[],douleurs:['Peut-être que tu postes tous les jours sans que personne ne s\'inscrive…'],methode:[],avap:[['','']],benef:[['','']],recoit:[['','']],bonus:[{t:'',v:'',d:''}],gar:0,obj:[['Prix · « C\'est trop cher pour moi »',''],['Temps · « Je n\'ai pas le temps »','']],preuves:[],ban:[],mots:['créer un freebie','liste e-mail'],useId:false,logo:''}};
+function OD(){var k=KW.getCur();DB.od=DB.od||{};var d=DB.od[k];if(!d){d=DB.od[k]=DEFOD()}var df=DEFOD();Object.keys(df).forEach(function(x){if(d[x]===undefined)d[x]=df[x]});return d}
+
+function rTabs(){
+  var box=O.querySelector('.offs'),cur=KW.getCur(),h='';
+  OF.forEach(function(o,i){h+='<div class="of'+(o.n===cur?' on':'')+'" data-of="'+i+'"><b>'+esc(o.n)+'</b><small>'+esc(o.t||'Offre')+'</small></div>'});
+  h+='<div class="of add" id="o_addof">+ Ajouter une offre</div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-of]').forEach(function(d){d.onclick=function(){switchTo(OF[+d.dataset.of].n)}});
+  $('o_addof').onclick=newOffer;
+}
+function switchTo(name){
+  DB.o=DB.o||{};DB.o[KW.getCur()]=KW.vals(O);
+  KW.setCur(name);KW.fill(O,DB.o[name]||KW.offDef());
+  if(!DB.o[name])DB.o[name]=KW.vals(O);
+  save();rOffer();
+}
+function newOffer(){
+  var n='Nouvelle offre',k=2;while(OF.some(function(o){return o.n===n}))n='Nouvelle offre '+(k++);
+  OF.push({n:n,t:''});DB.od=DB.od||{};DB.od[n]=DEFOD();DB.od[n].douleurs=[];DB.od[n].mots=[];DB.od[n].obj=[];
+  DB.o=DB.o||{};DB.o[KW.getCur()]=KW.vals(O);
+  KW.setCur(n);KW.fill(O,KW.offDef().map(function(){return ''}));
+  O.querySelectorAll('input[type=color]').forEach(function(c,i){c.value=['#7d7ee1','#c6bcff','#7d7ee1'][i]||'#7d7ee1'});
+  DB.o[n]=KW.vals(O);save();rOffer();
+  var h=O.querySelector('.head h3');h.focus();try{document.getSelection().selectAllChildren(h)}catch(e){}
+}
+function rename(nv){
+  var old=KW.getCur();nv=nv.trim();
+  if(!nv||nv===old||OF.some(function(o){return o.n===nv})){O.querySelector('.head h3').textContent=old;return}
+  OF.forEach(function(o){if(o.n===old)o.n=nv});
+  DB.o[nv]=DB.o[old]||KW.vals(O);delete DB.o[old];
+  if(DB.od&&DB.od[old]){DB.od[nv]=DB.od[old];delete DB.od[old]}
+  KW.setCur(nv);save();rTabs();rSummary();
+}
+/* le titre de l'offre se renomme en cliquant dessus */
+(function(){
+  var h=O.querySelector('.head h3');h.contentEditable='true';h.spellcheck=false;h.title='Clique pour renommer l\'offre';
+  h.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();h.blur()}};
+  h.onblur=function(){rename(h.textContent)};
+  var acts=O.querySelector('.head .acts'),b=acts.querySelectorAll('.sm');
+  b[0].onclick=function(){ /* Dupliquer */
+    var cur=KW.getCur(),n=cur+' (copie)',k=2;while(OF.some(function(o){return o.n===n}))n=cur+' (copie '+(k++)+')';
+    DB.o[cur]=KW.vals(O);var t=(OF.filter(function(o){return o.n===cur})[0]||{}).t||'';
+    OF.push({n:n,t:t});DB.o[n]=DB.o[cur].slice();DB.od[n]=JSON.parse(JSON.stringify(OD()));
+    save();switchTo(n);toast('✓ Offre dupliquée');
+  };
+  b[1].onclick=function(){toast('L\'historique des versions arrive bientôt')};
+  b[2].onclick=function(){toast('Remplir avec Kowi arrive bientôt')};
+  var del=document.createElement('span');del.className='sm';del.textContent='Supprimer';acts.insertBefore(del,b[0]);
+  del.onclick=function(){
+    if(OF.length<2){toast('Il faut garder au moins une offre');return}
+    if(!del.dataset.sure){del.dataset.sure=1;del.textContent='Sûre ? Clique encore';setTimeout(function(){del.dataset.sure='';del.textContent='Supprimer'},3000);return}
+    var cur=KW.getCur();OF.splice(OF.findIndex(function(o){return o.n===cur}),1);delete DB.o[cur];if(DB.od)delete DB.od[cur];
+    del.dataset.sure='';del.textContent='Supprimer';
+    KW.setCur(OF[0].n);KW.fill(O,DB.o[OF[0].n]||KW.offDef());save();rOffer();
+  };
+})();
+
+function listText(t,key,ph,addLbl){
+  var L=lig(O,t);if(!L)return;var d=OD(),h='<div class="list">';
+  d[key].forEach(function(v,i){h+='<div class="lrow"><input class="in ns" data-i="'+i+'" value="'+esc(v)+'" placeholder="'+esc(ph)+'"><span class="del" data-del="'+i+'" title="Retirer">✕</span></div>'});
+  h+='<span class="add">'+esc(addLbl)+'</span></div>';L.innerHTML=h;
+  L.querySelectorAll('input').forEach(function(i){i.oninput=function(){OD()[key][+i.dataset.i]=i.value;save();rFill()}});
+  L.querySelectorAll('[data-del]').forEach(function(x){x.onclick=function(){OD()[key].splice(+x.dataset.del,1);save();listText(t,key,ph,addLbl);rFill()}});
+  L.querySelector('.add').onclick=function(){OD()[key].push('');save();listText(t,key,ph,addLbl);var ins=L.querySelectorAll('input');ins[ins.length-1].focus()};
+}
+function listPair(t,key,a,b,addLbl,eur){
+  var L=lig(O,t);if(!L)return;var d=OD(),h='<div class="list" style="width:100%">';
+  d[key].forEach(function(v,i){h+='<div class="pair"><input class="in ns" data-i="'+i+'" data-j="0" value="'+esc(v[0])+'" placeholder="'+esc(a)+'">'+(eur?'':'→')+'<input class="in ns'+(eur?' eur':'')+'" data-i="'+i+'" data-j="1" value="'+esc(v[1])+'" placeholder="'+esc(b)+'"><span class="del" data-del="'+i+'" title="Retirer">✕</span></div>'});
+  h+='<span class="add">'+esc(addLbl)+'</span></div>';L.innerHTML=h;
+  L.querySelectorAll('input').forEach(function(i){i.oninput=function(){OD()[key][+i.dataset.i][+i.dataset.j]=i.value;save();rFill()}});
+  L.querySelectorAll('[data-del]').forEach(function(x){x.onclick=function(){OD()[key].splice(+x.dataset.del,1);save();listPair(t,key,a,b,addLbl,eur);rFill()}});
+  L.querySelector('.add').onclick=function(){OD()[key].push(['','']);save();listPair(t,key,a,b,addLbl,eur);var ins=L.querySelectorAll('input');ins[ins.length-2].focus()};
+}
+function rBonus(){
+  var L=lig(O,'Les bonus');if(!L)return;var h='<div class="list" style="width:100%">';
+  OD().bonus.forEach(function(b,i){h+='<div class="bonus"><span class="del bdel" data-del="'+i+'" title="Retirer ce bonus">✕</span><div class="f">Titre du bonus<input class="in ns" data-i="'+i+'" data-k="t" value="'+esc(b.t)+'" placeholder="Ex. : Atelier « Ma semaine type »"></div><div class="f">Valeur<input class="in ns" style="text-align:right;font-weight:700" data-i="'+i+'" data-k="v" value="'+esc(b.v)+'" placeholder="… €"></div><div class="f full">Description<input class="in ns" data-i="'+i+'" data-k="d" value="'+esc(b.d)+'" placeholder="Ce qu\'il contient, en une phrase"></div></div>'});
+  h+='<span class="add">+ Ajouter un bonus</span></div>';L.innerHTML=h;
+  L.querySelectorAll('input').forEach(function(i){i.oninput=function(){OD().bonus[+i.dataset.i][i.dataset.k]=i.value;save()}});
+  L.querySelectorAll('[data-del]').forEach(function(x){x.onclick=function(){OD().bonus.splice(+x.dataset.del,1);save();rBonus()}});
+  L.querySelector('.add').onclick=function(){OD().bonus.push({t:'',v:'',d:''});save();rBonus()};
+}
+function rObj(){
+  var L=lig(O,'Les objections');if(!L)return;var h='<div class="ob2">';
+  OD().obj.forEach(function(o,i){h+='<div><span class="del bdel" data-del="'+i+'" title="Retirer">✕</span><input class="ns obq" data-i="'+i+'" data-j="0" value="'+esc(o[0])+'" placeholder="Son objection, ex. : Prix · « C\'est trop cher pour moi »"><textarea class="ns obr" rows="1" data-i="'+i+'" data-j="1" placeholder="Ta réponse…">'+esc(o[1])+'</textarea></div>'});
+  h+='</div><div class="list" style="width:100%"><span class="add">+ Ajouter une objection</span></div>';L.innerHTML=h;
+  L.querySelectorAll('[data-j]').forEach(function(i){i.oninput=function(){OD().obj[+i.dataset.i][+i.dataset.j]=i.value;save()}});
+  L.querySelectorAll('[data-del]').forEach(function(x){x.onclick=function(){OD().obj.splice(+x.dataset.del,1);save();rObj()}});
+  L.querySelector('.add').onclick=function(){OD().obj.push(['','']);save();rObj()};
+}
+function rPreuves(){
+  var L=lig(O,'Mes preuves');if(!L)return;var h='<div class="pv">';
+  OD().preuves.forEach(function(p,i){h+='<div class="pf"><span class="del bdel" data-del="'+i+'" title="Retirer">✕</span><div class="th">'+(p.img?'<img src="'+p.img+'" alt="">':'💬')+'</div><span>'+esc(p.n||'Capture')+'</span></div>'});
+  h+='<label class="pf add">+ Ajouter<input type="file" accept="image/*" class="ns" hidden></label></div>';L.innerHTML=h;
+  L.querySelectorAll('[data-del]').forEach(function(x){x.onclick=function(){OD().preuves.splice(+x.dataset.del,1);save();rPreuves()}});
+  L.querySelector('input[type=file]').onchange=function(e){
+    var f=e.target.files[0];if(!f)return;var rd=new FileReader();
+    rd.onload=function(){var im=new Image();im.onload=function(){var m=480,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      OD().preuves.push({n:f.name.replace(/\.[^.]+$/,'').slice(0,20),img:c.toDataURL('image/jpeg',.8)});try{save()}catch(x){}rPreuves()};im.src=rd.result};
+    rd.readAsDataURL(f);
+  };
+}
+function rCiblesO(){
+  var L=lig(O,'Pour qui');if(!L)return;var d=OD(),h='';
+  E.cibles.forEach(function(c){h+='<span class="chip'+(d.cibles.indexOf(c.id)>=0?' on':'')+'" data-cid="'+c.id+'">'+esc(c.nom||'Nouvelle cible')+'</span>'});
+  h+='<span class="chip add" id="o_addc" data-suite=" une cible">+ Ajouter une cible</span><span class="note">Une nouvelle cible ajoutée ici s\'ajoute aussi automatiquement dans « Mon entreprise ».</span>';
+  L.innerHTML=h;
+  L.querySelectorAll('[data-cid]').forEach(function(c){c.onclick=function(){var a=OD().cibles,k=a.indexOf(c.dataset.cid);if(k>=0)a.splice(k,1);else a.push(c.dataset.cid);save();rCiblesO();rFill()}});
+  addChip($('o_addc'),'Son prénom, puis Entrée',function(v){var c={id:uid(),nom:v,f:['','','','','','','']};E.cibles.push(c);OD().cibles.push(c.id);save();rCiblesO();rCibles();fillE();rFill();toast('✓ Cible ajoutée aussi dans Mon entreprise')});
+}
+function rMotsO(){
+  var L=lig(O,'Mots à bannir');if(L){var d=OD(),h='<span class="chip her">De mon entreprise</span>';
+    E.ban.forEach(function(w){h+='<span class="chip ban" style="cursor:default;opacity:.75" title="À modifier dans Mon entreprise">'+esc(w)+'</span>'});
+    h+='<span class="chip her">Cette offre</span>';
+    d.ban.forEach(function(w,i){h+='<span class="chip ban" data-b="'+i+'" title="Retirer">'+esc(w)+' ✕</span>'});
+    h+='<span class="chip add" id="o_addban">+ Ajouter</span>';L.innerHTML=h;
+    L.querySelectorAll('[data-b]').forEach(function(c){c.onclick=function(){OD().ban.splice(+c.dataset.b,1);save();rMotsO()}});
+    addChip($('o_addban'),'Un mot, puis Entrée',function(v){OD().ban.push(v);save();rMotsO()});}
+  var K=lig(O,'Mots-clés');if(K){var h2='';
+    OD().mots.forEach(function(w,i){h2+='<span class="chip kw" data-m="'+i+'" title="Retirer">'+esc(w)+' ✕</span>'});
+    h2+='<span class="chip add" id="o_addkw">+ Ajouter</span>';K.innerHTML=h2;
+    K.querySelectorAll('[data-m]').forEach(function(c){c.onclick=function(){OD().mots.splice(+c.dataset.m,1);save();rMotsO()}});
+    addChip($('o_addkw'),'Un mot-clé, puis Entrée',function(v){OD().mots.push(v);save();rMotsO()});}
+}
+function rGar(){
+  var g=O.querySelectorAll('.gar'),d=OD();
+  g.forEach(function(c,i){c.classList.toggle('on',i===d.gar);c.onclick=function(){OD().gar=i;save();rGar()}});
+}
+function rToggle(){
+  var tg=$('of_tg'),cols=$('of_cols'),d=OD();
+  tg.classList.toggle('on',!!d.useId);cols.classList.toggle('off',!!d.useId);
+  tg.onclick=function(){OD().useId=!OD().useId;save();rToggle()};
+  var dr=$('of_drop'),inp=dr.querySelector('input');
+  dr.innerHTML=d.logo?'<img src="'+d.logo+'" alt="">':'+';dr.appendChild(inp);
+  inp.onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);OD().logo=c.toDataURL('image/png');save();rToggle()};im.src=rd.result};rd.readAsDataURL(f)};
+}
+/* fiche remplie à x %, et ce qui manque pour la page de vente */
+var OBL=[['Les infos'],['La promesse'],['Pour qui','cibles'],['Ses douleurs','douleurs'],['Mon histoire avec cette offre'],['Les bénéfices','benef'],['Ce qu\'elle reçoit','recoit'],['Le prix · mes 3 tarifs']];
+function filled(titre,key){
+  var d=OD();
+  if(key){var a=d[key];return a.some(function(v){return Array.isArray(v)?v.every(function(x){return String(x).trim()}):typeof v==='string'?v.trim():!!v})}
+  var L=lig(O,titre);if(!L)return true;
+  return [].slice.call(L.querySelectorAll('input.in:not(.ns),textarea.in:not(.ns)')).some(function(c){return c.value.trim()});
+}
+function rFill(){
+  var tot=0,ok=0;
+  O.querySelectorAll('#of_bord .grp').forEach(function(g){var t=g.querySelector('.tit').firstChild.textContent.trim();var key={'Pour qui':'cibles','Ses douleurs':'douleurs','Ta méthode':'methode','Les avant / après':'avap','Les bénéfices':'benef','Ce qu\'elle reçoit':'recoit','Les bonus':'bonus','Les objections':'obj','Mes preuves':'preuves','Mots-clés':'mots'}[t];
+    if(t==='Le logo et les couleurs'||t==='Mots à bannir'||t==='La garantie')return;tot++;
+    if(key==='bonus'){if(OD().bonus.some(function(b){return b.t.trim()}))ok++;return}
+    if(key==='obj'){if(OD().obj.some(function(o){return o[1].trim()}))ok++;return}
+    if(filled(t,key))ok++});
+  var p=tot?Math.round(ok/tot*100):0,f=O.querySelector('.head .fill');
+  f.firstChild.textContent='Fiche remplie à '+p+' %';f.querySelector('.bar i').style.width=p+'%';
+  var manque=OBL.filter(function(o){return !filled(o[0],o[1])}).map(function(o){return o[0]});
+  var gen=O.querySelector('.gen');
+  if(!manque.length){gen.innerHTML='✓ Tout ce qu\'il faut pour ta page de vente est rempli.<span class="g">Générer ma page</span>'}
+  else gen.innerHTML='⚠️ Pour générer ta page de vente, il te manque : '+manque.map(function(m){return '<b>'+esc(m)+'</b>'}).join(', ').replace(/, ([^,]*)$/,' et $1')+'.<span class="g">Générer ma page</span>';
+  gen.querySelector('.g').onclick=function(){toast(manque.length?'Remplis d\'abord ce qui manque':'La génération de page arrive bientôt')};
+  rSummary();fillE();
+}
+function rOffer(){
+  var cur=KW.getCur();O.querySelector('.head h3').textContent=cur;
+  rTabs();rCiblesO();listText('Ses douleurs','douleurs','Peut-être que…','+ Ajouter une douleur');
+  listText('Ta méthode','methode','Ex. : Clarté — tu sais enfin quoi offrir','+ Ajouter une étape');
+  listPair('Les avant / après','avap','Avant : …','Après : …','+ Ajouter un avant / après');
+  listPair('Les bénéfices','benef','Avantage','résultat','+ Ajouter un bénéfice');
+  listPair('Ce qu\'elle reçoit','recoit','Élément','… €','+ Ajouter un élément',true);
+  rBonus();rObj();rPreuves();rMotsO();rGar();rToggle();KW.ofUp();rFill();
+}
+/* le type de l'offre et les champs fixes mettent à jour onglets, résumé et jauge */
+O.addEventListener('input',function(e){
+  if(e.target.classList.contains('ns'))return;
+  var i=STAT.indexOf(e.target);
+  if(i===I_TYPE){var cur=KW.getCur();OF.forEach(function(o){if(o.n===cur)o.t=e.target.value});save();rTabs()}
+  setTimeout(rFill,0);
+});
+
+/* résumé des offres dans Mon entreprise */
+function rSummary(){
+  var L=lig($('e'),'Mes offres');if(!L)return;var h='<div class="cards">';
+  OF.forEach(function(o,i){var a=o.n===KW.getCur()?KW.vals(O):(DB.o||{})[o.n]||[];var pr=(a[I_PRIX]||'').trim(),ty=(a[I_TYPE]||o.t||'').trim();
+    h+='<div class="cd" data-go="'+i+'"><b>'+esc(o.n)+'</b><small>'+esc(ty||'Type à préciser')+'</small><span class="pr">'+(pr?esc(/\d$/.test(pr)?pr+' €':pr):'Prix à définir')+'</span></div>'});
+  h+='<div class="add" id="e_addof">+ Ajouter une offre</div></div>';L.innerHTML=h;
+  L.querySelectorAll('[data-go]').forEach(function(c){c.onclick=function(){KW.go('of');switchTo(OF[+c.dataset.go].n)}});
+  $('e_addof').onclick=function(){KW.go('of');newOffer()};
+}
+
+/* ================= ACCUEIL ================= */
+(function(){
+  /* recherche */
+  var s=document.querySelector('#b .srch');
+  if(s){
+    s.innerHTML='<span>🔍</span><input class="ns sq" placeholder="Rechercher partout : offres, pages, blocs, ressources…"><div class="sres" hidden></div>';
+    var q=s.querySelector('.sq'),r=s.querySelector('.sres');
+    q.oninput=function(){
+      var v=q.value.toLowerCase().trim();if(!v){r.hidden=true;return}
+      var res=[];
+      [['Mon identité','id'],['Mon entreprise','ent'],['Mes offres','of'],['Mes ressources','rs'],['Bien démarrer','bd'],['Admin','adm']].forEach(function(p){if(p[0].toLowerCase().indexOf(v)>=0)res.push({t:p[0],s:'Onglet',go:function(){KW.go(p[1])}})});
+      OF.forEach(function(o){if(o.n.toLowerCase().indexOf(v)>=0)res.push({t:o.n,s:'Offre',go:function(){KW.go('of');switchTo(o.n)}})});
+      E.cibles.forEach(function(c){if((c.nom+' '+c.f.join(' ')).toLowerCase().indexOf(v)>=0)res.push({t:c.nom,s:'Cible',go:function(){KW.go('ent')}})});
+      document.querySelectorAll('#r .cd').forEach(function(c){if(c.dataset.k.indexOf(v)>=0)res.push({t:c.querySelector('h4').textContent,s:'Ressource',go:function(){KW.go('rs');var rq=$('rs_q');rq.value=v;rq.dispatchEvent(new Event('input',{bubbles:true}))}})});
+      r.innerHTML=res.length?res.slice(0,8).map(function(x,i){return '<div class="sr" data-i="'+i+'"><b>'+esc(x.t)+'</b><small>'+esc(x.s)+'</small></div>'}).join(''):'<div class="sr none">Rien trouvé pour « '+esc(q.value)+' »</div>';
+      r.hidden=false;
+      r.querySelectorAll('[data-i]').forEach(function(d){d.onmousedown=function(e){e.preventDefault();res[+d.dataset.i].go();q.value='';r.hidden=true}});
+    };
+    q.onblur=function(){setTimeout(function(){r.hidden=true},150)};
+    q.onkeydown=function(e){if(e.key==='Enter'){var f=r.querySelector('[data-i]');if(f)f.dispatchEvent(new MouseEvent('mousedown'))}};
+  }
+  /* « Je choisis » ouvre Ta semaine dans l'admin */
+  var rb=document.querySelector('#b .ready .btn');if(rb)rb.onclick=function(){KW.go('adm');var sp=document.querySelector('#b .spi[data-s="wk"]');if(sp)sp.click()};
+  /* filtres de la boîte de réception */
+  var map={'Tout':'','Bugs':'bug','Idées':'idea','Questions':'qq','E-mails':'mail'};
+  document.querySelectorAll('#b .sv[data-s="in"] .fc').forEach(function(f){f.onclick=function(){
+    document.querySelectorAll('#b .sv[data-s="in"] .fc').forEach(function(x){x.classList.toggle('on',x===f)});
+    var c=map[f.textContent.trim()];document.querySelectorAll('#b .it').forEach(function(it){it.style.display=!c||it.querySelector('.tg.'+c)?'':'none'});
+  }});
+  /* zone de réponse */
+  var rep=document.querySelector('#b .rep');if(rep){var ta=document.createElement('textarea');ta.className='rep ns';ta.placeholder=rep.textContent;rep.replaceWith(ta)}
+})();
+
+rRegles();rCibles();rOffer();fillE();
+/* quand on revient sur Mon entreprise, le résumé est à jour */
+document.querySelectorAll('.puce').forEach(function(p){p.addEventListener('click',function(){if(p.dataset.go==='ent'){rSummary();fillE()}if(p.dataset.go==='of')rCiblesO()})});
 })();
 </script></body></html>
