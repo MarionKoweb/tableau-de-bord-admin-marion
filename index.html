@@ -562,19 +562,238 @@
 #side .lk.prod .nm small{font-size:11px;line-height:1.2}
 #sideF{margin-top:10px}
 #gear{margin-top:10px;padding:7px 6px}
-#side .prods{max-height:var(--h3,140px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#C3C4EE transparent;padding-right:2px}
 #side .lk.prod .nm small{min-height:1.2em}
 #side .ic.emo{width:26px;height:26px;border-radius:7px;font-size:12.5px;line-height:1}
+#n{--ink:#121A1C;--muted:#5E6F70;--line:#D7DEDC;--soft:#E6EBEA;--accent:#A96A39;--shadow:0 1px 2px rgba(18,26,28,.05),0 12px 28px -18px rgba(18,26,28,.35);font-family:'Karla',sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;max-width:1000px;margin:0 auto}
+#n .mast{text-align:center}
+#n .clk{display:inline-flex;gap:6px;background:#F3F0FF;border-radius:999px;padding:5px 12px;font:600 12.5px 'Karla';color:#4B2A86;margin-bottom:8px}
+#n .tb{font:600 24px 'Poppins';margin:0}
+#n .puces{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 14px}
+#n .puce{border:1px solid var(--line);background:#fff;color:var(--muted);font:600 13.5px/1 'Karla';padding:9px 13px;border-radius:999px}
+#n .puce.on{background:var(--accent);color:#fff;border-color:transparent}
+#n .intro{text-align:center;color:var(--muted);font-size:14px;margin:0 0 14px}
+#n .offs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+#n .of{border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;min-width:170px}
+#n .of b{display:block;font:600 14px 'Poppins'}#n .of small{color:var(--muted);font-size:12px}
+#n .of.on{border-color:var(--accent);background:#F3F0FF}
+#n .of.add{border-style:dashed;border-color:#C3C4EE;color:var(--accent);font:700 13px 'Karla';display:flex;align-items:center;justify-content:center;background:#FAFAFF;min-width:140px}
+#n .acts{display:flex;gap:8px;margin-left:auto}
+#n .sm{font:600 12.5px 'Karla';border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;cursor:pointer}
+#n .sm.k{background:#6926F1;color:#fff;border-color:#6926F1}
+#n .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+#n .head h3{font:600 19px 'Poppins';margin:0}
+#n .fill{font-size:12.5px;color:var(--muted);min-width:200px}
+#n .bar{height:7px;background:var(--soft);border-radius:99px;margin-top:5px;overflow:hidden}#n .bar i{display:block;height:100%;width:70%;background:var(--accent)}
+#n .bord{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:grid;gap:1px;background:var(--soft)}
+#n .sec{background:#F3F0FF;padding:10px 18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#n .sec b{font:700 11.5px 'Karla';letter-spacing:.12em;text-transform:uppercase;color:#4B2A86}
+#n .sec span{font-size:12.5px;color:#6B6585}
+#n .grp{background:#fff;padding:12px 18px}
+#n .top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-start}
+#n .tit{flex:0 0 200px;font:600 14px 'Poppins'}
+#n .tit .feed{display:inline-block;margin-top:5px;font:700 10.5px 'Karla';letter-spacing:.04em;color:#96730A;background:#FBF6E6;border:1px solid #EAD9A0;border-radius:5px;padding:2px 6px}
+#n .tit .q{display:inline-block;margin:5px 0 0 4px;font:700 11px 'Karla';color:#4B2A86;background:#E7CFFA;border-radius:5px;padding:2px 7px;cursor:pointer}
+#n .tit .ob{display:inline-block;margin:5px 0 0 4px;font:800 10px 'Karla';letter-spacing:.06em;text-transform:uppercase;background:#96730A;color:#fff;border-radius:5px;padding:2px 6px}
+#n .lig{flex:1 1 320px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#n .help{display:none;margin:10px 0 0 218px;background:#F8F2FE;border:1px solid #E2CCF6;border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.5;color:#3B2270}
+#n .help.on{display:block}
+#n .help i{display:block;margin-top:5px;font-style:normal;color:#5E6F70}
+#n .help i b{color:#4B2A86}
+#n .f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600;flex:1 1 140px}
+#n .in{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:13.5px 'Karla';color:var(--ink);background:#fff;line-height:1.45}
+#n .in.ph{color:#9AA5A6}
+#n .w{width:100%}
+#n .drop{width:56px;height:56px;border:1.5px dashed #C3C4EE;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--accent);overflow:hidden;cursor:pointer;background:#FAFAFF;flex:none}
+#n .drop img{max-width:100%;max-height:100%}
+#n .sw{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:500}
+#n .sw input[type=color]{width:42px;height:34px;padding:0;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer}
+#n .tg{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;width:100%}
+#n .tg i{width:34px;height:20px;border-radius:99px;background:#D7DEDC;position:relative;flex:none;transition:.2s}
+#n .tg i:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+#n .tg.on i{background:var(--accent)}#n .tg.on i:after{left:16px}
+#n .cols{display:flex;gap:14px;flex-wrap:wrap;align-items:center}#n .cols.off{opacity:.4;pointer-events:none}
+#n .mini{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+#n .mini b{font:600 13px 'Poppins'}#n .mini span{color:#fff;font:700 10.5px 'Karla';text-transform:uppercase;letter-spacing:.06em;padding:6px 9px;border-radius:7px}
+#n .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 10px;font:600 12.5px 'Karla';border:1px solid var(--line);background:#fff;cursor:pointer}
+#n .chip.on{background:#EEEDFE;border-color:#B9B6F2;color:#3C3489}
+#n .chip.ban{background:#FCEBEB;border-color:#F3C3C3;color:#791F1F}
+#n .chip.kw{background:#EEEDFE;border-color:#D9D6FB;color:#3C3489}
+#n .chip.her{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:#F6F8F7;color:var(--muted);padding:3px 7px;cursor:default}
+#n .chip.add{border-style:dashed;color:var(--accent);border-color:#C3C4EE;background:#FAFAFF}
+#n .note{font-size:12px;color:var(--muted);width:100%}
+#n .list{display:grid;gap:6px;width:100%}
+#n .list>span{border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:13.5px}
+#n .list>span.add{border-style:dashed;color:var(--accent);border-color:#C3C4EE;background:#FAFAFF;font-weight:700;font-size:13px;cursor:pointer}
+#n .pair{display:flex;gap:8px;align-items:center;width:100%;font-size:13.5px}
+#n .pair .in{flex:1}
+#n .pair .eur{flex:0 0 90px;text-align:right;font-weight:700}
+#n .bonus{box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;grid-template-columns:1fr 110px;gap:8px;width:100%}
+#n .bonus .full{grid-column:1/-1}
+#n .tar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+#n .tc{border:1.5px solid var(--line);border-radius:12px;padding:10px}
+#n .tc .nm{font:600 13.5px 'Poppins';display:flex;align-items:center;gap:6px}
+#n .tc .nm svg{width:15px;height:15px}
+#n .tc .ds{font-size:12px;color:var(--muted);margin:2px 0 8px}
+#n .tc .in{text-align:right;font-weight:700;font-size:16px}
+#n .ob2{display:grid;gap:6px;width:100%}
+#n .ob2 div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+#n .ob2 b{display:block;font-size:12.5px;color:#854F0B}
+#n .pv{display:flex;gap:10px;flex-wrap:wrap}
+#n .pf{border:1px solid var(--line);border-radius:12px;width:108px;overflow:hidden;font-size:12px;font-weight:600}
+#n .pf .th{height:54px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#F6F8F7}
+#n .pf span{display:block;padding:6px 8px}
+#n .pf.add{border:1.5px dashed #C3C4EE;display:flex;align-items:center;justify-content:center;color:var(--accent);font:700 13px 'Karla';background:#FAFAFF;min-height:80px}
+#n .used{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+#n .app{font:700 11.5px 'Karla';padding:5px 9px;border-radius:999px;color:#fff}
+#n .ok{margin-left:auto;font-size:12.5px;color:#3B6D11;font-weight:600}
+#n .gen{margin-top:14px;background:#FFF6DE;border:1px solid #EFD279;border-radius:12px;padding:10px 12px;font-size:13.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#n .gen .g{margin-left:auto;background:#D7DEDC;color:#5E6F70;font:700 12.5px 'Karla';border-radius:8px;padding:8px 12px}
+#n .toast{position:absolute;left:50%;transform:translateX(-50%);top:14px;background:#121A1C;color:#fff;font:600 13px 'Karla';padding:9px 14px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none;z-index:3}
+#n .toast.on{opacity:1}
+#n .lrow,#n .pair{position:relative;display:flex;gap:8px;align-items:center;width:100%}
+#n .lrow .in{flex:1;box-sizing:border-box}
+#n .del{color:#A32D2D;font:700 12px 'Karla';cursor:pointer;padding:4px;flex:none;opacity:.6}
+#n .del:hover{opacity:1}
+#n .bonus,#n .ob2>div,#n .pf{position:relative}
+#n .bdel{position:absolute;top:4px;right:6px;z-index:2}
+#n .ob2 .obq{display:block;width:calc(100% - 24px);box-sizing:border-box;border:0;padding:0 0 4px;font:700 12.5px 'Karla';color:#854F0B;background:transparent;outline:0}
+#n .ob2 .obr{display:block;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:13px/1.45 'Karla';color:var(--ink);resize:vertical}
+#n .pf .th img{width:100%;height:100%;object-fit:cover}
+#n .pf.add{cursor:pointer}
+#n .head h3{outline:0;border-radius:6px;padding:0 4px;margin-left:-4px}
+#n .head h3:hover,#n .head h3:focus{background:#F3F0FF}
+#n .gen .g{cursor:pointer}
+#n .of.plein small{opacity:.85}
+#n .of.plein:not(.on){opacity:.9}
+#n .of.plein:hover{opacity:1}
+#n{margin:0 auto}
+#n .navx{margin-bottom:14px}
+#n .nlban{background:#F5F0E8;border:1px solid #E6DCCB;border-radius:14px;padding:14px 18px;margin-bottom:14px}
+#n .nlban .ey{font:700 11px 'Karla';letter-spacing:.12em;text-transform:uppercase;color:#A96A39}
+#n .nlban b{display:block;font:600 21px 'Poppins';color:#3D2B1A;margin:2px 0 4px}
+#n .nlban p{margin:0;font-size:13.5px;color:#5A4634}
+#n .sec{background:#F5F0E8}#n .sec b{color:#3D2B1A}#n .sec span{color:#8A7A69}
+#n .of.on{border-color:#A96A39;background:#F5F0E8}
+#n .of.add{border-color:#E6DCCB;color:#A96A39;background:#FFFCF7}
+#n .sm.k{background:#3D2B1A;border-color:#3D2B1A}
+#n .bar i{background:#A96A39}
+#n .q{background:#F5F0E8;color:#3D2B1A}
+#n .gen{background:#F5F0E8;border-color:#E6DCCB;color:#3D2B1A}
+#n .in{box-sizing:border-box}#n .w{width:100%}#n textarea.in{min-height:90px;resize:vertical;font-family:'Karla'}
+#n .cnt{font:600 11.5px 'Karla';color:#8A7A69;white-space:nowrap}#n .cnt.trop{color:#A32D2D}
+#n .lig{flex-wrap:nowrap}#n .lig:has(.f){flex-wrap:wrap}#n .lig:has(textarea){flex-wrap:wrap}
+#n .note{font-size:12px;color:#8A7A69;width:100%}
+#side .lk.nlrow{cursor:pointer}#side .lk.nlrow.on{background:#F5F0E8}
+#v-nl{max-width:1280px;margin:0 auto}
+#n{max-width:1280px!important}
+#n .tit .q{background:#F5F0E8;color:#3D2B1A}
+#n .help{background:#FFFCF7;border-color:#E6DCCB;color:#3D2B1A}#n .help i b{color:#A96A39}
+#n .cp{position:relative;width:100%}
+#n .cp .in{padding-right:96px}
+#n .cpb{font:700 11.5px 'Karla';color:#3D2B1A;background:#F5F0E8;border:1px solid #E6DCCB;border-radius:7px;padding:5px 8px;cursor:pointer;white-space:nowrap}
+#n .cp .cpb{position:absolute;top:7px;right:7px}
+#n .cpb:hover{background:#EFE4D2}#n .cpb.ok{background:#EAF3DE;border-color:#C5DFA9;color:#27500A}
+#n .gifrow{display:flex;gap:8px;align-items:center;width:100%}
+#n .giphy{flex:none;font:700 12.5px 'Karla';color:#fff;background:#121A1C;border-radius:9px;padding:10px 12px;text-decoration:none;white-space:nowrap}
+#n .gifpv{width:100%;margin-top:4px;min-height:60px;border:1.5px dashed #E6DCCB;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#FFFCF7;color:#8A7A69;font-size:13px;padding:8px;box-sizing:border-box}
+#n .gifpv img{max-width:320px;max-height:220px;border-radius:8px;display:block}
+#side .ccvide{display:block;font:500 12px 'Karla',sans-serif;color:#9AA5A6;padding:2px 6px 4px}
+#b .nl .nlx{font:700 10.5px 'Karla';letter-spacing:.1em;text-transform:uppercase;color:#A96A39}
+#b .nl .nlst{display:inline-block;font:700 10.5px 'Karla';text-transform:uppercase;letter-spacing:.05em;background:#3D2B1A;color:#F5F0E8;border-radius:5px;padding:2px 6px;margin-right:4px}
+#b .nl .nin i{font-style:normal;color:#3D2B1A}
+#b #nl_go{cursor:pointer;color:#F5F0E8}
+#b .wk1{grid-template-columns:1fr!important}
+#b .nl.nlw{display:grid;grid-template-columns:340px 1fr;align-items:stretch}
+#b .nl.nlw .top{grid-column:1/-1}
+#b .nl.nlw img{height:100%;object-fit:cover;min-height:200px}
+#b .nl.nlw .nin{padding:18px 22px}
+#b .nl.nlw .nin b{font-size:20px}
+#b .nlg{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px;font-size:13px;color:#3D2B1A;margin:2px 0 12px}
+#b .nlg em{font-style:normal;font-weight:700}#b .nlg i{color:#8A7A69}
+#b .nlg .okk{color:#3B6D11}#b .nlg .kok{color:#A32D2D}
+#b .ccb{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+#b .ccol{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;min-height:90px}
+#b .cch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#b .cch b{font:600 15px 'Poppins'}
+#b .ccn{font:700 11px 'Karla';color:#fff;border-radius:999px;padding:2px 8px}
+#b .ccard{border:1px solid var(--soft);border-radius:10px;margin-bottom:8px;background:#fff}
+#b .ccard.open{border-color:#C3C4EE;box-shadow:var(--shadow)}
+#b .cctop{padding:8px 10px;cursor:pointer}
+#b .ccf{font:800 10px 'Karla';text-transform:uppercase;letter-spacing:.05em}
+#b .cct{font-weight:600;font-size:13.5px;margin:2px 0}#b .cct i{color:#9AA5A6;font-weight:500}
+#b .ccard small{color:var(--muted);font-size:12px}
+#b .ccedit{padding:0 10px 10px;display:flex;flex-direction:column;gap:6px}
+#b .ccin{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:13px 'Karla';color:var(--ink);background:#fff}
+#b textarea.ccin{min-height:60px;resize:vertical}
+#b .ccrow{display:flex;gap:6px}
+#b .ccbtns{display:flex;flex-wrap:wrap;gap:6px}
+#b .ccbtns span{font:700 11.5px 'Karla';border:1px solid var(--line);border-radius:7px;padding:6px 8px;cursor:pointer;background:#F6F8F7}
+#b .ccbtns .pub{background:#EAF3DE;border-color:#C5DFA9;color:#27500A}
+#b .ccbtns .del{color:#A32D2D;background:#fff}
+#b .ccadd{display:block;border:1.5px dashed #C3C4EE;border-radius:10px;padding:8px;text-align:center;font:700 12.5px 'Karla';color:var(--accent);background:#FAFAFF;cursor:pointer}
+#b .duo3{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin:0 0 18px;align-items:start}
+#b .duo3 .box .bt{display:flex;align-items:baseline;gap:8px}
+#b .duo3 .bt small{font:600 12.5px 'Karla';color:var(--muted)}
+#b .objn{display:flex;align-items:baseline;gap:8px;margin:4px 0 8px}
+#b .objn b{font:600 28px 'Poppins'}#b .objn span{color:var(--muted);font-size:13.5px}#b .objn em{margin-left:auto;font:700 15px 'Karla';font-style:normal;color:#3B6D11}
+#b .objbar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}#b .objbar i{display:block;height:100%;background:linear-gradient(90deg,#6566D6,#3B6D11);border-radius:99px}
+#b .objf{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 6px}
+#b .objf label{font:600 12.5px 'Karla';color:var(--muted);display:flex;align-items:center;gap:6px}
+#b .objf input{width:90px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:600 13px 'Karla';color:var(--ink)}
+#b .objh{color:var(--muted);font-size:11.5px}
+#b .eched{margin-left:auto;font:700 12px 'Karla';color:var(--accent);cursor:pointer}
+#b .ech{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--soft)}
+#b .ech:first-of-type{border-top:0}
+#b .ej{flex:none;min-width:62px;text-align:center;font:700 12px 'Karla';border-radius:999px;padding:4px 8px;background:#F6F8F7;color:var(--muted)}
+#b .ech.proche .ej{background:#FBF6E6;color:#7A6010}#b .ech.urg .ej{background:#FCEBEB;color:#791F1F}#b .ech.pass .ej{background:#EEF0EF;color:#9AA5A6}
+#b .ech b{display:block;font-size:13.5px}#b .ech small{display:block;color:var(--muted);font-size:12px}#b .ech .en{font-size:11.5px;margin-top:2px}
+#b .ech.edit{flex-wrap:wrap;gap:6px}
+#b .ein{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:13px 'Karla';color:var(--ink);flex:1 1 200px}
+#b .econf{font:600 12px 'Karla';color:var(--muted);display:flex;align-items:center;gap:4px}
+#b .edel{font:700 12px 'Karla';color:#A32D2D;cursor:pointer;align-self:center}
+#b .eadd{display:block;margin-top:8px;border:1.5px dashed #C3C4EE;border-radius:9px;padding:7px;text-align:center;font:700 12.5px 'Karla';color:var(--accent);background:#FAFAFF;cursor:pointer}
+@media(max-width:900px){#b .ccb,#b .duo3,#b .nl.nlw{grid-template-columns:1fr}}
+.param .pt small{font:600 13px 'Karla';color:#5E6F70;margin-left:6px}
+.rcq{width:100%;box-sizing:border-box;border:1px solid #D7DEDC;border-radius:999px;padding:11px 16px;font:14px 'Karla';margin:4px 0 14px}
+.rci{display:flex;gap:12px;align-items:center;border:1px solid #D7DEDC;border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.rci>div{flex:1;min-width:0}.rci .ccf{font:800 10px 'Karla';text-transform:uppercase;letter-spacing:.05em;color:#3B6D11}
+.rci b{display:block;font:600 14.5px 'Poppins';margin:2px 0}.rci small{color:#5E6F70;font-size:12.5px}
+.rcb{flex:none;font:700 12.5px 'Karla';background:#EAF3DE;border:1px solid #C5DFA9;color:#27500A;border-radius:9px;padding:8px 11px;cursor:pointer}
+.rcb.ok{background:#fff}
+.rcv{color:#5E6F70;font-size:13.5px;border:1.5px dashed #D7DEDC;border-radius:12px;padding:18px;text-align:center}
+#side .lk.rcrow{cursor:pointer}#side .lk.rcrow.on{background:#EAF3DE}
+#b .duo3.one{grid-template-columns:1fr}
+#b .duo3[hidden]{display:none!important}
+#b .objw{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px 18px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+#b .objw .objt{font:600 15px 'Poppins';white-space:nowrap}#b .objw .objt small{display:block;font:600 12px 'Karla';color:var(--muted)}
+#b .objw .objn{margin:0}#b .objw .objn b{font-size:22px}
+#b .objw .objn em{margin-left:10px}
+#b .objw .objf{margin:0}
+#b .objw .objh{grid-column:1/-1}
+#b .ech.anniv .ej{background:#F8F2FE;color:#4B2A86}
+.pech{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.pin{border:1px solid #D7DEDC;border-radius:9px;padding:8px 9px;font:13.5px 'Karla',sans-serif;color:#121A1C;flex:1 1 180px;background:#fff}
+.pin.pd{flex:0 1 150px}.pin.py{flex:0 1 130px}
+.pconf{font:600 12.5px 'Karla',sans-serif;color:#5E6F70;display:flex;align-items:center;gap:4px}
+.pdel{color:#A32D2D;font:700 13px 'Karla',sans-serif;cursor:pointer;padding:4px}
+.padd{display:block;margin-top:6px;border:1.5px dashed #C3C4EE;border-radius:9px;padding:8px;text-align:center;font:700 12.5px 'Karla',sans-serif;color:#6566D6;background:#FAFAFF;cursor:pointer}
+#annivpop{position:fixed;inset:0;background:rgba(18,26,28,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+#annivpop .apbox{background:#fff;border-radius:20px;max-width:440px;width:100%;padding:28px 26px;text-align:center;font-family:'Karla',sans-serif;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);animation:appop .35s ease}
+@keyframes appop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+#annivpop .apgift{font-size:54px;margin-bottom:8px}
+#annivpop b{display:block;font:600 20px/1.3 'Poppins',sans-serif;color:#121A1C;margin:6px 0}
+#annivpop p{margin:4px 0;color:#5E6F70;font-size:14.5px}#annivpop .apn{background:#F8F2FE;border-radius:10px;padding:8px 10px;color:#4B2A86}
+#annivpop .apok{display:inline-block;margin-top:16px;background:#6926F1;color:#fff;font:700 14px 'Karla',sans-serif;border-radius:999px;padding:11px 20px;cursor:pointer}
 </style></head><body>
 <div id="app">
-<aside id="side"><div id="sideL"></div><div id="sideF"><div class="sh sec2"><div class="st">Mes formations</div></div><div class="ls prods"><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#99C7CA;color:#1E4E52">🤓</span><span class="nm">L'Audit clarté<small></small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#ED7777;color:#fff">😎</span><span class="nm">La trilogie qui convertit<small></small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#8A57F4;color:#fff">😍</span><span class="nm">Freebie Irrésistible<small>+ Le testeur de freebie</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#1296AE;color:#fff">📧</span><span class="nm">Connexion Authentique<small>+ Le testeur d'e-mails</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#FC7220;color:#fff">🧲</span><span class="nm">Page Magnétique<small>+ Le bâtisseur de structure</small></span></span></div><div class="sh sec2"><div class="st">Mes outils</div></div><div class="ls prods"><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#96730A;color:#fff">🔮</span><span class="nm">Copywriting Envoûtant<small>Les textes de tes pages</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#E7CFFA;color:#4B2A86">🤖</span><span class="nm">Bibliothèque IA<small>Des blocs prêts à coller</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#7D7EE1;color:#fff">🚀</span><span class="nm">Templates Express<small>Les templates Système.io</small></span></span></div></div></aside>
+<aside id="side"><div id="sideL"></div><div id="sideF"><div class="sh sec2"><div class="st">Ma newsletter</div></div><div class="ls"><span class="lk prod nlrow" title="Préparer ma newsletter"><span class="ic emo" style="background:#3D2B1A;color:#fff">☕</span><span class="nm">Le coin café<small>Préparer mes éditions</small></span></span></div><div class="sh sec2"><div class="st">Ma création de contenu</div></div><div class="ls cc"><span class="lk prod rcrow" title="Mes contenus publiés"><span class="ic emo" style="background:#3B6D11;color:#fff">♻️</span><span class="nm">Mes contenus publiés<small>À recycler</small></span></span></div><div class="sh sec2"><div class="st">Mes formations</div></div><div class="ls prods"><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#99C7CA;color:#1E4E52">🤓</span><span class="nm">L'Audit clarté<small></small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#ED7777;color:#fff">😎</span><span class="nm">La trilogie qui convertit<small></small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#8A57F4;color:#fff">😍</span><span class="nm">Freebie Irrésistible<small>+ Le testeur de freebie</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#1296AE;color:#fff">📧</span><span class="nm">Connexion Authentique<small>+ Le testeur d'e-mails</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#FC7220;color:#fff">🧲</span><span class="nm">Page Magnétique<small>+ Le bâtisseur de structure</small></span></span></div><div class="sh sec2"><div class="st">Mes outils</div></div><div class="ls prods"><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#96730A;color:#fff">🔮</span><span class="nm">Copywriting Envoûtant<small>Les textes de tes pages</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#E7CFFA;color:#4B2A86">🤖</span><span class="nm">Bibliothèque IA<small>Des blocs prêts à coller</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#7D7EE1;color:#fff">🚀</span><span class="nm">Templates Express<small>Les templates Système.io</small></span></span></div></div></aside>
 <div id="main">
 <section class="view" id="v-acc" hidden><div id="b">
  <span class="env" id="a_env" role="button">✉️<span class="cnt evc">3</span></span><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><div><div class="clk">🕰️ <span id="a_clk"></span></div></div><div class="tb" id="a_salut">Bonjour Marion ✨</div><p class="lede">Contente de te revoir ! Qu'est-ce qu'on fait aujourd'hui ?</p><div class="srch"><span>🔍</span><span class="ph">Rechercher partout : offres, pages, blocs, ressources…</span></div></div>
  <div class="puces"><span class="puce on" data-t="acc">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span><span class="puce ad" data-t="adm">✦ Admin<span class="cnt">3</span></span></div>
  
- <div data-p="acc"> <div class="ready"><span id="a_rk"></span><div class="tx"><b>Ta semaine est prête ✨</b><br>Kowi t'a préparé 3 astuces, la newsletter #7 et 2 nouveautés. Il ne reste qu'à choisir et valider.</div><span class="btn" style="background:#7D7EE1;color:#fff">Je choisis →</span></div>
- <div class="h">📊 Mes ventes</div>
+ <div data-p="acc"><div class="duo3 one" hidden><div class="box" id="ech_box"></div></div> <div class="ready"><span id="a_rk"></span><div class="tx"><b>Ta semaine est prête ✨</b><br>Kowi t'a préparé 3 astuces, la newsletter #7 et 2 nouveautés. Il ne reste qu'à choisir et valider.</div><span class="btn" style="background:#7D7EE1;color:#fff">Je choisis →</span></div>
+ <div class="h">📊 Mes ventes</div><div class="objw" id="obj_box"></div>
  <div class="ventes"><div class="kpi k4"><div class="k"><span>Clientes au total</span><b>312</b><i>+9 ce mois-ci</i></div><div class="k"><span>Ventes aujourd'hui</span><b>6</b><i>+2 vs hier</i></div><div class="k"><span>Chiffre du jour</span><b>214 €</b><i>+38 %</i></div><div class="k"><span>Ce mois-ci</span><b>1 870 €</b><i style="color:var(--muted)">objectif 3 000 €</i></div></div>
  <div class="vl"><div class="box2"><div class="bt">Les 7 derniers jours</div><svg viewBox="0 0 360 150" id="a_ch"></svg></div><div class="box2"><div class="bt">Par produit · ce mois-ci</div><div id="a_pp"></div></div></div><p class="exn">Chiffres d'exemple</p></div>
  <div class="h">Reprendre où tu en étais</div>
@@ -593,11 +812,7 @@
   <tr><td><span class="dot"></span>Page de remerciement</td><td>Freebie</td><td><span class="st pas">Pas commencée</span></td></tr>
  </table></div></div></div>
  <div class="h">Cette semaine</div>
- <div class="wk">
-  <div class="nl"><div class="top">☕ La newsletter</div><img src="newsletter-coin-cafe.webp" alt="Le Coin café"><div class="nin"><b>Le Coin café.</b><p>Mes astuces, mes coulisses et les nouveautés en avant-première.</p><a class="btn big" href="#lien-inscription" style="text-decoration:none;display:inline-block">Je m'inscris →</a></div></div>
-  <div class="box nv"><div class="tt">✨ Les nouveautés</div><ul><li><span class="d">Déc.</span> 6 nouveaux blocs dans la Bibliothèque IA</li><li><span class="d">Nov.</span> Copywriting : la relecture de page</li></ul></div>
-  <div class="tipw"><div class="tt">💡 L'astuce</div><span class="n">+90 %</span><p>de clics en écrivant ton bouton à la première personne : « Je veux mon guide » plutôt que « Recevez votre guide ».</p><small>Test Unbounce × ContentVerve</small></div>
- </div>
+ <div class="wk wk1"><div class="nl nlw"><div class="top">☕ Ma newsletter</div><img src="newsletter-coin-cafe.webp" alt="Le Coin café"><div class="nin" id="nl_next"></div></div></div><div class="h">📣 Ma création de contenu</div><div class="ccb" id="cc_board"></div>
  <div class="h" hidden>Mes formations <small>chacune avec sa mini-appli</small></div>
  <div class="grid" id="a_forms" hidden></div>
 
@@ -715,7 +930,7 @@
  <div class="gen">⚠️ Pour générer ta page de vente, il te manque : <b>Mon histoire</b> et <b>1 bénéfice</b>.<span class="g">Générer ma page</span></div>
  <div class="used">Utilisée par :<span class="app" style="background:#96730A">Copywriting</span><span class="app" style="background:#1296AE">Connexion Authentique</span><span class="app" style="background:#FC7220">Page Magnétique</span><span class="ok">✓ Enregistré automatiquement</span></div>
 </div></section>
-<section class="view" id="v-param" hidden><div class="soon param"><div class="navx"><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div></div><h3 class="pt">⚙️ Paramètres</h3><div class="pbox"><div class="pbt">Ma sauvegarde</div><p class="phelp">Tout ce que tu saisis reste dans l'appli, sur cet ordinateur. Télécharge une sauvegarde de temps en temps : tu pourras tout récupérer sur un autre ordinateur ou après avoir vidé ton navigateur.</p><div class="prow"><span class="pbtn" id="p_save">⬇ Télécharger ma sauvegarde</span><label class="pbtn gh">⬆ Restaurer une sauvegarde<input type="file" accept=".json,application/json" id="p_file" class="ns" hidden></label><span class="pbtn warn" id="p_conf" hidden>Oui, remplacer par cette sauvegarde</span></div><p class="pmsg" id="p_msg"></p><p class="pinfo" id="p_last"></p><p class="pinfo" id="p_size"></p></div><div class="pbox"><div class="pbt">Liens de mes formations et outils</div><p class="phelp">Colle ici le lien de chaque formation dans ton espace Système.io : un clic dans la colonne de gauche t'y emmène.</p><div class="plinks" id="p_links"></div></div></div></section>
+<section class="view" id="v-nl" hidden><div id="n"><div class="navx"><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div></div><div class="nlban"><span class="ey">☕ Ma newsletter</span><b>Le coin café.</b><p>Une fiche par édition, rangée selon ta structure. Clique sur « Comprendre » pour revoir le rôle de chaque section.</p></div><div id="n_body"></div></div></section><section class="view" id="v-rc" hidden><div class="soon param"><div class="navx"><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div></div><h3 class="pt">♻️ Mes contenus publiés <small id="rc_n"></small></h3><p class="phelp">Chaque publication marquée « ✓ Publié » est rangée ici. « Recycler » la remet dans « À faire », avec tes notes, pour lui donner une seconde vie.</p><input class="rcq" id="rc_q" placeholder="Chercher : un sujet, un format, un pilier…"><div id="rc_list"></div></div></section><section class="view" id="v-param" hidden><div class="soon param"><div class="navx"><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div></div><h3 class="pt">⚙️ Paramètres</h3><div class="pbox"><div class="pbt">Ma sauvegarde</div><p class="phelp">Tout ce que tu saisis reste dans l'appli, sur cet ordinateur. Télécharge une sauvegarde de temps en temps : tu pourras tout récupérer sur un autre ordinateur ou après avoir vidé ton navigateur.</p><div class="prow"><span class="pbtn" id="p_save">⬇ Télécharger ma sauvegarde</span><label class="pbtn gh">⬆ Restaurer une sauvegarde<input type="file" accept=".json,application/json" id="p_file" class="ns" hidden></label><span class="pbtn warn" id="p_conf" hidden>Oui, remplacer par cette sauvegarde</span></div><p class="pmsg" id="p_msg"></p><p class="pinfo" id="p_last"></p><p class="pinfo" id="p_size"></p></div><div class="pbox" id="p_ech_box"><div class="pbt">📅 Mes échéances</div><p class="phelp">Elles n'apparaissent sur l'accueil qu'à partir de J-30.</p><div id="p_ech"></div></div><div class="pbox"><div class="pbt">🎂 Les anniversaires de mes proches</div><p class="phelp">Une pop-up s'ouvre la veille et le jour J. L'anniversaire apparaît aussi dans tes rappels sur l'accueil, 7 jours avant.</p><div id="p_anniv"></div></div><div class="pbox"><div class="pbt">Liens de mes formations et outils</div><p class="phelp">Colle ici le lien de chaque formation dans ton espace Système.io : un clic dans la colonne de gauche t'y emmène.</p><div class="plinks" id="p_links"></div></div></div></section>
 </div>
 </div>
 <script>
@@ -1509,7 +1724,7 @@ $('p_conf').onclick=function(){
 
 /* liens des formations et outils */
 var LK='koweb-prodlinks',L={};try{L=JSON.parse(localStorage.getItem(LK))||{}}catch(e){}
-var rows=document.querySelectorAll('#sideF .lk.prod');
+var rows=document.querySelectorAll('#sideF .lk.prod:not(.nlrow):not(.rcrow)');
 function rLinks(){
   var h='';rows.forEach(function(r){var n=r.querySelector('.nm').firstChild.textContent;h+='<div class="f">'+esc(n)+'<input class="in ns" data-n="'+esc(n)+'" value="'+esc(L[n]||'')+'" placeholder="https://… (la formation dans ton espace Système.io)"></div>'});
   $('p_links').innerHTML=h;
@@ -1527,8 +1742,307 @@ rLinks();applique();rParam();
 })();
 </script><script>
 (function(){
-  /* chaque liste (formations, outils) montre 3 lignes et défile toute seule */
-  function hauteur(){document.querySelectorAll('#side .prods').forEach(function(l){var r=l.querySelectorAll('.lk');if(r.length>3){var a=r[0].getBoundingClientRect(),b=r[3].getBoundingClientRect(),z=parseFloat(getComputedStyle(document.getElementById('app')).zoom)||1;l.style.setProperty('--h3',((b.top-a.top)/z)+'px')}})}
-  hauteur();window.addEventListener('load',hauteur);
+/* Ma newsletter : Le coin café — une fiche par édition, rangée selon la structure validée */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var K='koweb-newsletter',D;try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!D||!Array.isArray(D.eds))D={eds:[],cur:null};
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+var THEMES=['Tunnels de vente et Système.io','Challenges gratuits'];
+var STATUTS=['Idée','Brouillon','Prête','Envoyée'];
+/* la structure de chaque édition */
+var SECS=[
+ ['gif','0 · Le GIF d\'ouverture','Pour planter l\'ambiance',[['x','Le GIF','Lien ou description du GIF',0]],
+  'Un GIF tout en haut de l\'e-mail, pour que la lectrice se sente tout de suite au coin café.','Une tasse qui fume, un chat qui s\'étire devant son café.'],
+ ['intro','1 · L\'introduction','Situation initiale + storytelling',[['t','Titre de la section','Titre au jargon café',1],['x','Le texte','Sa situation, avec ses mots…',2]],
+  'Toujours commencer par la mise en situation de la cible (jamais par toi). Ajoute la compréhension profonde : montre-lui que tu sais exactement où elle en est.','« Le café a refroidi, et la liste aussi » : elle a bossé sur son freebie, et personne ne s\'inscrit.'],
+ ['lecon','2 · La leçon apprise','Le « aha moment » + le coût de l\'inaction',[['t','Titre de la section','Titre au jargon café',1],['x','Le texte','La prise de conscience…',2]],
+  'Le déclic qu\'elle n\'avait pas vu. Puis ce qu\'il se passe si elle continue comme ça, sans dramatiser.','« La tasse qui déborde » : trop complet rime avec indigeste.'],
+ ['solution','3 · La solution','Le quick win + le soulagement immédiat',[['t','Titre de la section','Titre au jargon café',1],['x','Le texte','La solution concrète…',2]],
+  'Une solution concrète et actionnable. Montre-lui que ça va aller : c\'est accessible.','« On veut un expresso, pas un latte » : un résultat concret en 20 minutes.'],
+ ['exercice','4 · L\'exercice pratique','À faire tout de suite + simplicité perçue',[['t','Titre de la section','Titre au jargon café',1],['x','Le texte','L\'exercice…',2]],
+  'Quelque chose à faire tout de suite. Prouve-lui que c\'est simple à mettre en place.','Le test du Post-it : « Grâce à mon freebie, ma cible va pouvoir ___ en ___ minutes. »'],
+ ['cta','5 · Le CTA','Lié à une de tes offres + évidence identitaire',[['o','L\'offre mise en avant','',3],['t','Titre de la section','Titre au jargon café',1],['x','Le texte','Pourquoi c\'est la suite logique pour elle…',2]],
+  'Toujours lié à une de tes offres. Fais-lui sentir que c\'est naturellement elle, la suite logique. Pas obligatoire : certaines éditions n\'en ont pas.','« Tu veux aller plus loin ? ✨ Tout est dans Freebie Irrésistible. »'],
+ ['carnet','6 · Le carnet de bord','Ton journal de nomade',[['t','Titre de la section','Titre au jargon café',1],['x','Le texte','Un moment perso, une anecdote de voyage…',2]],
+  'Ta vie de nomade, un moment perso. Toujours APRÈS le CTA, jamais au début.','Une anecdote du café où tu as écrit cette newsletter.'],
+ ['fin','7 · La fin','Le teasing de la prochaine édition',[['x','Le teasing','Ce qu\'elle découvrira la prochaine fois…',2]],
+  'Termine toujours par un teasing de la prochaine newsletter, puis : « En attendant je te souhaite une belle semaine mon soleil ! »','« La semaine prochaine, on parle du tunnel n°2 de la trilogie qui convertit… »']
+];
+/* un lien GIPHY (page, partage ou image) devient l'adresse du GIF lui-même */
+function gifUrl(u){u=String(u||'').trim();if(!u)return '';
+  var m=u.match(/giphy\.com\/(?:gifs|stickers|embed)\/(?:[^\/?#]*-)?([A-Za-z0-9]{6,})/)||u.match(/giphy\.com\/media\/(?:v1\.[^\/]+\/)?([A-Za-z0-9]{6,})\//)||u.match(/gph\.is\/(?:g\/)?([A-Za-z0-9]+)/);
+  if(m&&/giphy/.test(u))return 'https://media.giphy.com/media/'+m[1]+'/giphy.gif';
+  if(/^https?:\/\/\S+\.(gif|webp)(\?\S*)?$/i.test(u))return u;
+  return '';}
+var FIN='En attendant je te souhaite une belle semaine mon soleil !';
+function prochainJeudi(){var d=new Date();d.setDate(d.getDate()+((11-d.getDay())%7||7));return d.toISOString().slice(0,10)}
+function nouvelle(){
+  var n=D.eds.reduce(function(m,e){return Math.max(m,+e.num||0)},0)+1;
+  var last=D.eds[D.eds.length-1],th=last?(last.theme===THEMES[0]?THEMES[1]:THEMES[0]):THEMES[0];
+  var dt=prochainJeudi();if(last&&last.date){var x=new Date(last.date+'T12:00:00');x.setDate(x.getDate()+14);dt=x.toISOString().slice(0,10)}
+  var e={id:'n'+Date.now().toString(36),num:n,date:dt,theme:th,statut:'Idée',sujet:'',objet:'',pre:'',s:{}};
+  D.eds.push(e);D.cur=e.id;save();return e;
+}
+function cur(){var e=D.eds.filter(function(x){return x.id===D.cur})[0];if(!e)e=D.eds[D.eds.length-1]||nouvelle();D.cur=e.id;return e}
+function offres(){var o=[];try{(JSON.parse(localStorage.getItem('koweb-v2'))||{}).offres.forEach(function(x){o.push(x.n)})}catch(e){}return o}
+function mots(e){var t=[e.objet,e.pre];SECS.forEach(function(s){var v=e.s[s[0]]||{};t.push(v.t||'',v.x||'')});return t.join(' ').trim().split(/\s+/).filter(Boolean).length}
+function dateFr(d){try{return new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}catch(x){return d}}
+
+var root=$('n');
+function render(){
+  var e=cur(),h='';
+  /* onglets des éditions */
+  h+='<div class="offs">';
+  D.eds.forEach(function(x){h+='<div class="of'+(x.id===e.id?' on':'')+'" data-ed="'+x.id+'"><b>#'+esc(x.num)+(x.sujet?' · '+esc(x.sujet):'')+'</b><small>'+esc(dateFr(x.date))+' · '+esc(x.statut)+'</small></div>'});
+  h+='<div class="of add" id="n_add">+ Nouvelle édition</div></div>';
+  /* en-tête */
+  var m=mots(e),p=Math.min(100,Math.round(m/3000*100));
+  h+='<div class="head"><h3>Édition #'+esc(e.num)+'</h3><div class="fill">'+m+' mots sur 3 000 maximum<div class="bar"><i style="width:'+p+'%;'+(m>3000?'background:#A32D2D':'')+'"></i></div></div><div class="acts"><span class="sm" id="n_del">Supprimer</span><span class="sm" id="n_dup">Dupliquer</span><span class="sm k" id="n_copy">📋 Copier toute la newsletter</span></div></div>';
+  h+='<div class="bord">';
+  /* infos de l'édition */
+  h+='<div class="sec"><b>L\'édition</b><span>Le sujet, la date et ce qu\'on voit dans la boîte mail</span></div>';
+  h+='<div class="grp"><div class="top"><span class="tit">Les infos</span><div class="lig">'+
+     '<div class="f">Sujet de l\'édition<input class="in" data-k="sujet" value="'+esc(e.sujet)+'" placeholder="Ex. : le freebie qui donne trop"></div>'+
+     '<div class="f">Date d\'envoi (le jeudi)<input class="in" type="date" data-k="date" value="'+esc(e.date)+'"></div>'+
+     '<div class="f">Thématique<select class="in" data-k="theme">'+THEMES.map(function(t){return '<option'+(t===e.theme?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></div>'+
+     '<div class="f">Statut<select class="in" data-k="statut">'+STATUTS.map(function(t){return '<option'+(t===e.statut?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></div></div></div></div>';
+  h+='<div class="grp"><div class="top"><span class="tit">L\'objet<br><span class="q" role="button">Comprendre</span></span><div class="lig"><input class="in w" data-k="objet" value="'+esc(e.objet)+'" placeholder="Ce qui lui donne envie d\'ouvrir"><span class="cnt" data-c="objet"></span><span class="cpb" data-cp="objet">📋 Copier</span></div></div><div class="help">Court et intrigant : elle doit se reconnaître ou être curieuse. Vise moins de 50 caractères pour qu\'il s\'affiche en entier sur téléphone.<i><b>Exemple :</b> Pourquoi personne ne s\'inscrit à ton freebie (même s\'il est bon)</i></div></div>';
+  h+='<div class="grp"><div class="top"><span class="tit">Le pré-header<br><span class="q" role="button">Comprendre</span></span><div class="lig"><input class="in w" data-k="pre" value="'+esc(e.pre)+'" placeholder="La petite phrase qui suit l\'objet"><span class="cnt" data-c="pre"></span><span class="cpb" data-cp="pre">📋 Copier</span></div></div><div class="help">Il complète l\'objet sans le répéter : c\'est un teaser. Entre 40 et 90 caractères.<i><b>Exemple :</b> Ce n\'est pas toi. C\'est la tasse qui déborde. ☕</i></div></div>';
+  /* les sections */
+  h+='<div class="sec"><b>Les sections</b><span>Dans cet ordre, à chaque édition</span></div>';
+  SECS.forEach(function(s){
+    var v=e.s[s[0]]||{};
+    h+='<div class="grp"><div class="top"><span class="tit">'+esc(s[1])+'<br><span class="feed">→ '+esc(s[2])+'</span><span class="q" role="button">Comprendre</span></span><div class="lig">';
+    s[3].forEach(function(f){
+      if(f[3]===3){var o=offres();h+='<div class="f">'+esc(f[1])+'<select class="in" data-s="'+s[0]+'" data-f="'+f[0]+'"><option value="">Pas de CTA cette fois</option>'+o.map(function(n){return '<option'+(n===v[f[0]]?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select></div>'}
+      else if(f[3]===2){h+='<div class="cp"><textarea class="in ta w" data-s="'+s[0]+'" data-f="'+f[0]+'" placeholder="'+esc(f[2])+'">'+esc(v[f[0]]||'')+'</textarea><span class="cpb" data-cp="'+s[0]+'.'+f[0]+'">📋 Copier</span></div>'}
+      else if(s[0]==='gif'){var g=gifUrl(v.x);h+='<div class="gifrow"><a class="giphy" href="https://giphy.com/" target="_blank" rel="noopener">🔎 Chercher sur GIPHY</a><input class="in w" data-s="gif" data-f="x" value="'+esc(v.x||'')+'" placeholder="Colle ici le lien du GIF choisi sur GIPHY"><span class="cpb" data-cp="gif.x">📋 Copier</span></div><div class="gifpv" id="n_gifpv">'+(g?'<img src="'+esc(g)+'" alt="Aperçu du GIF">':'<span>L\'aperçu du GIF s\'affichera ici.</span>')+'</div>'}
+      else h+='<div class="cp"><input class="in w" data-s="'+s[0]+'" data-f="'+f[0]+'" value="'+esc(v[f[0]]||'')+'" placeholder="'+esc(f[2])+'"><span class="cpb" data-cp="'+s[0]+'.'+f[0]+'">📋 Copier</span></div>';
+    });
+    if(s[0]==='fin')h+='<div class="note">Elle se termine toujours par : « '+esc(FIN)+' » (elle est ajoutée quand tu copies cette section).</div>';
+    h+='</div></div><div class="help">'+esc(s[4])+'<i><b>Exemple :</b> '+esc(s[5])+'</i></div></div>';
+  });
+  h+='</div>';
+  h+='<div class="gen">☕ Tes règles : <b>tutoiement</b>, « <b>mon soleil</b> », <b>jargon café</b> dans les titres, l\'émotion d\'abord puis vite à l\'essentiel, et <b>3 000 mots maximum</b>.</div>';
+  h+='<div class="toast" id="n_toast"></div>';
+  $('n_body').innerHTML=h;
+  bind();compte();
+}
+function toast(m){var t=$('n_toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2200)}
+function compte(){
+  var e=cur();
+  root.querySelectorAll('[data-c]').forEach(function(c){var v=e[c.dataset.c]||'',n=v.length,lim=c.dataset.c==='objet'?50:90;c.textContent=n+' car.';c.classList.toggle('trop',n>lim)});
+  var m=mots(e),f=root.querySelector('.head .fill');f.firstChild.textContent=m+' mots sur 3 000 maximum';var i=f.querySelector('i');i.style.width=Math.min(100,Math.round(m/3000*100))+'%';i.style.background=m>3000?'#A32D2D':'';
+}
+function bind(){
+  var e=cur();
+  root.querySelectorAll('[data-ed]').forEach(function(d){d.onclick=function(){D.cur=d.dataset.ed;save();render()}});
+  $('n_add').onclick=function(){nouvelle();render()};
+  $('n_dup').onclick=function(){var c=JSON.parse(JSON.stringify(e));c.id='n'+Date.now().toString(36);c.num=D.eds.reduce(function(m,x){return Math.max(m,+x.num||0)},0)+1;c.statut='Brouillon';c.date=prochainJeudi();D.eds.push(c);D.cur=c.id;save();render();toast('✓ Édition dupliquée')};
+  var del=$('n_del');del.onclick=function(){if(!del.dataset.sure){del.dataset.sure=1;del.textContent='Sûre ? Clique encore';return}D.eds=D.eds.filter(function(x){return x.id!==e.id});D.cur=null;save();render()};
+  $('n_copy').onclick=function(){
+    var L=['Objet : '+(e.objet||''),'Pré-header : '+(e.pre||''),''];
+    SECS.forEach(function(s){var v=e.s[s[0]]||{};
+      if(s[0]==='gif'){if(v.x)L.push('[GIF : '+(gifUrl(v.x)||v.x)+']','');return}
+      if(s[0]==='cta'){if(v.o)L.push('[CTA vers : '+v.o+']')}
+      if(s[0]==='cta'&&!v.x&&!v.t){if(v.o)L.push('');return}
+      if(v.t)L.push(v.t);if(v.x)L.push(v.x);if(v.t||v.x)L.push('')});
+    L.push(FIN,'','Marion');
+    navigator.clipboard.writeText(L.join('\n')).then(function(){toast('✓ Newsletter entière copiée')},function(){toast('La copie n\'a pas marché')});
+  };
+  root.querySelectorAll('[data-cp]').forEach(function(b){b.onclick=function(){
+    var k=b.dataset.cp.split('.'),txt;
+    if(k.length===1)txt=e[k[0]]||'';
+    else{var v=(e.s[k[0]]||{})[k[1]]||'';txt=k[0]==='gif'?(gifUrl(v)||v):v;if(k[0]==='fin')txt=(v?v+'\n\n':'')+FIN+'\n\nMarion'}
+    if(!txt.trim()){toast('Rien à copier pour l\'instant');return}
+    var ok=function(){b.textContent='✓ Copié';b.classList.add('ok');setTimeout(function(){b.textContent='📋 Copier';b.classList.remove('ok')},1500)};
+    if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){toast('La copie n\'a pas marché')});
+  }});
+  root.querySelectorAll('.q').forEach(function(q){q.onclick=function(){q.closest('.grp').querySelector('.help').classList.toggle('on')}});
+  root.querySelectorAll('[data-k]').forEach(function(i){i.oninput=i.onchange=function(){e[i.dataset.k]=i.value;save();compte();if(i.dataset.k!=='objet'&&i.dataset.k!=='pre'){var t=root.querySelector('[data-ed="'+e.id+'"]');if(t)t.innerHTML='<b>#'+esc(e.num)+(e.sujet?' · '+esc(e.sujet):'')+'</b><small>'+esc(dateFr(e.date))+' · '+esc(e.statut)+'</small>'}}});
+  root.querySelectorAll('[data-s]').forEach(function(i){i.oninput=i.onchange=function(){var s=e.s[i.dataset.s]=e.s[i.dataset.s]||{};s[i.dataset.f]=i.value;save();compte();if(i.dataset.s==='gif'){var g=gifUrl(i.value),pv=$('n_gifpv');pv.innerHTML=g?'<img src="'+esc(g)+'" alt="Aperçu du GIF">':'<span>L\'aperçu du GIF s\'affichera ici.</span>'}}});
+}
+/* le bloc « Ma prochaine édition » de l'accueil */
+function prochaine(){return D.eds.filter(function(x){return x.statut!=='Envoyée'}).sort(function(a,b){return (a.date||'').localeCompare(b.date||'')})[0]}
+function rAccueil(){
+  var box=$('nl_next');if(!box)return;var e=prochaine(),h;
+  if(!e)h='<b>Ma prochaine édition</b><p>Aucune édition en préparation pour l\'instant.</p><span class="btn big" id="nl_go">Préparer une édition →</span>';
+  else{
+    var court={gif:'GIF',intro:'Intro',lecon:'Leçon',solution:'Solution',exercice:'Exercice',cta:'CTA',carnet:'Carnet',fin:'Fin'};
+    var ok=[],ko=[];SECS.forEach(function(x){var v=e.s[x[0]]||{};((v.x||v.t||'').trim()?ok:ko).push(court[x[0]])});
+    h='<span class="nlx">Ma prochaine édition · '+esc(dateFr(e.date))+' · '+esc(e.theme)+'</span><b>#'+esc(e.num)+(e.sujet?' · '+esc(e.sujet):'')+'</b>'+
+      '<p><span class="nlst">'+esc(e.statut)+'</span> '+mots(e)+' mots sur 3 000</p>'+
+      '<div class="nlg"><span><em>Objet :</em> '+(e.objet?esc(e.objet):'<i>à écrire</i>')+'</span><span><em>Pré-header :</em> '+(e.pre?esc(e.pre):'<i>à écrire</i>')+'</span>'+
+      '<span class="okk">'+(ok.length?'✓ '+ok.join(' · ✓ '):'Aucune section écrite')+'</span><span class="kok">'+(ko.length?'✗ '+ko.join(' · ✗ '):'✓ Toutes les sections sont écrites')+'</span></div>'+
+      '<span class="btn big" id="nl_go">Continuer l\'édition →</span>';
+  }
+  box.innerHTML=h;
+  $('nl_go').onclick=function(){if(!prochaine())nouvelle();else D.cur=prochaine().id;save();if(row)row.click()};
+}
+/* ouverture depuis la colonne */
+var row=document.querySelector('#sideF .nlrow');
+if(row)row.onclick=function(){
+  document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-nl'});
+  document.querySelectorAll('.puce').forEach(function(p){p.classList.remove('on')});
+  var g=$('gear');if(g)g.classList.remove('on');
+  row.classList.add('on');render();window.scrollTo(0,0);
+};
+document.querySelectorAll('.puce').forEach(function(p){p.addEventListener('click',function(){if(row)row.classList.remove('on');rAccueil()})});
+rAccueil();
+var g=$('gear');if(g)g.addEventListener('click',function(){if(row)row.classList.remove('on')});
+})();
+</script><script>
+(function(){
+/* Accueil : Ma création de contenu (à faire / en cours / programmé, puis contenus à recycler),
+   Mon objectif du mois et Mes échéances */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var K='koweb-cc',D;try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
+D=D||{};D.cards=D.cards||[];D.archive=D.archive||[];D.obj=D.obj||{cible:3000,actuel:0};
+D.ech=D.ech||[
+  {id:'e1',t:'CT1 · impôt sur les sociétés de Koweb Limited',d:'2027-09-23',note:'9 mois après la fin de l\'exercice, le 23 du mois. À confirmer avec ton comptable.',c:false},
+  {id:'e2',t:'Annual return (B1) sur CORE',d:'2027-11-25',note:'56 jours après ton Annual Return Date. Vérifie ta date exacte sur CORE.',c:false},
+  {id:'e3',t:'Form 11 sur ROS (tes salaires 2026)',d:'2027-10-31',note:'31 octobre, ou mi-novembre si tu déposes et paies sur ROS (date annoncée chaque année par Revenue).',c:false},
+  {id:'e4',t:'Déclaration de revenus en France',d:'2027-05-27',note:'Fin mai ou début juin selon ton département. Date officielle publiée au printemps.',c:false}];
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+function uid(){return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+var COLS=[['faire','À faire','#96730A'],['cours','En cours de création','#FC7220'],['prog','Programmé','#6566D6']];
+var FORMATS=['Réel','Carrousel','Post','Story','Live','Vidéo YouTube','Article'];
+var PILIERS=['Technique et outils','Stratégie challenge et offres premium','Vie nomade et storytelling','POV entrepreneuriat'];
+var OPEN=null;
+function dfr(d,court){if(!d)return '';try{return new Date(d+'T12:00:00').toLocaleDateString('fr-FR',court?{day:'numeric',month:'short'}:{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(x){return d}}
+function sel(opts,v,attr){return '<select '+attr+'>'+opts.map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>'}
+
+/* ---------- le tableau de contenus ---------- */
+function rCC(){
+  var box=$('cc_board');if(!box)return;var h='';
+  COLS.forEach(function(c,ci){
+    var L=D.cards.filter(function(x){return x.col===c[0]});
+    h+='<div class="ccol"><div class="cch"><b>'+c[1]+'</b><span class="ccn" style="background:'+c[2]+'">'+L.length+'</span></div>';
+    L.forEach(function(x){
+      var o=OPEN===x.id;
+      h+='<div class="ccard'+(o?' open':'')+'" data-id="'+x.id+'"><div class="cctop" data-act="open"><span class="ccf" style="color:'+c[2]+'">'+esc(x.format)+(x.recycle?' · ♻️ recyclé':'')+'</span><div class="cct">'+(x.titre?esc(x.titre):'<i>Sans titre</i>')+'</div><small>'+(x.date?esc(dfr(x.date,1))+' · ':'')+esc(x.pilier)+'</small></div>';
+      if(o){
+        h+='<div class="ccedit"><input class="ccin" data-k="titre" value="'+esc(x.titre)+'" placeholder="Le sujet de la publication">'+
+           '<div class="ccrow">'+sel(FORMATS,x.format,'class="ccin" data-k="format"')+sel(PILIERS,x.pilier,'class="ccin" data-k="pilier"')+'</div>'+
+           '<input class="ccin" type="date" data-k="date" value="'+esc(x.date)+'">'+
+           '<textarea class="ccin" data-k="note" placeholder="Idées, accroche, texte…">'+esc(x.note)+'</textarea>'+
+           '<div class="ccbtns">'+(ci>0?'<span data-act="prev">← '+COLS[ci-1][1]+'</span>':'')+(ci<2?'<span data-act="next">'+COLS[ci+1][1]+' →</span>':'')+
+           '<span class="pub" data-act="pub">✓ Publié</span><span class="del" data-act="del">Supprimer</span></div></div>';
+      }
+      h+='</div>';
+    });
+    if(ci===0)h+='<span class="ccadd" data-act="add">+ Ajouter une idée</span>';
+    h+='</div>';
+  });
+  box.innerHTML=h;
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('#cc_board [data-act]');if(!a)return;
+  var card=a.closest('.ccard'),x=card?D.cards.filter(function(c){return c.id===card.dataset.id})[0]:null,act=a.dataset.act;
+  var idx=function(){return COLS.map(function(c){return c[0]}).indexOf(x.col)};
+  if(act==='add'){var n={id:uid(),col:'faire',format:'Réel',titre:'',pilier:PILIERS[0],date:'',note:''};D.cards.push(n);OPEN=n.id;save();rCC();var i=document.querySelector('#cc_board .ccard.open .ccin');if(i)i.focus();return}
+  if(act==='open'){OPEN=OPEN===x.id?null:x.id}
+  else if(act==='prev')x.col=COLS[idx()-1][0];
+  else if(act==='next')x.col=COLS[idx()+1][0];
+  else if(act==='pub'){D.cards=D.cards.filter(function(c){return c!==x});x.publie=new Date().toISOString().slice(0,10);delete x.col;D.archive.unshift(x);OPEN=null;rRecycle()}
+  else if(act==='del'){if(!a.dataset.sure){a.dataset.sure=1;a.textContent='Sûre ?';return}D.cards=D.cards.filter(function(c){return c!==x});OPEN=null}
+  save();rCC();
+});
+document.addEventListener('input',function(e){
+  var i=e.target.closest('#cc_board .ccin');if(!i)return;
+  var x=D.cards.filter(function(c){return c.id===i.closest('.ccard').dataset.id})[0];x[i.dataset.k]=i.value;save();
+  var top=i.closest('.ccard').querySelector('.cctop');
+  top.querySelector('.cct').innerHTML=x.titre?esc(x.titre):'<i>Sans titre</i>';
+  top.querySelector('small').textContent=(x.date?dfr(x.date,1)+' · ':'')+x.pilier;
+  top.querySelector('.ccf').firstChild.textContent=x.format+(x.recycle?' · ♻️ recyclé':'');
+});
+document.addEventListener('change',function(e){var i=e.target.closest('#cc_board select.ccin');if(i)i.dispatchEvent(new Event('input',{bubbles:true}))});
+
+/* ---------- contenus publiés, à recycler ---------- */
+function rRecycle(){
+  var box=$('rc_list');if(!box)return;var q=($('rc_q').value||'').toLowerCase().trim();
+  var L=D.archive.filter(function(x){return !q||(x.titre+' '+x.note+' '+x.format+' '+x.pilier).toLowerCase().indexOf(q)>=0});
+  $('rc_n').textContent=D.archive.length+' publication'+(D.archive.length>1?'s':'');
+  box.innerHTML=L.length?L.map(function(x){return '<div class="rci"><div><span class="ccf">'+esc(x.format)+' · '+esc(x.pilier)+'</span><b>'+esc(x.titre||'Sans titre')+'</b><small>Publié le '+esc(dfr(x.publie,1))+(x.note?' · '+esc(x.note.slice(0,120))+(x.note.length>120?'…':''):'')+'</small></div><span class="rcb" data-rc="'+x.id+'">♻️ Recycler</span></div>'}).join(''):'<p class="rcv">'+(D.archive.length?'Rien ne correspond à ta recherche.':'Quand tu cliques sur « ✓ Publié », la publication est rangée ici pour que tu puisses la recycler plus tard.')+'</p>';
+  box.querySelectorAll('[data-rc]').forEach(function(b){b.onclick=function(){var x=D.archive.filter(function(a){return a.id===b.dataset.rc})[0];var n=JSON.parse(JSON.stringify(x));n.id=uid();n.col='faire';n.recycle=true;n.date='';delete n.publie;D.cards.push(n);save();rCC();b.textContent='✓ Ajouté à « À faire »';b.classList.add('ok')}});
+}
+var rq=$('rc_q');if(rq)rq.oninput=rRecycle;
+var row=document.querySelector('#sideF .rcrow');
+if(row)row.onclick=function(){
+  document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-rc'});
+  document.querySelectorAll('.puce,#gear,#sideF .lk').forEach(function(p){p.classList.remove('on')});
+  row.classList.add('on');rRecycle();window.scrollTo(0,0);
+};
+document.querySelectorAll('.puce,#gear,#sideF .nlrow').forEach(function(p){p.addEventListener('click',function(){if(row)row.classList.remove('on');rCC();rObj();rEch()})});
+
+/* ---------- objectif du mois ---------- */
+function rObj(){
+  var box=$('obj_box');if(!box)return;var o=D.obj,c=+o.cible||0,a=+o.actuel||0,p=c?Math.min(100,Math.round(a/c*100)):0;
+  var mois=new Date().toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  box.innerHTML='<div class="objt">🎯 Mon objectif du mois <small>'+esc(mois)+'</small></div>'+
+   '<div class="objn"><b>'+a.toLocaleString('fr-FR')+' €</b><span>sur '+c.toLocaleString('fr-FR')+' €</span><em>'+p+' %</em></div>'+
+   '<div class="objbar"><i style="width:'+p+'%"></i></div>'+
+   '<div class="objf"><label>Objectif<input type="number" min="0" id="obj_c" value="'+esc(c)+'"> €</label><label>Déjà fait<input type="number" min="0" id="obj_a" value="'+esc(a)+'"> €</label></div>'+
+   '<small class="objh">À remplir à la main pour l\'instant, en attendant que tes vraies ventes soient branchées.</small>';
+  $('obj_c').onchange=function(){D.obj.cible=this.value;save();rObj()};
+  $('obj_a').onchange=function(){D.obj.actuel=this.value;save();rObj()};
+}
+/* ---------- rappels : échéances à J-30 et anniversaires ---------- */
+D.anniv=D.anniv||[];
+function jours(d){var t=new Date();t.setHours(12,0,0,0);return Math.round((new Date(d+'T12:00:00')-t)/864e5)}
+function prochainAnniv(md){if(!/^\d{2}-\d{2}$/.test(md||''))return null;var t=new Date(),y=t.getFullYear(),d=y+'-'+md;if(jours(d)<0)d=(y+1)+'-'+md;return d}
+function age(a,d){if(!a.an)return '';var n=+d.slice(0,4)-(+a.an);return n>0?n+' ans':''}
+function rEch(){
+  var box=$('ech_box');if(!box)return;
+  var L=D.ech.filter(function(x){if(!x.d)return false;var j=jours(x.d);return j<=30&&j>=-14}).map(function(x){return {t:x.t,d:x.d,note:x.note,c:x.c,k:'ech'}});
+  D.anniv.forEach(function(a){var d=prochainAnniv(a.md);if(d&&jours(d)<=7)L.push({t:'🎂 Anniversaire de '+a.n+(age(a,d)?' ('+age(a,d)+')':''),d:d,note:a.note,k:'anniv'})});
+  L.sort(function(a,b){return a.d.localeCompare(b.d)});
+  var wrap=box.closest('.duo3');
+  if(!L.length){box.innerHTML='';if(wrap)wrap.hidden=true;return}
+  if(wrap)wrap.hidden=false;
+  var h='<div class="bt">📅 Mes rappels <span class="eched" id="ech_ed">⚙️ Gérer</span></div>';
+  L.forEach(function(x){var j=jours(x.d),cl=x.k==='anniv'?'anniv':j<0?'pass':j<=7?'urg':'proche';
+    h+='<div class="ech '+cl+'"><span class="ej">'+(j<0?'Passée':j===0?'Aujourd\'hui':j===1?'Demain':'J-'+j)+'</span><div><b>'+esc(x.t)+'</b><small>'+esc(dfr(x.d))+(x.k==='ech'?(x.c?' · ✓ confirmée':' · à confirmer'):'')+'</small>'+(x.note?'<small class="en">'+esc(x.note)+'</small>':'')+'</div></div>'});
+  box.innerHTML=h;
+  $('ech_ed').onclick=function(){var g=$('gear');if(g)g.click();var p=$('p_ech');if(p)p.scrollIntoView({behavior:'smooth'})};
+}
+/* ---------- gestion dans Paramètres ---------- */
+function rParamEch(){
+  var box=$('p_ech');if(!box)return;var h='';
+  D.ech.slice().sort(function(a,b){return (a.d||'9').localeCompare(b.d||'9')}).forEach(function(x){
+    h+='<div class="pech"><input class="pin" data-e="'+x.id+'" data-k="t" value="'+esc(x.t)+'" placeholder="Ce qu\'il faut faire"><input class="pin pd" type="date" data-e="'+x.id+'" data-k="d" value="'+esc(x.d)+'"><input class="pin" data-e="'+x.id+'" data-k="note" value="'+esc(x.note)+'" placeholder="Note"><label class="pconf"><input type="checkbox" data-e="'+x.id+'" data-k="c"'+(x.c?' checked':'')+'> Confirmée</label><span class="pdel" data-edel="'+x.id+'">✕</span></div>'});
+  h+='<span class="padd" id="p_ech_add">+ Ajouter une échéance</span>';
+  box.innerHTML=h;
+  $('p_ech_add').onclick=function(){D.ech.push({id:uid(),t:'',d:'',note:'',c:false});save();rParamEch()};
+  box.querySelectorAll('[data-k]').forEach(function(i){i.onchange=i.oninput=function(){var x=D.ech.filter(function(y){return y.id===i.dataset.e})[0];x[i.dataset.k]=i.type==='checkbox'?i.checked:i.value;save();rEch()}});
+  box.querySelectorAll('[data-edel]').forEach(function(b){b.onclick=function(){D.ech=D.ech.filter(function(y){return y.id!==b.dataset.edel});save();rParamEch();rEch()}});
+}
+var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function rParamAnniv(){
+  var box=$('p_anniv');if(!box)return;var h='';
+  D.anniv.forEach(function(a){var p=(a.md||'-').split('-');
+    h+='<div class="pech"><input class="pin" data-a="'+a.id+'" data-k="n" value="'+esc(a.n)+'" placeholder="Prénom"><select class="pin pd" data-a="'+a.id+'" data-k="j"><option value="">Jour</option>'+Array.from({length:31},function(_,i){var v=String(i+1).padStart(2,'0');return '<option'+(v===p[1]?' selected':'')+' value="'+v+'">'+(i+1)+'</option>'}).join('')+'</select><select class="pin pd" data-a="'+a.id+'" data-k="m"><option value="">Mois</option>'+MOIS.map(function(m,i){var v=String(i+1).padStart(2,'0');return '<option'+(v===p[0]?' selected':'')+' value="'+v+'">'+m+'</option>'}).join('')+'</select><input class="pin py" type="number" min="1900" max="2100" data-a="'+a.id+'" data-k="an" value="'+esc(a.an||'')+'" placeholder="Année (facultatif)"><input class="pin" data-a="'+a.id+'" data-k="note" value="'+esc(a.note||'')+'" placeholder="Idée cadeau, note…"><span class="pdel" data-adel="'+a.id+'">✕</span></div>'});
+  h+='<span class="padd" id="p_anniv_add">+ Ajouter un anniversaire</span>';
+  box.innerHTML=h;
+  $('p_anniv_add').onclick=function(){D.anniv.push({id:uid(),n:'',md:'',an:'',note:''});save();rParamAnniv()};
+  box.querySelectorAll('[data-a]').forEach(function(i){i.onchange=i.oninput=function(){var a=D.anniv.filter(function(y){return y.id===i.dataset.a})[0],k=i.dataset.k;
+    if(k==='j'||k==='m'){var p=(a.md||'-').split('-');if(k==='j')p[1]=i.value;else p[0]=i.value;a.md=(p[0]||'')+'-'+(p[1]||'')}else a[k]=i.value;save();rEch()}});
+  box.querySelectorAll('[data-adel]').forEach(function(b){b.onclick=function(){D.anniv=D.anniv.filter(function(y){return y.id!==b.dataset.adel});save();rParamAnniv();rEch()}});
+}
+var g0=$('gear');if(g0)g0.addEventListener('click',function(){rParamEch();rParamAnniv()});
+/* ---------- la pop-up d'anniversaire ---------- */
+function popup(){
+  var auj=new Date().toISOString().slice(0,10),vus={};try{vus=JSON.parse(localStorage.getItem('koweb-anniv-vu'))||{}}catch(e){}
+  var L=D.anniv.filter(function(a){var d=prochainAnniv(a.md);return d&&jours(d)<=1&&vus[a.id]!==auj});
+  if(!L.length)return;
+  var ov=document.createElement('div');ov.id='annivpop';
+  ov.innerHTML='<div class="apbox"><div class="apgift">🎂</div>'+L.map(function(a){var d=prochainAnniv(a.md),j=jours(d);return '<b>'+(j===0?'C\'est l\'anniversaire de '+esc(a.n)+' aujourd\'hui&nbsp;!':'Demain, c\'est l\'anniversaire de '+esc(a.n)+'&nbsp;!')+'</b>'+(age(a,d)?'<p>'+esc(a.n)+' fête ses '+esc(age(a,d))+'.</p>':'')+(a.note?'<p class="apn">'+esc(a.note)+'</p>':'')}).join('')+'<span class="apok" id="ap_ok">Merci, c\'est noté 💜</span></div>';
+  document.body.appendChild(ov);
+  var fin=function(){L.forEach(function(a){vus[a.id]=auj});try{localStorage.setItem('koweb-anniv-vu',JSON.stringify(vus))}catch(e){}ov.remove()};
+  $('ap_ok').onclick=fin;ov.onclick=function(e){if(e.target===ov)fin()};
+}
+rCC();rObj();rEch();rParamEch();rParamAnniv();setTimeout(popup,600);
 })();
 </script></body></html>
