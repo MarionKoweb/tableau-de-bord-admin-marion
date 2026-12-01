@@ -203,7 +203,7 @@
 #b .promo .cta{display:inline-block;background:#EFD279;color:#121A1C;font:700 11.5px 'Karla';text-transform:uppercase;padding:8px 11px;border-radius:7px}
 #b .promo .end{display:block;margin-top:8px;font-size:12px;opacity:.8}
 @media(max-width:760px){#b .ibx,#b .rd,#b .props{grid-template-columns:1fr}}
-#b .env{background:#C6BCFF!important;border-color:#C6BCFF!important;width:56px!important;height:56px!important;font-size:26px!important;border-radius:16px!important;animation:shake 3.5s ease-in-out infinite}
+#b .env{background:#FC7220!important;border-color:#FC7220!important;width:56px!important;height:56px!important;font-size:26px!important;border-radius:16px!important;animation:shake 3.5s ease-in-out infinite}
 #b .env .evc{background:#6926F1;font-size:12.5px;padding:3px 8px;top:-8px;right:-8px}
 @keyframes shake{0%,82%,100%{transform:rotate(0)}85%{transform:rotate(-12deg)}88%{transform:rotate(10deg)}91%{transform:rotate(-8deg)}94%{transform:rotate(6deg)}97%{transform:rotate(-3deg)}}
 #b .kpi.k4{grid-template-columns:repeat(4,1fr)}
@@ -518,13 +518,60 @@
 #b .sr.none{cursor:default;color:var(--muted)}
 #b textarea.rep{width:100%;box-sizing:border-box;font:13.5px/1.5 'Karla';color:var(--ink);resize:vertical}
 #kw_full{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;background:#791F1F;color:#fff;font:600 14px 'Karla',sans-serif;padding:12px 16px;border-radius:12px;box-shadow:0 12px 28px -12px rgba(0,0,0,.5);max-width:640px}
+.klogo{height:74px;display:block;margin:0 auto 10px}
+#o .of.plein small{opacity:.85}
+#o .of.plein:not(.on){opacity:.9}
+#o .of.plein:hover{opacity:1}
+#sideF{border-top:1px solid #E6EBEA;margin-top:14px;padding-top:2px}
+#side .sec2{margin:14px 0 8px}
+#side .prods{padding-left:0}
+#side .lk.prod{cursor:default}
+#side .lk.prod .nm small{display:block;font:500 11.5px 'Karla',sans-serif;color:#5E6F70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#b .h[hidden],#b .grid[hidden]{display:none!important}
+#side{max-height:calc(100vh / 1.15 - 62px);overflow-y:auto;scrollbar-width:thin}
+#gear{display:flex;align-items:center;gap:9px;margin-top:14px;padding:9px 8px;border-top:1px solid #E6EBEA;font:500 13.5px 'Poppins',sans-serif;color:#121A1C;cursor:pointer;border-radius:0 0 9px 9px}
+#gear span{width:24px;height:24px;border-radius:7px;background:#F3F0FF;display:flex;align-items:center;justify-content:center;font-size:14px}
+#gear:hover,#gear.on{background:#F3F0FF}
+.soon.param{text-align:left;font:400 14px 'Karla',sans-serif;color:#121A1C}
+.param .navx{text-align:center}
+.param .pt{font:600 22px 'Poppins',sans-serif;margin:22px 0 14px}
+.param .pbox{border:1px solid #D7DEDC;border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.param .pbt{font:600 16px 'Poppins',sans-serif;margin-bottom:4px}
+.param .phelp{margin:0 0 12px;color:#5E6F70;font-size:13.5px;line-height:1.5}
+.param .prow{display:flex;gap:10px;flex-wrap:wrap}
+.param .pbtn{font:600 13.5px/1 'Karla',sans-serif;border-radius:9px;padding:11px 14px;color:#fff;background:#6566D6;cursor:pointer}
+.param .pbtn.gh{background:#fff;color:#121A1C;border:1px solid #D7DEDC}
+.param .pbtn.warn{background:#A32D2D}
+.param .pbtn[hidden]{display:none}
+.param .pmsg{margin:10px 0 0;font-weight:600;color:#3B6D11;font-size:13.5px}
+.param .pinfo{margin:4px 0 0;color:#5E6F70;font-size:12.5px}
+.param .plinks{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.param .plinks .f{display:flex;flex-direction:column;gap:4px;font:600 12.5px 'Karla',sans-serif;color:#5E6F70}
+.param .plinks .in{border:1px solid #D7DEDC;border-radius:9px;padding:9px 10px;font:14px 'Karla',sans-serif;color:#121A1C}
+#side .lk.prod{cursor:pointer}
+#side .lk.prod:hover{background:#F3F0FF}
+#side .lk.prod.vide .nm{opacity:.6}
+@media(max-width:700px){.param .plinks{grid-template-columns:1fr}}
+#side .sh{margin-bottom:6px}
+#side .ls{gap:0}
+#side .lk{padding:3px 6px;gap:8px}
+#side .ic{width:22px;height:22px;border-radius:6px;font-size:9.5px}
+#side .fd{margin-bottom:2px}
+#side .fh{padding:4px}
+#side .sec2{margin:10px 0 4px}
+#side .lk.prod .nm small{font-size:11px;line-height:1.2}
+#sideF{margin-top:10px}
+#gear{margin-top:10px;padding:7px 6px}
+#side .prods{max-height:var(--h3,140px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#C3C4EE transparent;padding-right:2px}
+#side .lk.prod .nm small{min-height:1.2em}
+#side .ic.emo{width:26px;height:26px;border-radius:7px;font-size:12.5px;line-height:1}
 </style></head><body>
 <div id="app">
-<aside id="side"></aside>
+<aside id="side"><div id="sideL"></div><div id="sideF"><div class="sh sec2"><div class="st">Mes formations</div></div><div class="ls prods"><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#99C7CA;color:#1E4E52">🤓</span><span class="nm">L'Audit clarté<small></small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#ED7777;color:#fff">😎</span><span class="nm">La trilogie qui convertit<small></small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#8A57F4;color:#fff">😍</span><span class="nm">Freebie Irrésistible<small>+ Le testeur de freebie</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#1296AE;color:#fff">📧</span><span class="nm">Connexion Authentique<small>+ Le testeur d'e-mails</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#FC7220;color:#fff">🧲</span><span class="nm">Page Magnétique<small>+ Le bâtisseur de structure</small></span></span></div><div class="sh sec2"><div class="st">Mes outils</div></div><div class="ls prods"><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#96730A;color:#fff">🔮</span><span class="nm">Copywriting Envoûtant<small>Les textes de tes pages</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#E7CFFA;color:#4B2A86">🤖</span><span class="nm">Bibliothèque IA<small>Des blocs prêts à coller</small></span></span><span class="lk prod" title="Lien à venir"><span class="ic emo" style="background:#7D7EE1;color:#fff">🚀</span><span class="nm">Templates Express<small>Les templates Système.io</small></span></span></div></div></aside>
 <div id="main">
 <section class="view" id="v-acc" hidden><div id="b">
  <span class="env" id="a_env" role="button">✉️<span class="cnt evc">3</span></span><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><div><div class="clk">🕰️ <span id="a_clk"></span></div></div><div class="tb" id="a_salut">Bonjour Marion ✨</div><p class="lede">Contente de te revoir ! Qu'est-ce qu'on fait aujourd'hui ?</p><div class="srch"><span>🔍</span><span class="ph">Rechercher partout : offres, pages, blocs, ressources…</span></div></div>
- <div class="puces"><span class="puce on" data-t="acc">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span><span class="puce">Bien démarrer</span><span class="puce ad" data-t="adm">✦ Admin<span class="cnt">3</span></span></div>
+ <div class="puces"><span class="puce on" data-t="acc">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span><span class="puce ad" data-t="adm">✦ Admin<span class="cnt">3</span></span></div>
  
  <div data-p="acc"> <div class="ready"><span id="a_rk"></span><div class="tx"><b>Ta semaine est prête ✨</b><br>Kowi t'a préparé 3 astuces, la newsletter #7 et 2 nouveautés. Il ne reste qu'à choisir et valider.</div><span class="btn" style="background:#7D7EE1;color:#fff">Je choisis →</span></div>
  <div class="h">📊 Mes ventes</div>
@@ -551,11 +598,11 @@
   <div class="box nv"><div class="tt">✨ Les nouveautés</div><ul><li><span class="d">Déc.</span> 6 nouveaux blocs dans la Bibliothèque IA</li><li><span class="d">Nov.</span> Copywriting : la relecture de page</li></ul></div>
   <div class="tipw"><div class="tt">💡 L'astuce</div><span class="n">+90 %</span><p>de clics en écrivant ton bouton à la première personne : « Je veux mon guide » plutôt que « Recevez votre guide ».</p><small>Test Unbounce × ContentVerve</small></div>
  </div>
- <div class="h">Mes formations <small>chacune avec sa mini-appli</small></div>
- <div class="grid" id="a_forms"></div>
+ <div class="h" hidden>Mes formations <small>chacune avec sa mini-appli</small></div>
+ <div class="grid" id="a_forms" hidden></div>
 
- <div class="h">Mes outils</div>
- <div class="grid" id="a_apps"></div>
+ <div class="h" hidden>Mes outils</div>
+ <div class="grid" id="a_apps" hidden></div>
 
 </div>
 <div data-p="adm" hidden class="adm">
@@ -594,13 +641,13 @@
  <div class="kowi" id="a_kw">Parler à Kowi</div>
 </div></section>
 <section class="view" id="v-rs" hidden><div id="r">
-<div class="navx"><div class="mast"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span><span class="puce">Bien démarrer</span></div></div><h3>Mes ressources</h3><p class="sub">Toutes les annexes de tes formations, au même endroit.</p>
+<div class="navx"><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div></div><h3>Mes ressources</h3><p class="sub">Toutes les annexes de tes formations, au même endroit.</p>
 <div class="srch"><span>🔍</span><input id="rs_q" placeholder="Cherche une ressource : « CTA », « cible », « e-mail »…"></div>
 <div class="flt"><span class="fc on" data-f="all" data-c="#6566D6" style="background:#6566D6">Toutes</span><span class="fc" data-f="fi" data-c="#8A57F4"><i style="background:#8A57F4"></i>Freebie Irrésistible</span><span class="fc" data-f="ea" data-c="#1296AE"><i style="background:#1296AE"></i>Connexion Authentique</span><span class="fc" data-f="pm" data-c="#FC7220"><i style="background:#FC7220"></i>Page Magnétique</span></div>
 <div class="grid" id="rs_g"><div class="cd" style="--c:#8A57F4" data-f="fi" data-k="la formule cœur de cible tu ne peux pas résoudre un problème que tu ne comprends pas. cette annexe t'aide à entrer dans la tête de ta cible en 3 étapes : qui elle est et ce qu'elle veut vraiment, ses 3 plus grosses douleurs (et ce qui la bloque, à l'intérieur comme à l'extérieur), puis les questions à lui poser pour récolter ses vrais mots. cible douleur interview"><div class="cv"><img src="res-01.webp" alt="Couverture : La formule cœur de cible"></div><div class="in"><span class="fo">Freebie Irrésistible · Annexe 1</span><h4>La formule cœur de cible</h4><p>Tu ne peux pas résoudre un problème que tu ne comprends pas. Cette annexe t'aide à <b>entrer dans la tête de ta cible</b> en 3 étapes : qui elle est et ce qu'elle veut vraiment, <b>ses 3 plus grosses douleurs</b> (et ce qui la bloque, à l'intérieur comme à l'extérieur), puis les questions à lui poser pour <b>récolter ses vrais mots</b>.</p><div><span class="tg">Utilisée par : Copywriting</span><span class="tg">Utilisée par : Mon entreprise</span></div><div class="ft"><span class="meta">PDF · 7 pages</span><div class="btns"><span class="btn gh">Télécharger</span><span class="btn">Ouvrir</span></div></div></div></div><div class="cd" style="--c:#8A57F4" data-f="fi" data-k="la liste freebies en panne d'idée pour ton cadeau ? pioche dans des dizaines d'exemples rangés par format : pdf et checklists, templates prêts à l'emploi, quiz et tests. pour chaque format, tu sais aussi quand le choisir et pourquoi il plaît. freebie idées format quiz template"><div class="cv"><img src="res-02.webp" alt="Couverture : La liste freebies"></div><div class="in"><span class="fo">Freebie Irrésistible · Annexe 2</span><h4>La liste freebies</h4><p>En panne d'idée pour ton cadeau ? Pioche dans <b>des dizaines d'exemples</b> rangés par format : PDF et checklists, templates prêts à l'emploi, quiz et tests. Pour chaque format, tu sais aussi <b>quand le choisir et pourquoi il plaît</b>.</p><div></div><div class="ft"><span class="meta">PDF · 6 pages</span><div class="btns"><span class="btn gh">Télécharger</span><span class="btn">Ouvrir</span></div></div></div></div><div class="cd" style="--c:#8A57F4" data-f="fi" data-k="l'atelier naming un bon nom fait retenir ton offre et donne envie. en 3 étapes : tu listes 15 mots-clés (résultat, émotion, format), tu les combines en 5 noms qui claquent, puis tu testes tes 3 préférés auprès de ta communauté. nom naming offre"><div class="cv"><img src="res-03.webp" alt="Couverture : L'atelier naming"></div><div class="in"><span class="fo">Freebie Irrésistible · Annexe 3</span><h4>L'atelier naming</h4><p>Un bon nom <b>fait retenir ton offre et donne envie</b>. En 3 étapes : tu listes <b>15 mots-clés</b> (résultat, émotion, format), tu les combines en 5 noms qui claquent, puis <b>tu testes tes 3 préférés</b> auprès de ta communauté.</p><div><span class="tg">Utilisée par : Mes offres</span></div><div class="ft"><span class="meta">PDF · 3 pages</span><div class="btns"><span class="btn gh">Télécharger</span><span class="btn">Ouvrir</span></div></div></div></div><div class="cd" style="--c:#8A57F4" data-f="fi" data-k="la méthode catchy les 3 piliers et les 8 ingrédients d'une page de capture qui attire l'attention : la cible, la douleur, le résultat, le format, le temps… avec des dizaines de modèles à compléter pour ta bannière, ton titre et ton sous-titre. capture titre sous-titre bannière"><div class="cv"><img src="res-04.webp" alt="Couverture : La méthode catchy"></div><div class="in"><span class="fo">Freebie Irrésistible · Annexe 4</span><h4>La méthode catchy</h4><p><b>Les 3 piliers et les 8 ingrédients</b> d'une page de capture qui attire l'attention : la cible, la douleur, le résultat, le format, le temps… Avec <b>des dizaines de modèles à compléter</b> pour ta bannière, ton titre et ton sous-titre.</p><div><span class="tg">Utilisée par : Copywriting</span></div><div class="ft"><span class="meta">PDF · 5 pages</span><div class="btns"><span class="btn gh">Télécharger</span><span class="btn">Ouvrir</span></div></div></div></div><div class="cd" style="--c:#8A57F4" data-f="fi" data-k="les cta qui cliquent fini les boutons « valider » ! des dizaines de boutons prêts à l'emploi, classés par angle : simples et directs, orientés bénéfice, urgence ou curiosité. pour ta page de capture comme pour ta page de remerciement. cta bouton call to action"><div class="cv"><img src="res-05.webp" alt="Couverture : Les CTA qui cliquent"></div><div class="in"><span class="fo">Freebie Irrésistible · Annexe 5</span><h4>Les CTA qui cliquent</h4><p>Fini les boutons « Valider » ! <b>Des dizaines de boutons prêts à l'emploi</b>, <b>classés par angle</b> : simples et directs, orientés bénéfice, urgence ou curiosité. Pour ta page de capture comme pour ta page de remerciement.</p><div><span class="tg">Utilisée par : Copywriting</span></div><div class="ft"><span class="meta">PDF · 6 pages</span><div class="btns"><span class="btn gh">Télécharger</span><span class="btn">Ouvrir</span></div></div></div></div><div class="cd" style="--c:#8A57F4" data-f="fi" data-k="les 6 conversions supplémentaires ta page de remerciement peut encore convertir. découvre sa structure idéale en 3 éléments : la confirmation, le rappel des spams, puis 6 actions supplémentaires pour atteindre tes objectifs secondaires. avec des phrases toutes prêtes pour chaque élément. remerciement conversion spam"><div class="cv"><img src="res-06.webp" alt="Couverture : Les 6 conversions supplémentaires"></div><div class="in"><span class="fo">Freebie Irrésistible · Annexe 6</span><h4>Les 6 conversions supplémentaires</h4><p>Ta page de remerciement <b>peut encore convertir</b>. Découvre sa structure idéale en 3 éléments : la confirmation, le rappel des spams, puis <b>6 actions supplémentaires</b> pour atteindre tes objectifs secondaires. Avec <b>des phrases toutes prêtes</b> pour chaque élément.</p><div><span class="tg">Utilisée par : Copywriting</span></div><div class="ft"><span class="meta">PDF · 7 pages</span><div class="btns"><span class="btn gh">Télécharger</span><span class="btn">Ouvrir</span></div></div></div></div><div class="cd" style="--c:#1296AE" data-f="ea" data-k="la campagne to take away une campagne d'e-mails clé en main pour transformer tes inscrites en clientes : le rôle de chaque e-mail, ce qu'il faut y mettre (objet, pré-header, aida, bouton), comment personnaliser ton visuel et quels chiffres suivre. email e-mail campagne objet"><div class="cv"><img src="res-07.webp" alt="Couverture : La campagne to take away"></div><div class="in"><span class="fo">Connexion Authentique · Annexe 7</span><h4>La campagne to take away</h4><p>Une campagne d'e-mails <b>clé en main</b> pour <b>transformer tes inscrites en clientes</b> : le rôle de chaque e-mail, ce qu'il faut y mettre (objet, pré-header, AIDA, bouton), comment personnaliser ton visuel et <b>quels chiffres suivre</b>.</p><div></div><div class="ft"><span class="meta">PDF · 6 pages</span><div class="btns"><span class="btn gh">Télécharger</span><span class="btn">Ouvrir</span></div></div></div></div></div><div class="none" id="rs_none">Aucune ressource ici pour l'instant.</div></div></section>
 <section class="view" id="v-id" hidden><div id="i">
- <div class="mast"><span class="clk">🕰️ Mardi 1 décembre · 10:52</span><p class="tb">Bonjour Marion ✨</p></div>
- <div class="puces"><span class="puce">Accueil</span><span class="puce on">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span><span class="puce">Bien démarrer</span></div>
+ <div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk">🕰️ Mardi 1 décembre · 10:52</span><p class="tb">Bonjour Marion ✨</p></div>
+ <div class="puces"><span class="puce">Accueil</span><span class="puce on">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div>
  <p class="intro">Remplis-la une seule fois : toutes tes applis s'habillent à ton image.</p>
  <div class="bord">
   <div class="grp"><span class="tit">Mon logo</span><div class="lig"><label class="drop" id="id_drop">+<input type="file" accept="image/*" id="id_lf" hidden></label><span class="aide">Clique pour ajouter ton logo (PNG avec fond transparent, idéalement).</span></div></div>
@@ -624,8 +671,8 @@
  </div>
 </div></section>
 <section class="view" id="v-ent" hidden><div id="e">
- <div class="mast"><span class="clk">🕰️ Mardi 1 décembre · 10:58</span><p class="tb">Bonjour Marion ✨</p></div>
- <div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce on">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span><span class="puce">Bien démarrer</span></div>
+ <div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk">🕰️ Mardi 1 décembre · 10:58</span><p class="tb">Bonjour Marion ✨</p></div>
+ <div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce on">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div>
  <p class="intro">Ce que tu écris ici, toutes tes applis le connaissent : plus besoin de te répéter.</p>
  <div class="fill">Ton entreprise est remplie à 60 %<div class="bar"><i></i></div></div>
  <div class="bord">
@@ -659,8 +706,8 @@
 </div></section>
 <section class="view" id="v-of" hidden><div id="o">
  <div class="toast" id="of_toast">✓ Cible ajoutée aussi dans Mon entreprise</div>
- <div class="mast"><span class="clk">🕰️ Mardi 1 décembre · 11:20</span><p class="tb">Bonjour Marion ✨</p></div>
- <div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce on">Mes offres</span><span class="puce">Mes ressources</span><span class="puce">Bien démarrer</span></div>
+ <div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk">🕰️ Mardi 1 décembre · 11:20</span><p class="tb">Bonjour Marion ✨</p></div>
+ <div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce on">Mes offres</span><span class="puce">Mes ressources</span></div>
  <p class="intro">Une fiche par offre, rangée comme une page de vente. Clique sur « Comprendre » pour voir l'explication et un exemple.</p>
  <div class="offs"><div class="of"><b>Templates Express</b><small>Templates</small></div><div class="of on"><b>Freebie Irrésistible</b><small>Formation</small></div><div class="of add">+ Ajouter une offre</div></div>
  <div class="head"><h3>Freebie Irrésistible</h3><div class="fill">Fiche remplie à 70 %<div class="bar"><i></i></div></div><div class="acts"><span class="sm">Dupliquer</span><span class="sm">↺ Versions</span><span class="sm k">✨ Remplir avec Kowi</span></div></div>
@@ -668,7 +715,7 @@
  <div class="gen">⚠️ Pour générer ta page de vente, il te manque : <b>Mon histoire</b> et <b>1 bénéfice</b>.<span class="g">Générer ma page</span></div>
  <div class="used">Utilisée par :<span class="app" style="background:#96730A">Copywriting</span><span class="app" style="background:#1296AE">Connexion Authentique</span><span class="app" style="background:#FC7220">Page Magnétique</span><span class="ok">✓ Enregistré automatiquement</span></div>
 </div></section>
-<section class="view" id="v-bd" hidden><div class="soon"><div class="navx"><div class="mast"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span><span class="puce">Bien démarrer</span></div></div><p style="margin:24px 0 0">Bientôt disponible.</p></div></section>
+<section class="view" id="v-param" hidden><div class="soon param"><div class="navx"><div class="mast"><img class="klogo" src="logo-koweb.webp" alt="Koweb"><span class="clk"></span><p class="tb">Bonjour Marion ✨</p></div><div class="puces"><span class="puce">Accueil</span><span class="puce">Mon identité</span><span class="puce">Mon entreprise</span><span class="puce">Mes offres</span><span class="puce">Mes ressources</span></div></div><h3 class="pt">⚙️ Paramètres</h3><div class="pbox"><div class="pbt">Ma sauvegarde</div><p class="phelp">Tout ce que tu saisis reste dans l'appli, sur cet ordinateur. Télécharge une sauvegarde de temps en temps : tu pourras tout récupérer sur un autre ordinateur ou après avoir vidé ton navigateur.</p><div class="prow"><span class="pbtn" id="p_save">⬇ Télécharger ma sauvegarde</span><label class="pbtn gh">⬆ Restaurer une sauvegarde<input type="file" accept=".json,application/json" id="p_file" class="ns" hidden></label><span class="pbtn warn" id="p_conf" hidden>Oui, remplacer par cette sauvegarde</span></div><p class="pmsg" id="p_msg"></p><p class="pinfo" id="p_last"></p><p class="pinfo" id="p_size"></p></div><div class="pbox"><div class="pbt">Liens de mes formations et outils</div><p class="phelp">Colle ici le lien de chaque formation dans ton espace Système.io : un clic dans la colonne de gauche t'y emmène.</p><div class="plinks" id="p_links"></div></div></div></section>
 </div>
 </div>
 <script>
@@ -907,7 +954,7 @@ var PAL=['#7A2AF0','#169B62','#FF883E','#0082FB','#3FB4F7','#081557','#6701E6','
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ini(n){var w=String(n||'?').trim().split(/\s+/);return ((w[0]||'?')[0]+(w[1]?w[1][0]:'')).toUpperCase()}
 function href(u){u=String(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;return u}
-var S=document.getElementById('side');
+var S=document.getElementById('sideL');
 function render(){
  var h='<div class="sh"><div class="st">Mes raccourcis</div><span class="ed" data-a="edit">'+(EDIT?'✓ Terminé':'✎ Modifier')+'</span></div>';
  F.forEach(function(f,fi){
@@ -1181,9 +1228,17 @@ var OF=DB.offres=DB.offres||[{n:'Templates Express',t:'Templates'},{n:'Freebie I
 var DEFOD=function(){return{cibles:[],douleurs:['Peut-être que tu postes tous les jours sans que personne ne s\'inscrive…'],methode:[],avap:[['','']],benef:[['','']],recoit:[['','']],bonus:[{t:'',v:'',d:''}],gar:0,obj:[['Prix · « C\'est trop cher pour moi »',''],['Temps · « Je n\'ai pas le temps »','']],preuves:[],ban:[],mots:['créer un freebie','liste e-mail'],useId:false,logo:''}};
 function OD(){var k=KW.getCur();DB.od=DB.od||{};var d=DB.od[k];if(!d){d=DB.od[k]=DEFOD()}var df=DEFOD();Object.keys(df).forEach(function(x){if(d[x]===undefined)d[x]=df[x]});return d}
 
+/* couleur principale de chaque offre (ou celle de Mon identité si l'interrupteur est activé) */
+function couleur(n){
+  var d=(DB.od||{})[n]||{},ok=function(v){return /^#[0-9a-f]{6}$/i.test(v||'')};
+  if(d.useId){var ic=$('id_c1');return ic&&ok(ic.value)?ic.value:'#6566D6'}
+  var v=n===KW.getCur()?$('of_c1').value:((DB.o||{})[n]||[])[0];
+  return ok(v)?v:'#6566D6';
+}
+function clair(h){var r=parseInt(h.substr(1,2),16)/255,g=parseInt(h.substr(3,2),16)/255,b=parseInt(h.substr(5,2),16)/255,f=function(x){return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)},L=.2126*f(r)+.7152*f(g)+.0722*f(b);return (1.05)/(L+.05)<2.2}
 function rTabs(){
   var box=O.querySelector('.offs'),cur=KW.getCur(),h='';
-  OF.forEach(function(o,i){h+='<div class="of'+(o.n===cur?' on':'')+'" data-of="'+i+'"><b>'+esc(o.n)+'</b><small>'+esc(o.t||'Offre')+'</small></div>'});
+  OF.forEach(function(o,i){var c=couleur(o.n),on=o.n===cur,tx=clair(c)?'#121A1C':'#fff';h+='<div class="of plein'+(on?' on':'')+'" data-of="'+i+'" style="background:'+c+';border-color:'+c+';color:'+tx+(on?';box-shadow:0 0 0 3px #fff,0 0 0 5px '+c:'')+'"><b style="color:'+tx+'">'+esc(o.n)+'</b><small style="color:'+tx+'">'+esc(o.t||'Offre')+'</small></div>'});
   h+='<div class="of add" id="o_addof">+ Ajouter une offre</div>';
   box.innerHTML=h;
   box.querySelectorAll('[data-of]').forEach(function(d){d.onclick=function(){switchTo(OF[+d.dataset.of].n)}});
@@ -1309,7 +1364,7 @@ function rGar(){
 function rToggle(){
   var tg=$('of_tg'),cols=$('of_cols'),d=OD();
   tg.classList.toggle('on',!!d.useId);cols.classList.toggle('off',!!d.useId);
-  tg.onclick=function(){OD().useId=!OD().useId;save();rToggle()};
+  tg.onclick=function(){OD().useId=!OD().useId;save();rToggle();rTabs()};
   var dr=$('of_drop'),inp=dr.querySelector('input');
   dr.innerHTML=d.logo?'<img src="'+d.logo+'" alt="">':'+';dr.appendChild(inp);
   inp.onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);OD().logo=c.toDataURL('image/png');save();rToggle()};im.src=rd.result};rd.readAsDataURL(f)};
@@ -1351,6 +1406,7 @@ function rOffer(){
 O.addEventListener('input',function(e){
   if(e.target.classList.contains('ns'))return;
   var i=STAT.indexOf(e.target);
+  if(e.target.id==='of_c1'){rTabs();return}
   if(i===I_TYPE){var cur=KW.getCur();OF.forEach(function(o){if(o.n===cur)o.t=e.target.value});save();rTabs()}
   setTimeout(rFill,0);
 });
@@ -1375,7 +1431,7 @@ function rSummary(){
     q.oninput=function(){
       var v=q.value.toLowerCase().trim();if(!v){r.hidden=true;return}
       var res=[];
-      [['Mon identité','id'],['Mon entreprise','ent'],['Mes offres','of'],['Mes ressources','rs'],['Bien démarrer','bd'],['Admin','adm']].forEach(function(p){if(p[0].toLowerCase().indexOf(v)>=0)res.push({t:p[0],s:'Onglet',go:function(){KW.go(p[1])}})});
+      [['Mon identité','id'],['Mon entreprise','ent'],['Mes offres','of'],['Mes ressources','rs'],['Admin','adm']].forEach(function(p){if(p[0].toLowerCase().indexOf(v)>=0)res.push({t:p[0],s:'Onglet',go:function(){KW.go(p[1])}})});
       OF.forEach(function(o){if(o.n.toLowerCase().indexOf(v)>=0)res.push({t:o.n,s:'Offre',go:function(){KW.go('of');switchTo(o.n)}})});
       E.cibles.forEach(function(c){if((c.nom+' '+c.f.join(' ')).toLowerCase().indexOf(v)>=0)res.push({t:c.nom,s:'Cible',go:function(){KW.go('ent')}})});
       document.querySelectorAll('#r .cd').forEach(function(c){if(c.dataset.k.indexOf(v)>=0)res.push({t:c.querySelector('h4').textContent,s:'Ressource',go:function(){KW.go('rs');var rq=$('rs_q');rq.value=v;rq.dispatchEvent(new Event('input',{bubbles:true}))}})});
@@ -1401,5 +1457,78 @@ function rSummary(){
 rRegles();rCibles();rOffer();fillE();
 /* quand on revient sur Mon entreprise, le résumé est à jour */
 document.querySelectorAll('.puce').forEach(function(p){p.addEventListener('click',function(){if(p.dataset.go==='ent'){rSummary();fillE()}if(p.dataset.go==='of')rCiblesO()})});
+})();
+</script><script>
+(function(){
+/* Paramètres : sauvegarde et restauration + liens des formations et outils */
+var KW=window.KW;if(!KW)return;
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+/* bouton roue crantée en bas de la colonne */
+var side=$('side');
+var gear=document.createElement('div');gear.id='gear';gear.innerHTML='<span>⚙️</span>Paramètres';side.appendChild(gear);
+gear.onclick=function(){
+  document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-param'});
+  document.querySelectorAll('.puce').forEach(function(p){p.classList.remove('on')});
+  gear.classList.add('on');rParam();window.scrollTo(0,0);
+};
+document.querySelectorAll('.puce').forEach(function(p){p.addEventListener('click',function(){gear.classList.remove('on')})});
+
+function cles(){var a=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^koweb/.test(k)&&k!=='koweb-lastbackup')a.push(k)}return a}
+function rParam(){
+  var last=localStorage.getItem('koweb-lastbackup');
+  $('p_last').textContent=last?'Dernière sauvegarde : '+new Date(+last).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+' à '+new Date(+last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'Aucune sauvegarde pour l\'instant.';
+  var n=0;cles().forEach(function(k){n+=(localStorage.getItem(k)||'').length});
+  $('p_size').textContent='Place utilisée : '+(n/1024/1024).toFixed(2).replace('.',',')+' Mo sur environ 5 Mo';
+}
+$('p_save').onclick=function(){
+  var data={app:'koweb-tableau-de-bord',date:new Date().toISOString(),cles:{}};
+  cles().forEach(function(k){data.cles[k]=localStorage.getItem(k)});
+  var blob=new Blob([JSON.stringify(data)],{type:'application/json'}),a=document.createElement('a');
+  var d=new Date(),j=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  a.href=URL.createObjectURL(blob);a.download='koweb-sauvegarde-'+j+'.json';document.body.appendChild(a);a.click();a.remove();
+  try{localStorage.setItem('koweb-lastbackup',String(Date.now()))}catch(e){}
+  rParam();$('p_msg').textContent='✓ Sauvegarde téléchargée. Range-la dans un dossier sûr (Dropbox, par exemple).';
+};
+var FICHIER=null;
+$('p_file').onchange=function(e){
+  var f=e.target.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){
+    try{var d=JSON.parse(rd.result);if(d.app!=='koweb-tableau-de-bord'||!d.cles)throw 0;FICHIER=d;
+      $('p_conf').hidden=false;$('p_msg').textContent='Fichier du '+new Date(d.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+' prêt. Ce que tu as saisi depuis sera remplacé.'}
+    catch(x){FICHIER=null;$('p_conf').hidden=true;$('p_msg').textContent='⚠️ Ce fichier n\'est pas une sauvegarde du tableau de bord.'}
+  };rd.readAsText(f);e.target.value='';
+};
+$('p_conf').onclick=function(){
+  if(!FICHIER)return;
+  cles().forEach(function(k){localStorage.removeItem(k)});
+  Object.keys(FICHIER.cles).forEach(function(k){localStorage.setItem(k,FICHIER.cles[k])});
+  location.reload();
+};
+
+/* liens des formations et outils */
+var LK='koweb-prodlinks',L={};try{L=JSON.parse(localStorage.getItem(LK))||{}}catch(e){}
+var rows=document.querySelectorAll('#sideF .lk.prod');
+function rLinks(){
+  var h='';rows.forEach(function(r){var n=r.querySelector('.nm').firstChild.textContent;h+='<div class="f">'+esc(n)+'<input class="in ns" data-n="'+esc(n)+'" value="'+esc(L[n]||'')+'" placeholder="https://… (la formation dans ton espace Système.io)"></div>'});
+  $('p_links').innerHTML=h;
+  $('p_links').querySelectorAll('input').forEach(function(i){i.oninput=function(){L[i.dataset.n]=i.value.trim();try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){}applique()}});
+}
+function applique(){
+  rows.forEach(function(r){
+    var n=r.querySelector('.nm').firstChild.textContent,u=(L[n]||'').trim();
+    if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
+    r.classList.toggle('vide',!u);r.title=u?'Ouvrir '+n:'Ajoute le lien dans Paramètres';
+    r.onclick=function(){if(!u){gear.click();return}var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+  });
+}
+rLinks();applique();rParam();
+})();
+</script><script>
+(function(){
+  /* chaque liste (formations, outils) montre 3 lignes et défile toute seule */
+  function hauteur(){document.querySelectorAll('#side .prods').forEach(function(l){var r=l.querySelectorAll('.lk');if(r.length>3){var a=r[0].getBoundingClientRect(),b=r[3].getBoundingClientRect(),z=parseFloat(getComputedStyle(document.getElementById('app')).zoom)||1;l.style.setProperty('--h3',((b.top-a.top)/z)+'px')}})}
+  hauteur();window.addEventListener('load',hauteur);
 })();
 </script></body></html>
