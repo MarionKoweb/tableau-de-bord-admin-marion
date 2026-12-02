@@ -2173,11 +2173,16 @@ var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var K='koweb-chiffres',C;try{C=JSON.parse(localStorage.getItem(K))}catch(e){}
 C=C||{};C.ventes=C.ventes||[];C.charges=C.charges||[];C.salaires=C.salaires||{};
+/* correctif automatique : pour les mois déjà importés depuis Revolut, le détail du relevé remplace les lignes du tableau annuel (plus de doublons) */
+(function(){var MC={};C.ventes.concat(C.charges).forEach(function(x){if(x.src==='revolut'&&x.d)MC[x.d.slice(0,7)]=1});
+  C.ventes=C.ventes.filter(function(v){return !(v.imp&&MC[(v.d||'').slice(0,7)]&&(v.cat==='Prestation de service'||/affili/i.test(v.note||'')))});
+  C.charges=C.charges.filter(function(c){return !(c.imp&&MC[(c.d||'').slice(0,7)])});})();
 /* correctif : le nom du client sur les virements Revolut importés avec une ancienne version */
 C.ventes.forEach(function(v){if(v.src==='revolut'&&!v.client&&v.cat==='Prestation de service')v.client=String(v.note||'').split(' · ')[0].replace(/\s+/g,' ').trim()});
 /* correctif : les dépenses et salaires de ton tableau annuel étaient parfois en négatif */
 C.charges.forEach(function(c){if(c.imp&&parseFloat(c.mt)<0)c.mt=-parseFloat(c.mt)});Object.keys(C.salaires).forEach(function(m){var o=C.salaires[m];['net','cot'].forEach(function(k){if(parseFloat(o[k])<0)o[k]=-parseFloat(o[k])})});
 function save(){try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}window.dispatchEvent(new Event('koweb-chiffres'))}
+try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}
 function uid(){return 'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
 function num(v){v=String(v==null?'':v).replace(/\s/g,'').replace(',','.');var n=parseFloat(v);return isNaN(n)?0:n}
 function dep(n){n=Math.round(num(n)*100)/100;if(!n)return eur(0,1);return '<span class="'+(n>0?'rouge':'vert')+'">'+(n>0?'-':'+')+eur(Math.abs(n),1)+'</span>'}
@@ -2900,13 +2905,13 @@ function clients(){
     e1.forEach(function(e){if(e.dr&&e.dr>c.der)c.der=e.dr});p.ech.forEach(function(e){var d=e.dr||e.d;if(d&&(!c.prem||d<c.prem))c.prem=d});
   });
   (KCH.data().ventes||[]).forEach(function(v){if(v.prest||!v.client||v.cat!=='Prestation de service')return;var c=trouve(v.client);c.V.push(v);c.enc+=num(v.mt);if(v.d>c.der)c.der=v.d;if(!c.prem||v.d<c.prem)c.prem=v.d});
-  return Object.keys(M).map(function(k){return M[k]}).sort(function(a,b){return b.enc-a.enc||a.nom.localeCompare(b.nom)});
+  return Object.keys(M).map(function(k){return M[k]}).sort(function(a,b){return (b.der||b.prem||'').localeCompare(a.der||a.prem||'')||b.enc-a.enc});
 }
 function rCli(){
   var box=$('cl_c');if(!box)return;var L=clients(),h;
   if(!CUR){
     var tot=L.reduce(function(s,c){return s+c.enc},0);
-    h='<h3 class="pt">👥 Mes clients</h3><p class="phelp">Chaque client que tu ajoutes dans « Mes prestations » a sa fiche ici, avec tout ce qu\'il t\'a déjà réglé. Les clients qui te paient par virement apparaissent aussi tout seuls grâce à l\'import Revolut.</p>';
+    h='<h3 class="pt">👥 Mes clients</h3><p class="phelp">Classés du paiement le plus récent au plus ancien. Chaque client que tu ajoutes dans « Mes prestations » a sa fiche ici, avec tout ce qu\'il t\'a déjà réglé. Les clients qui te paient par virement apparaissent aussi tout seuls grâce à l\'import Revolut.</p>';
     h+='<div class="chk"><div><span>Clients</span><b>'+L.length+'</b></div><div><span>Total encaissé</span><b class="pos">'+eur(tot)+'</b><small>toutes prestations</small></div><div><span>Panier moyen par client</span><b>'+(L.length?eur(tot/L.length):'–')+'</b></div></div>';
     h+=L.length?'<div class="chtab"><table><tr><th>Client</th><th>Prestations</th><th>Depuis le</th><th>Dernier paiement</th><th class="r">Reste à encaisser</th><th class="r">Total encaissé</th></tr>'+L.map(function(c){return '<tr class="clr" data-c="'+esc(c.k)+'"><td><b>'+esc(c.nom)+'</b></td><td>'+(c.P.map(function(x){return esc(x.p.produit)}).concat(c.V.length?[c.V.length+' virement'+(c.V.length>1?'s':'')]:[]).join(', '))+'</td><td>'+dfr(c.prem)+'</td><td>'+(dfr(c.der)||'–')+'</td><td class="r">'+(c.reste>0.004?eur(c.reste):'–')+'</td><td class="r"><b>'+eur(c.enc)+'</b></td></tr>'}).join('')+'</table></div>':'<p class="chvide">Pas encore de client : ajoute ta première prestation dans « 🤝 Mes prestations ».</p>';
     box.innerHTML=h;
@@ -2963,7 +2968,7 @@ var b=document.querySelector('#v-nl .nlban');if(b)monte(b,'newsletter');
 <script>
 (function(){
 /* Version affichée sous la date (heure de ton ordinateur) */
-var V='2026-12-02T11:26:00Z';
+var V='2026-12-02T11:30:00Z';
 var c=document.querySelector('#hd .clk');if(!c)return;
 var d=new Date(V),t=isNaN(d)?V:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).replace(':','h');
 var s=document.createElement('div');s.className='kver';s.textContent='Version du '+t;c.insertAdjacentElement('afterend',s);
