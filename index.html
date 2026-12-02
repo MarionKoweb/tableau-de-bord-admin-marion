@@ -889,7 +889,7 @@
 <section class="view" id="v-acc" hidden><div id="b">
  
  
- <div data-p="acc"><div class="duo3 one" hidden><div class="box" id="ech_box"></div></div><div class="box tdbox" id="todo_box"></div> <div class="ready"><span id="a_rk"></span><div class="tx"><b>Ta semaine est prête ✨</b><br>Kowi t'a préparé 3 astuces, la newsletter #7 et 2 nouveautés. Il ne reste qu'à choisir et valider.</div><span class="btn" style="background:#7D7EE1;color:#fff">Je choisis →</span></div>
+ <div data-p="acc"><div class="duo3 one" hidden><div class="box" id="ech_box"></div></div><div class="box tdbox" id="todo_box"></div> <div class="ready" style="display:none"><span id="a_rk"></span><div class="tx"><b>Ta semaine est prête ✨</b><br>Kowi t'a préparé 3 astuces, la newsletter #7 et 2 nouveautés. Il ne reste qu'à choisir et valider.</div><span class="btn" style="background:#7D7EE1;color:#fff">Je choisis →</span></div>
  <div class="h">📊 Mes ventes</div><div class="objw" id="obj_box"></div>
  <div class="ventes"><div class="kpi k4"><div class="k"><span>Clientes au total</span><b>312</b><i>+9 ce mois-ci</i></div><div class="k"><span>Ventes aujourd'hui</span><b>6</b><i>+2 vs hier</i></div><div class="k"><span>Chiffre du jour</span><b>214 €</b><i>+38 %</i></div><div class="k"><span>Ce mois-ci</span><b>1 870 €</b><i style="color:var(--muted)">objectif 3 000 €</i></div></div>
  <div class="vl"><div class="box2"><div class="bt">Les 7 derniers jours</div><svg viewBox="0 0 360 150" id="a_ch"></svg></div><div class="box2"><div class="bt">Par produit · ce mois-ci</div><div id="a_pp"></div></div></div><p class="exn">Chiffres d'exemple</p></div>
@@ -2097,6 +2097,8 @@ function rEch(){
   var box=$('ech_box');if(!box)return;
   var L=D.ech.filter(function(x){if(!x.d)return false;var j=jours(x.d);return j<=30&&j>=-14}).map(function(x){return {t:x.t,d:x.d,note:x.note,c:x.c,k:'ech'}});
   try{(JSON.parse(localStorage.getItem('koweb-chiffres'))||{charges:[]}).charges.forEach(function(x){if(x.an&&!x.fin&&x.d){var t=new Date(),y=t.getFullYear(),nx=y+x.d.slice(4);if(jours(nx)<-3)nx=(y+1)+x.d.slice(4);if(nx<x.d)nx=x.d;var jj=jours(nx);if(jj<=10&&jj>=-3)L.push({t:'🔁 Prélèvement annuel : '+x.lib+' ('+String(x.mt).replace('.',',')+' €)',d:nx,note:'Prévois-le dans ton mois. Garde-le ou résilie-le avant cette date.',k:'renouv'})}if(x.ren&&!x.fin){var j=jours(x.ren);if(j<=10&&j>=-3)L.push({t:'🔁 Renouvellement : '+x.lib+' ('+String(x.mt).replace('.',',')+' €)',d:x.ren,note:'Garde-le ou résilie-le avant cette date.',k:'renouv'})}})}catch(e){}
+  try{var VF=((JSON.parse(localStorage.getItem('koweb-chiffres'))||{}).ventes||[]).filter(function(v){return v.cat==='Prestation de service'&&!v.facture&&v.d>='2026-01-01'}).sort(function(a,b){return a.d.localeCompare(b.d)});
+    if(VF.length)L.push({t:'🧾 '+VF.length+' facture'+(VF.length>1?'s':'')+' manquante'+(VF.length>1?'s':''),d:VF[0].d,note:VF.slice(0,3).map(function(v){return (v.client||String(v.note||'').split(' · ')[0])+' · '+String(v.mt).replace('.',',')+' € · '+v.d.slice(8,10)+'/'+v.d.slice(5,7)}).join(' — ')+(VF.length>3?' — …':'')+'. Ajoute le n° dans Mes prestations (Virements reçus) ou Mes ventes.',k:'fact'})}catch(e){}
   try{(JSON.parse(localStorage.getItem('koweb-chiffres'))||{}).prest.forEach(function(p){p.ech.forEach(function(e,i){if(!e.regle&&e.d&&jours(e.d)<0)L.push({t:'💸 Paiement en retard : '+p.cliente+' · '+String(e.mt).replace('.',',')+' €',d:e.d,note:p.produit+(p.ech.length>1?' · paiement '+(i+1)+'/'+p.ech.length:'')+(e.env?'':' · facture pas encore envoyée'),k:'retard'})})})}catch(e){}
   D.anniv.forEach(function(a){var d=prochainAnniv(a.md);if(d&&jours(d)<=7)L.push({t:/^moi$/i.test((a.n||'').trim())?'🎉 Ton anniversaire'+(age(a,d)?' ('+age(a,d)+')':''):'🎂 Anniversaire '+de(a.n)+a.n+(age(a,d)?' ('+age(a,d)+')':''),d:d,note:a.note,k:'anniv'})});
   L.sort(function(a,b){return a.d.localeCompare(b.d)});
@@ -2111,8 +2113,8 @@ function rEch(){
   var h='<div class="bt">📅 Mes rappels <span class="eched" id="ech_ed">⚙️ Gérer</span></div>';
   if(cm){var nf=ETAPES.filter(function(e){return CK[e.k]}).length;
     h+='<div class="ech compta"><span class="ej">'+nf+' / '+ETAPES.length+'</span><div><b>🧮 Ma compta '+de(nm)+esc(nm)+'</b><small>À faire dès le 1er du mois : coche au fur et à mesure.</small><div class="ckl">'+ETAPES.map(function(e){var lien='';if(e.l){if(EDIT===e.l)lien='<span class="ckin"><input class="ns" id="ck_url" placeholder="Colle le lien de '+esc(LNOM[e.l])+'" value="'+esc(LK[e.l]||'')+'"><span class="cklk" id="ck_ok">OK</span></span>';else if(LK[e.l])lien='<span class="cklk" data-open="'+e.l+'">↗ Ouvrir '+esc(LNOM[e.l])+'</span><span class="ckedit" data-edit="'+e.l+'" title="Modifier le lien">✎</span>';else lien='<span class="cklk add" data-edit="'+e.l+'">+ Ajouter le lien</span>'}return '<div class="ckline"><label class="ckr'+(CK[e.k]?' ckok':'')+'"><input type="checkbox" class="ns" data-ck="'+e.k+'"'+(CK[e.k]?' checked':'')+'> '+esc(e.t)+'</label>'+lien+'</div>'}).join('')+'</div></div></div>'}
-  L.forEach(function(x){var j=jours(x.d),cl=x.k==='anniv'?'anniv':x.k==='retard'?'urg':j<0?'pass':j<=7?'urg':'proche';
-    h+='<div class="ech '+cl+'"><span class="ej">'+(j<0?(x.k==='retard'?'En retard':'Passée'):j===0?'Aujourd\'hui':j===1?'Demain':'J-'+j)+'</span><div><b>'+esc(x.t)+'</b><small>'+esc(dfr(x.d))+(x.k==='ech'?(x.c?' · ✓ confirmée':' · à confirmer'):'')+'</small>'+(x.note?'<small class="en">'+esc(x.note)+'</small>':'')+'</div></div>'});
+  L.forEach(function(x){var j=jours(x.d),cl=x.k==='anniv'?'anniv':x.k==='retard'||x.k==='fact'?'urg':j<0?'pass':j<=7?'urg':'proche';
+    h+='<div class="ech '+cl+'"><span class="ej">'+(x.k==='fact'?'À compléter':j<0?(x.k==='retard'?'En retard':'Passée'):j===0?'Aujourd\'hui':j===1?'Demain':'J-'+j)+'</span><div><b>'+esc(x.t)+'</b><small>'+esc(dfr(x.d))+(x.k==='ech'?(x.c?' · ✓ confirmée':' · à confirmer'):'')+'</small>'+(x.note?'<small class="en">'+esc(x.note)+'</small>':'')+'</div></div>'});
   box.innerHTML=h;
   box.querySelectorAll('[data-ck]').forEach(function(c){c.onchange=function(){var a=D.compta[mk]=D.compta[mk]||{};a[c.dataset.ck]=c.checked;save();rEch()}});
   box.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){var u=(D.liensCompta[b.dataset.open]||'').trim();if(!/^https?:\/\//i.test(u))u='https://'+u;var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}});
@@ -2172,7 +2174,13 @@ window.addEventListener('koweb-chiffres',function(){rObj();rEch()});
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var K='koweb-chiffres',C;try{C=JSON.parse(localStorage.getItem(K))}catch(e){}
-C=C||{};C.ventes=C.ventes||[];C.charges=C.charges||[];C.salaires=C.salaires||{};
+C=C||{};C.ventes=C.ventes||[];C.charges=C.charges||[];C.salaires=C.salaires||{};C.ignRid=C.ignRid||[];
+C.ventes.forEach(function(v){if(v.cat!=='Affiliation'&&/affili/i.test(v.note||'')&&(v.imp||v.src==='revolut'))v.cat='Affiliation'});
+/* n° de facture repris de la référence du virement quand elle en contient un (ex. « Facture 1035 », « 1032 ») */
+C.ventes.forEach(function(v){if(v.src==='revolut'&&v.facture==null){var r=String(v.note||'').split(' · ').slice(1).join(' '),m=r.match(/\b(?:f(?:acture|act)?\s*n?°?\s*)?([A-Z]{0,3}-?\d{3,}[\w\-\/]*)/i);if(m)v.facture=m[1]}});
+/* correctif : la version de 14h23 écartait à tort des virements dont la référence contenait « Koweb » ; on annule ces exclusions (réimporte ton relevé Revolut pour les récupérer) */
+if(!C.mig1423){C.ignRid=[];C.mig1423=1}
+if(!C.mig1515){C.ignRid=[];C.mig1515=1}
 /* correctif automatique : pour les mois déjà importés depuis Revolut, le détail du relevé remplace les lignes du tableau annuel (plus de doublons) */
 (function(){var MC={};C.ventes.concat(C.charges).forEach(function(x){if(x.src==='revolut'&&x.d)MC[x.d.slice(0,7)]=1});
   C.ventes=C.ventes.filter(function(v){return !(v.imp&&MC[(v.d||'').slice(0,7)]&&(v.cat==='Prestation de service'||/affili/i.test(v.note||'')))});
@@ -2208,6 +2216,7 @@ function chargesDu(m){
   return L.sort(function(a,b){return b.d.localeCompare(a.d)});
 }
 function totalCharges(m){return chargesDu(m).reduce(function(s,x){return s+num(x.c.mt)},0)}
+function totalSal(m){var o=C.salaires[m]||{};return num(o.net)+num(o.cot)}
 function fraisDu(m){return ventesDu(m).reduce(function(s,v){return s+num(v.frais)},0)}
 
 /* ---------- import du tableau annuel (CSV) ---------- */
@@ -2228,7 +2237,7 @@ function catCharge(l){var s=sansAcc(l);
   if(/formation/.test(s))return 'Formation';
   if(/autre/.test(s))return 'Autre';
   return 'Outils et abonnements'}
-function catVente(l){var s=sansAcc(l);if(/formation|stripe/.test(s))return 'Produit digital';if(/prestation|maintenance|mission/.test(s))return 'Prestation de service';return 'Autre'}
+function catVente(l){var s=sansAcc(l);if(/affili/.test(s))return 'Affiliation';if(/formation|stripe/.test(s))return 'Produit digital';if(/prestation|maintenance|mission/.test(s))return 'Prestation de service';return 'Autre'}
 function importCSV(t,an){
   var L=lignesCSV(t),col=null,lab=0,sec=null,V=[],Ch=[],ign=[],SAL={};
   for(var i=0;i<L.length&&!col;i++){var r=L[i].map(sansAcc),m={};r.forEach(function(x,j){MOIS.forEach(function(p,k){if(x.indexOf(p)===0&&m[k]==null)m[k]=j})});if(Object.keys(m).length>=6){col=m;var mi=Math.min.apply(null,Object.keys(m).map(function(k){return m[k]}));lab=0;for(var j=0;j<mi;j++){if(r[j]){lab=j;break}}if(/recette/.test(r.join(' ')))sec='v'}}
@@ -2293,7 +2302,7 @@ function importRevolut(t){
   C.ventes=C.ventes.filter(function(v){return !(v.imp&&MC[moisDe(v.d)]&&(v.cat==='Prestation de service'||/affili/i.test(v.note||'')))});
   C.charges=C.charges.filter(function(c){return !(c.imp&&MC[moisDe(c.d)])});
   var remp=(av-C.ventes.length)+(ac-C.charges.length);
-  var known={};C.ventes.concat(C.charges).forEach(function(x){if(x.rid)known[x.rid]=1});
+  var known={};C.ventes.concat(C.charges).forEach(function(x){if(x.rid)known[x.rid]=1});(C.ignRid||[]).forEach(function(k){known[k]=1});
   var R={v:0,rap:0,c:0,couv:0,sal:0,cot:0,ign:0,dj:0,remp:remp,mois:Object.keys(MC).length},SAL={},usedRec={};
   C.charges.forEach(function(c){if(c.couvre)usedRec[c.couvre+'|'+moisDe(c.d)]=1});
   L.slice(1).forEach(function(r){var id=(r[iId]||'').trim();if(!id)return;
@@ -2315,7 +2324,7 @@ function importRevolut(t){
       var deja=C.ventes.some(function(v){return v.prest&&!v.rid&&Math.abs(num(v.mt)-mt)<0.02&&Math.abs(new Date(v.d)-new Date(d))<15*864e5&&memeNom(v.note,qui+' '+ref)});
       if(deja){R.dj++;return}
       var aff=/\baff|affili/i.test(ref+' '+desc);
-      C.ventes.push({id:uid()+R.v,d:d,offre:aff?'Affiliation':'Autre',cat:aff?'Affiliation':'Prestation de service',mt:mt,frais:montant(iF>=0?r[iF]:0),note:qui+(ref?' · '+ref:''),client:aff?'':qui.replace(/\s+/g,' ').trim(),rid:id,src:'revolut'});R.v++;known[id]=1;return;
+      C.ventes.push({id:uid()+R.v,d:d,offre:aff?'Affiliation':'Autre',cat:aff?'Affiliation':'Prestation de service',mt:mt,frais:montant(iF>=0?r[iF]:0),note:qui+(ref?' · '+ref:''),client:aff?'':qui.replace(/\s+/g,' ').trim(),facture:(function(){var m=ref.match(/\b(?:f(?:acture|act)?\s*n?°?\s*)?([A-Z]{0,3}-?\d{3,}[\w\-\/]*)/i);return m?m[1]:undefined})(),rid:id,src:'revolut'});R.v++;known[id]=1;return;
     }
     if(mt<0){var a=-mt,day=+d.slice(8,10);
       /* un abonnement déjà enregistré « chaque mois » ? on le remplace par le vrai montant du relevé */
@@ -2393,7 +2402,7 @@ function exporteBilan(y){
   R.push(['','Total '+y,'','','',nb(t[0]),nb(t[1])]);D.push(['','Total '+y,'',nb(t[2])]);S.push(['Total '+y,nb(t[3]),nb(t[4]),nb(t[3]+t[4])]);
   telecharge('Koweb-recettes-'+y+'.csv',R);setTimeout(function(){telecharge('Koweb-depenses-'+y+'.csv',D)},400);setTimeout(function(){telecharge('Koweb-salaires-'+y+'.csv',S)},800);
 }
-window.KCH={totalVentes:totalVentes,ventesDu:ventesDu,totalCharges:totalCharges,fraisDu:fraisDu,save:save,data:function(){return C},mois:function(){return auj().slice(0,7)}};
+window.KCH={totalSal:totalSal,totalVentes:totalVentes,ventesDu:ventesDu,totalCharges:totalCharges,fraisDu:fraisDu,save:save,data:function(){return C},mois:function(){return auj().slice(0,7)}};
 
 function sel(opts,v,attr){return '<select '+attr+'>'+opts.map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>'}
 function barreMois(id){return '<div class="chm"><span class="chb" data-m="-1" data-for="'+id+'">‹</span><b>'+esc(nomMois(M))+'</b><span class="chb" data-m="1" data-for="'+id+'">›</span>'+(M!==auj().slice(0,7)?'<span class="chtoday" data-m="0" data-for="'+id+'">Revenir à ce mois-ci</span>':'')+'</div>'}
@@ -2407,8 +2416,8 @@ function rVentes(){
   var parCat=CATV.map(function(c){return [c,L.filter(function(v){return v.cat===c}).reduce(function(s,v){return s+num(v.mt)},0)]});
   var o=offres().concat(['Autre']);
   var h=barreMois('v');h+=boutonStripe()+boutonPayPal()+boutonRevolut()+boutonImport();
-  h+='<div class="chobj"><div><span class="chl">🎯 Objectif de '+esc(nomMois(M,1))+'</span><b>'+eur(tot)+'</b> <span class="chs">sur '+eur(obj)+'</span></div><em>'+p+' %</em><div class="objbar"><i style="width:'+p+'%"></i></div><label class="chobjin">Mon objectif du mois<input type="number" min="0" id="v_obj" value="'+obj+'"> €</label><small>Le montant se calcule tout seul avec tes ventes, et s\'affiche aussi sur l\'accueil.</small></div>';
-  h+='<div class="chk"><div><span>CA encaissé</span><b>'+eur(tot)+'</b><small>'+L.length+' vente'+(L.length>1?'s':'')+'</small></div><div><span>Panier moyen</span><b>'+(L.length?eur(tot/L.length):'–')+'</b></div><div><span>Frais de paiement</span><b>'+dep(fr)+'</b><small>Stripe, GoCardless…</small></div>'+parCat.map(function(c){return '<div><span>'+esc(c[0])+'</span><b>'+eur(c[1])+'</b></div>'}).join('')+'</div>';
+  h+='<div class="chobj"><div><span class="chl">🎯 Objectif de '+esc(nomMois(M,1))+'</span><b>'+eur(tot,1)+'</b> <span class="chs">sur '+eur(obj)+'</span></div><em>'+p+' %</em><div class="objbar"><i style="width:'+p+'%"></i></div><label class="chobjin">Mon objectif du mois<input type="number" min="0" id="v_obj" value="'+obj+'"> €</label><small>Le montant se calcule tout seul avec tes ventes, et s\'affiche aussi sur l\'accueil.</small></div>';
+  h+='<div class="chk"><div><span>CA encaissé</span><b>'+eur(tot,1)+'</b><small>'+L.length+' vente'+(L.length>1?'s':'')+'</small></div><div><span>Panier moyen</span><b>'+(L.length?eur(tot/L.length,1):'–')+'</b></div><div><span>Frais de paiement</span><b>'+dep(fr)+'</b><small>Stripe, GoCardless…</small></div>'+parCat.map(function(c){return '<div'+(c[0]==='Affiliation'?' class="chaff"':'')+'><span>'+esc(c[0])+'</span><b>'+eur(c[1],1)+'</b></div>'}).join('')+'</div>';
   h+='<div class="chform"><div class="chft">Ajouter une vente</div><div class="chrow">'+
      '<label>Date<input type="date" id="v_d" value="'+auj()+'"></label>'+
      '<label>Offre'+sel(o,o[0],'id="v_o"')+'</label>'+
@@ -2417,7 +2426,7 @@ function rVentes(){
      '<label>Frais (€)<input id="v_fr" inputmode="decimal" placeholder="Facultatif"></label>'+
      '<label class="wide">Cliente ou note<input id="v_n" placeholder="Facultatif"></label>'+
      '<span class="chadd" id="v_add">Ajouter</span></div></div>';
-  h+='<div class="chtab"><div class="chft">Ventes de '+esc(nomMois(M,1))+'</div>'+(L.length?'<table><tr><th>Date</th><th>Offre</th><th>Type</th><th>Cliente / note</th><th class="r">Frais</th><th class="r">Montant</th><th></th></tr>'+L.map(function(v){return '<tr><td>'+esc(v.d.slice(8,10)+'/'+v.d.slice(5,7))+'</td><td>'+esc(v.offre)+'</td><td><span class="chtag '+(v.cat===CATV[0]?'dig':'pre')+'">'+esc(v.cat)+'</span></td><td>'+esc(v.note||'')+'</td><td class="r">'+(num(v.frais)?eur(num(v.frais),1):'')+'</td><td class="r"><b>'+eur(num(v.mt),1)+'</b></td><td class="r"><span class="chdel" data-vdel="'+v.id+'">Supprimer</span></td></tr>'}).join('')+'</table>':'<p class="chvide">Aucune vente notée pour ce mois.</p>')+'</div>';
+  h+='<div class="chtab"><div class="chft">Ventes de '+esc(nomMois(M,1))+'</div>'+(L.length?'<table><tr><th>Date</th><th>Offre</th><th>Type</th><th>Cliente / note</th><th>N° de facture</th><th class="r">Frais</th><th class="r">Montant</th><th></th></tr>'+L.map(function(v){return '<tr><td>'+esc(v.d.slice(8,10)+'/'+v.d.slice(5,7))+'</td><td>'+esc(v.offre)+'</td><td><span class="chtag '+(v.cat===CATV[0]?'dig':v.cat==='Affiliation'?'aff':'pre')+'">'+esc(v.cat)+'</span></td><td>'+esc(v.note||'')+'</td><td><input class="ns vfact'+(!v.facture&&v.cat==='Prestation de service'?' manq':'')+'" data-vf="'+esc(v.id)+'" value="'+esc(v.facture||'')+'" placeholder="'+(v.cat==='Prestation de service'?'N° de facture manquant':'N° de facture')+'"></td><td class="r">'+(num(v.frais)?eur(num(v.frais),1):'')+'</td><td class="r"><b>'+eur(num(v.mt),1)+'</b></td><td class="r"><span class="chdel" data-vdel="'+v.id+'">Supprimer</span></td></tr>'}).join('')+'</table>':'<p class="chvide">Aucune vente notée pour ce mois.</p>')+'</div>';
   box.innerHTML=h;
   $('v_obj').onchange=function(){if(window.KCC)window.KCC.setObj(num(this.value));rVentes()};
   $('v_add').onclick=function(){
@@ -2425,15 +2434,16 @@ function rVentes(){
     C.ventes.push({id:uid(),d:$('v_d').value||auj(),offre:$('v_o').value,cat:$('v_c').value,mt:mt,frais:num($('v_fr').value),note:$('v_n').value.trim()});
     M=moisDe($('v_d').value||auj());save();rVentes();
   };
+  box.querySelectorAll('[data-vf]').forEach(function(x){x.onchange=function(){C.ventes.forEach(function(v){if(v.id===x.dataset.vf)v.facture=x.value.trim()});x.classList.toggle('manq',!x.value.trim()&&x.placeholder.indexOf('manquant')>=0);save()};x.onkeydown=function(e){if(e.key==='Enter')x.blur()}});
   box.querySelectorAll('[data-vdel]').forEach(function(b){b.onclick=function(){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Sûre ?';return}C.ventes=C.ventes.filter(function(v){return v.id!==b.dataset.vdel});save();rVentes()}});
 }
 
 /* ---------- MES CHARGES ---------- */
 function rCharges(){
   var box=$('ch_c');if(!box)return;
-  var L=chargesDu(M),tot=totalCharges(M),ab=L.filter(function(x){return x.c.rec}).reduce(function(s,x){return s+num(x.c.mt)},0);
+  var L=chargesDu(M),sal=totalSal(M),SO=C.salaires[M]||{},tot=totalCharges(M),ab=L.filter(function(x){return x.c.rec}).reduce(function(s,x){return s+num(x.c.mt)},0);
   var h=barreMois('c');h+=boutonRevolut()+boutonImport();
-  h+='<div class="chk"><div><span>Charges du mois</span><b>'+dep(tot)+'</b><small>'+L.length+' ligne'+(L.length>1?'s':'')+'</small></div><div><span>Dont abonnements</span><b>'+dep(ab)+'</b><small>qui reviennent chaque mois</small></div><div><span>Encaissé ce mois</span><b>'+eur(totalVentes(M))+'</b></div><div><span>Reste après charges et frais</span><b class="'+(totalVentes(M)-tot-fraisDu(M)<0?'neg':'pos')+'">'+eur(totalVentes(M)-tot-fraisDu(M),1)+'</b><small>avant salaire et impôts</small></div></div>';
+  h+='<div class="chk"><div><span>Charges du mois</span><b>'+dep(tot)+'</b><small>'+L.length+' ligne'+(L.length>1?'s':'')+'</small></div><div><span>Dont abonnements</span><b>'+dep(ab)+'</b><small>qui reviennent chaque mois</small></div><div class="chsalk"><span>Mon salaire</span><b>'+dep(sal)+'</b><small>net + cotisations</small></div><div><span>Encaissé ce mois</span><b>'+eur(totalVentes(M),1)+'</b></div><div><span>Reste</span><b class="'+(totalVentes(M)-tot-fraisDu(M)-sal<0?'neg':'pos')+'">'+eur(totalVentes(M)-tot-fraisDu(M)-sal,1)+'</b><small>après charges, frais et salaire</small></div></div>';
   h+='<div class="chform"><div class="chft">Ajouter une charge</div><div class="chrow">'+
      '<label>Date (jour de prélèvement)<input type="date" id="c_d" value="'+auj()+'"></label>'+
      '<label class="wide">Libellé<input id="c_l" placeholder="Ex. : Canva"></label>'+
@@ -2442,7 +2452,7 @@ function rCharges(){
      '<label>Fréquence<select id="c_f"><option value="une">Une seule fois</option><option value="mois">Chaque mois</option><option value="an">Chaque année</option></select></label>'+
      '<label>Renouvellement annuel<input type="date" id="c_ren" title="Facultatif : pour être prévenue avant"></label>'+
      '<span class="chadd" id="c_add">Ajouter</span></div><label class="chimp">⬆ Importer des charges depuis un fichier<input type="file" accept=".json,application/json" id="c_imp" class="ns" hidden></label><span class="chimsg" id="c_imsg"></span><small class="chh">Le renouvellement annuel est facultatif : s\'il est rempli, tu es prévenue dans « Mes rappels » 10 jours avant. Une charge « Chaque mois » s\'ajoute toute seule chaque mois, au même jour. Une charge « Chaque année » (NordVPN, Canva, ta domiciliation…) s\'ajoute toute seule chaque année, le même jour du même mois, et tu es prévenue 10 jours avant. Dans les deux cas, jusqu\'à ce que tu cliques sur « Arrêter dès ce mois ». Pour une charge annuelle déjà payée cette année, mets la date du prochain prélèvement.</small></div>';
-  h+='<div class="chtab"><div class="chft">Charges de '+esc(nomMois(M,1))+'</div>'+(L.length?'<table><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Renouvellement</th><th class="r">Montant</th><th></th></tr>'+L.map(function(x){var c=x.c;return '<tr'+(c.an?' class="chan"':'')+'><td>'+esc(x.d.slice(8,10)+'/'+x.d.slice(5,7))+'</td><td>'+esc(c.lib)+(c.rec?' <span class="chtag '+(c.an?'an':'rec')+'">'+(c.an?'Chaque année':'Chaque mois')+'</span>':'')+'</td><td>'+esc(c.cat)+'</td><td>'+(c.ren?esc(new Date(c.ren+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})):'')+'</td><td class="r"><b>'+dep(c.mt)+'</b></td><td class="r">'+(c.rec?'<span class="chdel" data-cstop="'+c.id+'">Arrêter dès ce mois</span>':'<span class="chdel" data-cdel="'+c.id+'">Supprimer</span>')+'</td></tr>'}).join('')+'</table>':'<p class="chvide">Aucune charge pour ce mois.</p>')+'</div>';
+  h+='<div class="chtab"><div class="chft">Charges de '+esc(nomMois(M,1))+'</div>'+(L.length?'<table><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Renouvellement</th><th class="r">Montant</th><th></th></tr>'+L.map(function(x){var c=x.c;return '<tr'+(c.an?' class="chan"':'')+'><td>'+esc(x.d.slice(8,10)+'/'+x.d.slice(5,7))+'</td><td>'+esc(c.lib)+(c.rec?' <span class="chtag '+(c.an?'an':'rec')+'">'+(c.an?'Chaque année':'Chaque mois')+'</span>':'')+'</td><td>'+esc(c.cat)+'</td><td>'+(c.ren?esc(new Date(c.ren+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})):'')+'</td><td class="r"><b>'+dep(c.mt)+'</b></td><td class="r">'+(c.rec?'<span class="chdel" data-cstop="'+c.id+'">Arrêter dès ce mois</span>':'<span class="chdel" data-cdel="'+c.id+'">Supprimer</span>')+'</td></tr>'}).join('')+(sal?[['Salaire net',SO.net],['Cotisations sociales',SO.cot]].filter(function(z){return num(z[1])}).map(function(z){return '<tr class="chsal"><td></td><td>'+z[0]+' <span class="chtag sal">Salaire</span></td><td>Salaire</td><td></td><td class="r"><b>'+dep(z[1])+'</b></td><td class="r"><small>dans « Mes salaires »</small></td></tr>'}).join(''):'')+'</table>':(sal?'<table>'+[['Salaire net',SO.net],['Cotisations sociales',SO.cot]].filter(function(z){return num(z[1])}).map(function(z){return '<tr class="chsal"><td>'+z[0]+' <span class="chtag sal">Salaire</span></td><td class="r"><b>'+dep(z[1])+'</b></td></tr>'}).join('')+'</table>':'<p class="chvide">Aucune charge pour ce mois.</p>'))+'</div>';
   /* mes abonnements : mensuels et annuels */
   var AM=C.charges.filter(function(c){return c.rec&&!c.an&&(!c.fin||c.fin>auj().slice(0,7))}).sort(function(a,b){return (a.d||'').slice(8).localeCompare((b.d||'').slice(8))}),
       AA=C.charges.filter(function(c){return c.rec&&c.an&&(!c.fin||c.fin>auj().slice(0,7))}).sort(function(a,b){return (a.d||'').slice(5).localeCompare((b.d||'').slice(5))});
@@ -2450,10 +2460,10 @@ function rCharges(){
   h+='<div class="chtab"><div class="chft">Mes charges mensuelles</div><small class="chh">Elles s\'ajoutent toutes seules chaque mois, au même jour.</small>'+(AM.length?'<table><tr><th>Libellé</th><th>Catégorie</th><th class="r">Jour</th><th class="r">Montant</th></tr>'+AM.map(function(c){return '<tr><td>'+esc(c.lib)+'</td><td>'+esc(c.cat)+'</td><td class="r">'+(+(c.d||'').slice(8,10))+'</td><td class="r">'+dep(c.mt)+'</td></tr>'}).join('')+'<tr class="tot"><td>Total par mois</td><td></td><td></td><td class="r">'+dep(tm)+'</td></tr></table>':'<p class="chvide">Aucune charge mensuelle.</p>')+'</div>';
   h+='<div class="chtab chanbox"><div class="chft">Mes charges annuelles</div><small class="chh">Un seul paiement par an : elles s\'ajoutent toutes seules le mois du prélèvement, et tu es prévenue 10 jours avant.</small>'+(AA.length?'<table><tr><th>Libellé</th><th>Catégorie</th><th class="r">Prélevée le</th><th class="r">Montant</th></tr>'+AA.map(function(c){return '<tr class="chan"><td>'+esc(c.lib)+'</td><td>'+esc(c.cat)+'</td><td class="r">'+esc(new Date(c.d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))+'</td><td class="r">'+dep(c.mt)+'</td></tr>'}).join('')+'<tr class="tot"><td>Total par an</td><td></td><td class="r">soit '+dep(ta/12)+' / mois</td><td class="r">'+dep(ta)+'</td></tr></table>':'<p class="chvide">Aucune charge annuelle : ajoute-les avec la fréquence « Chaque année ».</p>')+'</div>';
   /* récap de l'année */
-  var y=M.slice(0,4),rows='',T=[0,0,0,0];
-  for(var i=1;i<=12;i++){var m=y+'-'+String(i).padStart(2,'0');if(m>auj().slice(0,7)&&m!==M)continue;var e=totalVentes(m),f=fraisDu(m),c=totalCharges(m),r=e-f-c;if(!e&&!c&&m!==M)continue;T[0]+=e;T[1]+=f;T[2]+=c;T[3]+=r;
-    rows+='<tr'+(m===M?' class="on"':'')+'><td>'+esc(nomMois(m,1))+'</td><td class="r">'+eur(e,1)+'</td><td class="r">'+dep(f)+'</td><td class="r">'+dep(c)+'</td><td class="r '+(r<0?'neg':'pos')+'">'+eur(r,1)+'</td></tr>'}
-  h+='<div class="chtab"><div class="chft">Récap '+esc(y)+'</div><table><tr><th>Mois</th><th class="r">Encaissé</th><th class="r">Frais</th><th class="r">Charges</th><th class="r">Reste</th></tr>'+rows+'<tr class="tot"><td>Total '+esc(y)+'</td><td class="r">'+eur(T[0],1)+'</td><td class="r">'+dep(T[1])+'</td><td class="r">'+dep(T[2])+'</td><td class="r '+(T[3]<0?'neg':'pos')+'">'+eur(T[3],1)+'</td></tr></table><small class="chh">« Reste » = encaissé − frais − charges, avant ton salaire, les charges sociales et l\'impôt sur les sociétés (vus avec ton comptable).</small></div>';
+  var y=M.slice(0,4),rows='',T=[0,0,0,0,0];
+  for(var i=1;i<=12;i++){var m=y+'-'+String(i).padStart(2,'0');if(m>auj().slice(0,7)&&m!==M)continue;var e=totalVentes(m),f=fraisDu(m),c=totalCharges(m),s=totalSal(m),r=e-f-c-s;if(!e&&!c&&!s&&m!==M)continue;T[0]+=e;T[1]+=f;T[2]+=c;T[3]+=r;T[4]+=s;
+    rows+='<tr'+(m===M?' class="on"':'')+'><td>'+esc(nomMois(m,1))+'</td><td class="r">'+eur(e,1)+'</td><td class="r">'+dep(f)+'</td><td class="r">'+dep(c)+'</td><td class="r chsalc">'+dep(s)+'</td><td class="r '+(r<0?'neg':'pos')+'">'+eur(r,1)+'</td></tr>'}
+  h+='<div class="chtab"><div class="chft">Récap '+esc(y)+'</div><table><tr><th>Mois</th><th class="r">Encaissé</th><th class="r">Frais</th><th class="r">Charges</th><th class="r chsalc">Salaires</th><th class="r">Reste</th></tr>'+rows+'<tr class="tot"><td>Total '+esc(y)+'</td><td class="r">'+eur(T[0],1)+'</td><td class="r">'+dep(T[1])+'</td><td class="r">'+dep(T[2])+'</td><td class="r chsalc">'+dep(T[4])+'</td><td class="r '+(T[3]<0?'neg':'pos')+'">'+eur(T[3],1)+'</td></tr></table><small class="chh">« Reste » = encaissé − frais − charges − salaires (net + cotisations), avant l\'impôt sur les sociétés (vu avec ton comptable).</small></div>';
 
   /* mes salaires de l'année + export du bilan */
   var S=C.salaires,sr='',ST=[0,0];
@@ -2798,7 +2808,7 @@ function rPrest(){
   h+='<div class="chft prsec">En cours'+(enc.length?' ('+enc.length+')':'')+'</div>'+(enc.length?enc.map(carte).join(''):'<p class="chvide">Aucune prestation en cours.</p>');
   if(fin.length)h+='<div class="chft prsec prfin" id="pr_tog">'+(OUV.fin?'▾':'▸')+' Terminées ('+fin.length+')</div>'+(OUV.fin?fin.map(carte).join(''):'');
   var an=td.slice(0,4),VA=VR.filter(function(v){return v.d.slice(0,4)===an});
-  if(VA.length)h+='<div class="chft prsec">Virements reçus en '+an+' ('+VA.length+')</div><small class="chh">Tes prestations payées par virement, importées depuis Revolut. Chaque client a aussi sa fiche dans « Mes clients ».</small><div class="chtab"><table><tr><th>Date</th><th>Client</th><th>Référence</th><th class="r">Montant</th></tr>'+VA.map(function(v){var ref=String(v.note||'').split(' · ').slice(1).join(' · ');return '<tr><td>'+dfr(v.d)+'</td><td><b>'+esc(v.client||'')+'</b></td><td><input class="ns prref" data-vref="'+esc(v.id)+'" value="'+esc(v.facture!=null?v.facture:ref)+'" placeholder="N° de facture"></td><td class="r"><b>'+eur(num(v.mt))+'</b></td></tr>'}).join('')+'<tr class="tot"><td>Total '+an+'</td><td></td><td></td><td class="r">'+eur(VA.reduce(function(s,v){return s+num(v.mt)},0))+'</td></tr></table></div>';
+  if(VA.length)h+='<div class="chft prsec">Virements reçus en '+an+' ('+VA.length+')</div><small class="chh">Tes prestations payées par virement, importées depuis Revolut. Chaque client a aussi sa fiche dans « Mes clients ».</small><div class="chtab"><table><tr><th>Date</th><th>Client</th><th>N° de facture</th><th class="r">Montant</th><th></th></tr>'+VA.map(function(v){var ref=String(v.note||'').split(' · ').slice(1).join(' · ');return '<tr><td>'+dfr(v.d)+'</td><td><b>'+esc(v.client||'')+'</b></td><td><input class="ns prref'+(v.facture?'':' manq')+'" data-vref="'+esc(v.id)+'" value="'+esc(v.facture||'')+'" placeholder="'+esc(ref?ref+' → n° de facture ?':'N° de facture manquant')+'"></td><td class="r"><b>'+eur(num(v.mt))+'</b></td><td class="r"><span class="chdel" data-pasv="'+esc(v.id)+'" title="Ce virement n\'est pas une vente (remboursement, virement à toi-même…)">Pas une vente</span></td></tr>'}).join('')+'<tr class="tot"><td>Total '+an+'</td><td></td><td></td><td class="r">'+eur(VA.reduce(function(s,v){return s+num(v.mt)},0))+'</td><td></td></tr></table></div>';
   box.innerHTML=h;
   $('pr_add').onclick=function(){
     var cl=$('pr_cl').value.trim(),pr=$('pr_pr').value.trim(),mt=num($('pr_mt').value),n=+$('pr_n').value,d=$('pr_d').value||td;
@@ -2807,7 +2817,8 @@ function rPrest(){
     C.prest.push({id:'pr'+Date.now().toString(36),cliente:cl,produit:pr||'Prestation',ech:E});save();rPrest();
   };
   var tg=$('pr_tog');if(tg)tg.onclick=function(){OUV.fin=!OUV.fin;rPrest()};
-  box.querySelectorAll('[data-vref]').forEach(function(x){x.onchange=function(){C.ventes.forEach(function(v){if(v.id===x.dataset.vref)v.facture=x.value.trim()});save()};x.onkeydown=function(e){if(e.key==='Enter')x.blur()}});
+  box.querySelectorAll('[data-pasv]').forEach(function(x){x.onclick=function(){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Sûre ? (il ne reviendra pas)';return}C.ignRid=C.ignRid||[];C.ventes=C.ventes.filter(function(v){if(v.id===x.dataset.pasv){if(v.rid)C.ignRid.push(v.rid);return false}return true});save();rPrest()}});
+  box.querySelectorAll('[data-vref]').forEach(function(x){x.onchange=function(){C.ventes.forEach(function(v){if(v.id===x.dataset.vref)v.facture=x.value.trim()});x.classList.toggle('manq',!x.value.trim());save()};x.onkeydown=function(e){if(e.key==='Enter')x.blur()}});
   box.querySelectorAll('[data-p]').forEach(function(x){var p=C.prest.filter(function(y){return y.id===x.dataset.p})[0],i=+x.dataset.i,e=p&&p.ech[i],k=x.dataset.k;if(!p)return;
     x.onchange=function(){
       if(k==='regle')encaisse(p,i,x.checked);
@@ -2834,16 +2845,16 @@ function carte(p){
 }
 /* ---- bilan du mois sur l'accueil (du 1er au 10) ---- */
 function rBilan(){
-  var tb=$('todo_box');if(!tb)return;var bx=$('bil_box');
-  if(!bx){bx=document.createElement('div');bx.className='box';bx.id='bil_box';tb.parentNode.insertBefore(bx,tb)}
+  var ob=$('obj_box');if(!ob)return;var bx=$('bil_box');
+  if(!bx){bx=document.createElement('div');bx.className='box';bx.id='bil_box';ob.insertAdjacentElement('afterend',bx)}
   var t=new Date();if(t.getDate()>10){bx.hidden=true;return}
   function mk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
   var m=mk(new Date(t.getFullYear(),t.getMonth()-1,15)),m2=mk(new Date(t.getFullYear(),t.getMonth()-2,15));
-  function chiffres(mm){var e=KCH.totalVentes(mm),d=KCH.totalCharges(mm)+KCH.fraisDu(mm);return [e,d,e-d]}
+  function chiffres(mm){var e=KCH.totalVentes(mm),d=KCH.totalCharges(mm)+KCH.fraisDu(mm)+(KCH.totalSal?KCH.totalSal(mm):0);return [e,d,e-d]}
   var A=chiffres(m),B=chiffres(m2);if(!A[0]&&!A[1]){bx.hidden=true;return}bx.hidden=false;
   function evo(a,b,inv){if(!b)return '<i class="bev">—</i>';var p=Math.round((a-b)/Math.abs(b)*100),bon=inv?p<=0:p>=0;return '<i class="bev '+(bon?'up':'down')+'">'+(p>=0?'▲ +':'▼ ')+p+' %</i>'}
   var nm=new Date(m+'-15T12:00:00').toLocaleDateString('fr-FR',{month:'long'}),nm2=new Date(m2+'-15T12:00:00').toLocaleDateString('fr-FR',{month:'long'});
-  bx.innerHTML='<div class="bt">📊 '+esc(nm.charAt(0).toUpperCase()+nm.slice(1))+' en 3 chiffres<small class="bsub">comparé à '+esc(nm2)+'</small></div><div class="bil"><div><span>Encaissé</span><b>'+eur(A[0])+'</b>'+evo(A[0],B[0])+'</div><div><span>Dépensé</span><b class="neg">'+(A[1]?'-':'')+eur(A[1])+'</b>'+evo(A[1],B[1],1)+'</div><div><span>Reste</span><b class="'+(A[2]<0?'neg':'pos')+'">'+eur(A[2])+'</b>'+evo(A[2],B[2])+'</div></div>';
+  bx.innerHTML='<div class="bt">📊 '+esc(nm.charAt(0).toUpperCase()+nm.slice(1))+' en 3 chiffres<small class="bsub">comparé à '+esc(nm2)+'</small></div><div class="bil"><div><span>Encaissé</span><b>'+eur(A[0])+'</b>'+evo(A[0],B[0])+'</div><div><span>Dépensé (salaire compris)</span><b class="neg">'+(A[1]?'-':'')+eur(A[1])+'</b>'+evo(A[1],B[1],1)+'</div><div><span>Reste</span><b class="'+(A[2]<0?'neg':'pos')+'">'+eur(A[2])+'</b>'+evo(A[2],B[2])+'</div></div>';
 }
 rBilan();window.addEventListener('koweb-chiffres',function(){rBilan();if(!sec.hidden)rPrest()});
 })();
@@ -2867,7 +2878,7 @@ rBilan();window.addEventListener('koweb-chiffres',function(){rBilan();if(!sec.hi
 .prtag.ok{background:#EAF3DE;color:#3B6D11}.prtag.late{background:#FCEBEB;color:#A32D2D}.prtag.wait{background:#F1EFE8;color:#5F5E5A}
 .prdr{margin-left:4px}.prx{color:#A32D2D;cursor:pointer;margin-left:6px;font-weight:700}
 .prf{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.prf .fm-add{margin:0}
-#bil_box .bt{display:flex;align-items:baseline;gap:10px}.bsub{font:13px 'Karla',sans-serif;color:#5E6F70}
+#bil_box{margin:14px 0}#bil_box .bt{display:flex;align-items:baseline;gap:10px}.bsub{font:13px 'Karla',sans-serif;color:#5E6F70}
 .bil{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
 .bil div{border:1px solid #D7DEDC;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .bil span{font:600 12px 'Karla',sans-serif;color:#5E6F70;text-transform:uppercase;letter-spacing:.04em}
@@ -2968,11 +2979,15 @@ var b=document.querySelector('#v-nl .nlban');if(b)monte(b,'newsletter');
 <script>
 (function(){
 /* Version affichée sous la date (heure de ton ordinateur) */
-var V='2026-12-02T11:30:00Z';
+var V='2026-12-02T14:19:00Z';
 var c=document.querySelector('#hd .clk');if(!c)return;
 var d=new Date(V),t=isNaN(d)?V:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).replace(':','h');
 var s=document.createElement('div');s.className='kver';s.textContent='Version du '+t;c.insertAdjacentElement('afterend',s);
 })();
 </script>
 <style>.kver{font:600 12px 'Karla',sans-serif;color:#5E6F70;margin:5px 0 14px;text-align:center}</style>
+<style>.vfact{width:130px;border:1px solid #D7DEDC;border-radius:8px;padding:5px 8px;font:13.5px 'Karla',sans-serif}</style>
+<style>.chtag.aff{background:#FFEBDC;color:#B4510E}.chaff{border-color:#F6C9A6!important;background:#FFF8F2!important}.chaff span,.chaff b{color:#B4510E!important}</style>
+<style>input.manq{border-color:#F0A35E!important;background:#FFF8F2}</style>
+<style>tr.chsal td{background:#FFF8D6}.chtag.sal{background:#FCE98A;color:#6B5300}.chsalk{background:#FFF8D6!important;border-color:#F2D56B!important}th.chsalc,td.chsalc{background:#FFFBE8}</style>
 </body></html>
