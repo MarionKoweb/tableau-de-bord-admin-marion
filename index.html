@@ -2098,7 +2098,7 @@ function rEch(){
   var L=D.ech.filter(function(x){if(!x.d)return false;var j=jours(x.d);return j<=30&&j>=-14}).map(function(x){return {t:x.t,d:x.d,note:x.note,c:x.c,k:'ech'}});
   try{(JSON.parse(localStorage.getItem('koweb-chiffres'))||{charges:[]}).charges.forEach(function(x){if(x.an&&!x.fin&&x.d){var t=new Date(),y=t.getFullYear(),nx=y+x.d.slice(4);if(jours(nx)<-3)nx=(y+1)+x.d.slice(4);if(nx<x.d)nx=x.d;var jj=jours(nx);if(jj<=10&&jj>=-3)L.push({t:'🔁 Prélèvement annuel : '+x.lib+' ('+String(x.mt).replace('.',',')+' €)',d:nx,note:'Prévois-le dans ton mois. Garde-le ou résilie-le avant cette date.',k:'renouv'})}if(x.ren&&!x.fin){var j=jours(x.ren);if(j<=10&&j>=-3)L.push({t:'🔁 Renouvellement : '+x.lib+' ('+String(x.mt).replace('.',',')+' €)',d:x.ren,note:'Garde-le ou résilie-le avant cette date.',k:'renouv'})}})}catch(e){}
   try{var VF=((JSON.parse(localStorage.getItem('koweb-chiffres'))||{}).ventes||[]).filter(function(v){return v.cat==='Prestation de service'&&!v.facture&&v.d>='2026-01-01'}).sort(function(a,b){return a.d.localeCompare(b.d)});
-    if(VF.length)L.push({t:'🧾 '+VF.length+' facture'+(VF.length>1?'s':'')+' manquante'+(VF.length>1?'s':''),d:VF[0].d,note:VF.slice(0,3).map(function(v){return (v.client||String(v.note||'').split(' · ')[0])+' · '+String(v.mt).replace('.',',')+' € · '+v.d.slice(8,10)+'/'+v.d.slice(5,7)}).join(' — ')+(VF.length>3?' — …':'')+'. Ajoute le n° dans Mes prestations (Virements reçus) ou Mes ventes.',k:'fact'})}catch(e){}
+    if(VF.length)L.push({t:'🧾 '+VF.length+' facture'+(VF.length>1?'s':'')+' manquante'+(VF.length>1?'s':''),d:VF[0].d,note:VF.slice(0,3).map(function(v){return (v.client||String(v.note||'').split(' · ')[0])+' · '+String(v.mt).replace('.',',')+' € · '+(+v.d.slice(8,10))+' '+['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][+v.d.slice(5,7)-1]}).join(' — ')+(VF.length>3?' — …':'')+'. Ajoute le n° dans Mes prestations (Virements reçus) ou Mes ventes.',k:'fact'})}catch(e){}
   try{(JSON.parse(localStorage.getItem('koweb-chiffres'))||{}).prest.forEach(function(p){p.ech.forEach(function(e,i){if(!e.regle&&e.d&&jours(e.d)<0)L.push({t:'💸 Paiement en retard : '+p.cliente+' · '+String(e.mt).replace('.',',')+' €',d:e.d,note:p.produit+(p.ech.length>1?' · paiement '+(i+1)+'/'+p.ech.length:'')+(e.env?'':' · facture pas encore envoyée'),k:'retard'})})})}catch(e){}
   D.anniv.forEach(function(a){var d=prochainAnniv(a.md);if(d&&jours(d)<=7)L.push({t:/^moi$/i.test((a.n||'').trim())?'🎉 Ton anniversaire'+(age(a,d)?' ('+age(a,d)+')':''):'🎂 Anniversaire '+de(a.n)+a.n+(age(a,d)?' ('+age(a,d)+')':''),d:d,note:a.note,k:'anniv'})});
   L.sort(function(a,b){return a.d.localeCompare(b.d)});
@@ -2200,7 +2200,7 @@ function moisDe(d){return (d||'').slice(0,7)}
 var M=auj().slice(0,7);
 function nomMois(m,court){var d=new Date(m+'-15T12:00:00');return d.toLocaleDateString('fr-FR',court?{month:'long'}:{month:'long',year:'numeric'})}
 function decale(m,n){var d=new Date(m+'-15T12:00:00');d.setMonth(d.getMonth()+n);return d.toISOString().slice(0,7)}
-function offres(){var o=[];try{((window.KW&&window.KW.DB.offres)||(JSON.parse(localStorage.getItem('koweb-v2'))||{}).offres||[]).forEach(function(x){o.push(x.n)})}catch(e){}return o}
+function offres(){var o=[];try{if(window.KFM)KFM.noms().forEach(function(n){if(o.indexOf(n)<0)o.push(n)})}catch(e){}try{((window.KW&&window.KW.DB.offres)||(JSON.parse(localStorage.getItem('koweb-v2'))||{}).offres||[]).forEach(function(x){if(x.n&&!/^nouvelle offre/i.test(x.n)&&o.indexOf(x.n)<0)o.push(x.n)})}catch(e){}return o}
 var CATV=['Produit digital','Prestation de service','Affiliation'];
 var CATC=['Outils et abonnements','Comptable et administratif','Banque et paiement','Publicité','Formation','Matériel','Autre'];
 /* les ventes d'un mois */
@@ -2215,6 +2215,7 @@ function chargesDu(m){
   });
   return L.sort(function(a,b){return b.d.localeCompare(a.d)});
 }
+function dLong(d){if(!d)return '';var M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];return (+d.slice(8,10))+' '+M[+d.slice(5,7)-1]+' '+d.slice(0,4)}
 function totalCharges(m){return chargesDu(m).reduce(function(s,x){return s+num(x.c.mt)},0)}
 function totalSal(m){var o=C.salaires[m]||{};return num(o.net)+num(o.cot)}
 function fraisDu(m){return ventesDu(m).reduce(function(s,v){return s+num(v.frais)},0)}
@@ -2424,17 +2425,17 @@ function rVentes(){
      '<label>Type'+sel(CATV,CATV[0],'id="v_c"')+'</label>'+
      '<label>Montant encaissé (€)<input id="v_mt" inputmode="decimal" placeholder="Ex. : 27"></label>'+
      '<label>Frais (€)<input id="v_fr" inputmode="decimal" placeholder="Facultatif"></label>'+
-     '<label class="wide">Cliente ou note<input id="v_n" placeholder="Facultatif"></label>'+
+     '<label class="wide">Cliente ou note<input id="v_n" placeholder="Facultatif"></label><label>N° de facture<input id="v_fa" placeholder="Ex. : 1140"></label>'+
      '<span class="chadd" id="v_add">Ajouter</span></div></div>';
-  h+='<div class="chtab"><div class="chft">Ventes de '+esc(nomMois(M,1))+'</div>'+(L.length?'<table><tr><th>Date</th><th>Offre</th><th>Type</th><th>Cliente / note</th><th>N° de facture</th><th class="r">Frais</th><th class="r">Montant</th><th></th></tr>'+L.map(function(v){return '<tr><td>'+esc(v.d.slice(8,10)+'/'+v.d.slice(5,7))+'</td><td>'+esc(v.offre)+'</td><td><span class="chtag '+(v.cat===CATV[0]?'dig':v.cat==='Affiliation'?'aff':'pre')+'">'+esc(v.cat)+'</span></td><td>'+esc(v.note||'')+'</td><td><input class="ns vfact'+(!v.facture&&v.cat==='Prestation de service'?' manq':'')+'" data-vf="'+esc(v.id)+'" value="'+esc(v.facture||'')+'" placeholder="'+(v.cat==='Prestation de service'?'N° de facture manquant':'N° de facture')+'"></td><td class="r">'+(num(v.frais)?eur(num(v.frais),1):'')+'</td><td class="r"><b>'+eur(num(v.mt),1)+'</b></td><td class="r"><span class="chdel" data-vdel="'+v.id+'">Supprimer</span></td></tr>'}).join('')+'</table>':'<p class="chvide">Aucune vente notée pour ce mois.</p>')+'</div>';
+  h+='<div class="chtab"><div class="chft">Ventes de '+esc(nomMois(M,1))+'</div>'+(L.length?'<table><tr><th>Date</th><th>Offre</th><th>Type</th><th>Cliente / note</th><th>N° de facture</th><th class="r">Frais</th><th class="r">Montant</th><th></th></tr>'+L.map(function(v){return '<tr><td>'+esc(dLong(v.d))+'</td><td>'+esc(v.offre)+'</td><td><span class="chtag '+(v.cat===CATV[0]?'dig':v.cat==='Affiliation'?'aff':'pre')+'">'+esc(v.cat)+'</span></td><td>'+esc(v.note||'')+'</td><td><input class="ns vfact'+(!v.facture&&v.cat==='Prestation de service'?' manq':'')+'" data-vf="'+esc(v.id)+'" value="'+esc(v.facture||'')+'" placeholder="'+(v.cat==='Prestation de service'?'À compléter':'N° de facture')+'"></td><td class="r">'+(num(v.frais)?eur(num(v.frais),1):'')+'</td><td class="r"><b>'+eur(num(v.mt),1)+'</b></td><td class="r"><span class="chdel" data-vdel="'+v.id+'">Supprimer</span></td></tr>'}).join('')+'</table>':'<p class="chvide">Aucune vente notée pour ce mois.</p>')+'</div>';
   box.innerHTML=h;
   $('v_obj').onchange=function(){if(window.KCC)window.KCC.setObj(num(this.value));rVentes()};
   $('v_add').onclick=function(){
     var mt=num($('v_mt').value);if(!mt){$('v_mt').focus();$('v_mt').classList.add('bad');return}
-    C.ventes.push({id:uid(),d:$('v_d').value||auj(),offre:$('v_o').value,cat:$('v_c').value,mt:mt,frais:num($('v_fr').value),note:$('v_n').value.trim()});
+    C.ventes.push({id:uid(),d:$('v_d').value||auj(),offre:$('v_o').value,cat:$('v_c').value,mt:mt,frais:num($('v_fr').value),note:$('v_n').value.trim(),facture:$('v_fa').value.trim()||undefined});
     M=moisDe($('v_d').value||auj());save();rVentes();
   };
-  box.querySelectorAll('[data-vf]').forEach(function(x){x.onchange=function(){C.ventes.forEach(function(v){if(v.id===x.dataset.vf)v.facture=x.value.trim()});x.classList.toggle('manq',!x.value.trim()&&x.placeholder.indexOf('manquant')>=0);save()};x.onkeydown=function(e){if(e.key==='Enter')x.blur()}});
+  box.querySelectorAll('[data-vf]').forEach(function(x){x.onchange=function(){C.ventes.forEach(function(v){if(v.id===x.dataset.vf)v.facture=x.value.trim()});x.classList.toggle('manq',!x.value.trim()&&x.placeholder==='À compléter');save()};x.onkeydown=function(e){if(e.key==='Enter')x.blur()}});
   box.querySelectorAll('[data-vdel]').forEach(function(b){b.onclick=function(){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Sûre ?';return}C.ventes=C.ventes.filter(function(v){return v.id!==b.dataset.vdel});save();rVentes()}});
 }
 
@@ -2443,7 +2444,8 @@ function rCharges(){
   var box=$('ch_c');if(!box)return;
   var L=chargesDu(M),sal=totalSal(M),SO=C.salaires[M]||{},tot=totalCharges(M),ab=L.filter(function(x){return x.c.rec}).reduce(function(s,x){return s+num(x.c.mt)},0);
   var h=barreMois('c');h+=boutonRevolut()+boutonImport();
-  h+='<div class="chk"><div><span>Charges du mois</span><b>'+dep(tot)+'</b><small>'+L.length+' ligne'+(L.length>1?'s':'')+'</small></div><div><span>Dont abonnements</span><b>'+dep(ab)+'</b><small>qui reviennent chaque mois</small></div><div class="chsalk"><span>Mon salaire</span><b>'+dep(sal)+'</b><small>net + cotisations</small></div><div><span>Encaissé ce mois</span><b>'+eur(totalVentes(M),1)+'</b></div><div><span>Reste</span><b class="'+(totalVentes(M)-tot-fraisDu(M)-sal<0?'neg':'pos')+'">'+eur(totalVentes(M)-tot-fraisDu(M)-sal,1)+'</b><small>après charges, frais et salaire</small></div></div>';
+  var abo=L.filter(function(x){return x.c.rec||x.c.couvre||x.c.cat==='Outils et abonnements'}).reduce(function(s,x){return s+num(x.c.mt)},0),autres=tot-abo,frM=fraisDu(M),totAll=tot+sal+frM,ca=totalVentes(M);
+  h+='<div class="chk chk6"><div><span>Mes abonnements</span><b>'+dep(abo)+'</b><small>outils et abonnements du mois</small></div><div><span>Autres paiements</span><b>'+dep(autres)+'</b><small>hors abonnements</small></div><div class="chsalk"><span>Mon salaire</span><b>'+dep(SO.net)+'</b><small>Charges sociales : '+dep(SO.cot)+'</small></div><div><span>Total de mes charges</span><b>'+dep(totAll)+'</b><small>abonnements + paiements + salaire'+(frM?' + frais ('+eur(frM,1)+')':'')+'</small></div><div><span>Mon CA du mois</span><b>'+eur(ca,1)+'</b><small>encaissé</small></div><div><span>Ce qui me reste</span><b class="'+(ca-totAll<0?'neg':'pos')+'">'+eur(ca-totAll,1)+'</b><small>CA − total de mes charges</small></div></div>';
   h+='<div class="chform"><div class="chft">Ajouter une charge</div><div class="chrow">'+
      '<label>Date (jour de prélèvement)<input type="date" id="c_d" value="'+auj()+'"></label>'+
      '<label class="wide">Libellé<input id="c_l" placeholder="Ex. : Canva"></label>'+
@@ -2452,7 +2454,7 @@ function rCharges(){
      '<label>Fréquence<select id="c_f"><option value="une">Une seule fois</option><option value="mois">Chaque mois</option><option value="an">Chaque année</option></select></label>'+
      '<label>Renouvellement annuel<input type="date" id="c_ren" title="Facultatif : pour être prévenue avant"></label>'+
      '<span class="chadd" id="c_add">Ajouter</span></div><label class="chimp">⬆ Importer des charges depuis un fichier<input type="file" accept=".json,application/json" id="c_imp" class="ns" hidden></label><span class="chimsg" id="c_imsg"></span><small class="chh">Le renouvellement annuel est facultatif : s\'il est rempli, tu es prévenue dans « Mes rappels » 10 jours avant. Une charge « Chaque mois » s\'ajoute toute seule chaque mois, au même jour. Une charge « Chaque année » (NordVPN, Canva, ta domiciliation…) s\'ajoute toute seule chaque année, le même jour du même mois, et tu es prévenue 10 jours avant. Dans les deux cas, jusqu\'à ce que tu cliques sur « Arrêter dès ce mois ». Pour une charge annuelle déjà payée cette année, mets la date du prochain prélèvement.</small></div>';
-  h+='<div class="chtab"><div class="chft">Charges de '+esc(nomMois(M,1))+'</div>'+(L.length?'<table><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Renouvellement</th><th class="r">Montant</th><th></th></tr>'+L.map(function(x){var c=x.c;return '<tr'+(c.an?' class="chan"':'')+'><td>'+esc(x.d.slice(8,10)+'/'+x.d.slice(5,7))+'</td><td>'+esc(c.lib)+(c.rec?' <span class="chtag '+(c.an?'an':'rec')+'">'+(c.an?'Chaque année':'Chaque mois')+'</span>':'')+'</td><td>'+esc(c.cat)+'</td><td>'+(c.ren?esc(new Date(c.ren+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})):'')+'</td><td class="r"><b>'+dep(c.mt)+'</b></td><td class="r">'+(c.rec?'<span class="chdel" data-cstop="'+c.id+'">Arrêter dès ce mois</span>':'<span class="chdel" data-cdel="'+c.id+'">Supprimer</span>')+'</td></tr>'}).join('')+(sal?[['Salaire net',SO.net],['Cotisations sociales',SO.cot]].filter(function(z){return num(z[1])}).map(function(z){return '<tr class="chsal"><td></td><td>'+z[0]+' <span class="chtag sal">Salaire</span></td><td>Salaire</td><td></td><td class="r"><b>'+dep(z[1])+'</b></td><td class="r"><small>dans « Mes salaires »</small></td></tr>'}).join(''):'')+'</table>':(sal?'<table>'+[['Salaire net',SO.net],['Cotisations sociales',SO.cot]].filter(function(z){return num(z[1])}).map(function(z){return '<tr class="chsal"><td>'+z[0]+' <span class="chtag sal">Salaire</span></td><td class="r"><b>'+dep(z[1])+'</b></td></tr>'}).join('')+'</table>':'<p class="chvide">Aucune charge pour ce mois.</p>'))+'</div>';
+  h+='<div class="chtab"><div class="chft">Charges de '+esc(nomMois(M,1))+'</div>'+(L.length?'<table><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Renouvellement</th><th class="r">Montant</th><th></th></tr>'+L.map(function(x){var c=x.c;return '<tr'+(c.an?' class="chan"':'')+'><td>'+esc(dLong(x.d))+'</td><td>'+esc(c.lib)+(c.rec?' <span class="chtag '+(c.an?'an':'rec')+'">'+(c.an?'Chaque année':'Chaque mois')+'</span>':'')+'</td><td>'+esc(c.cat)+'</td><td>'+(c.ren?esc(new Date(c.ren+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})):'')+'</td><td class="r"><b>'+dep(c.mt)+'</b></td><td class="r">'+(c.rec?'<span class="chdel" data-cstop="'+c.id+'">Arrêter dès ce mois</span>':'<span class="chdel" data-cdel="'+c.id+'">Supprimer</span>')+'</td></tr>'}).join('')+(sal?[['Salaire net',SO.net],['Cotisations sociales',SO.cot]].filter(function(z){return num(z[1])}).map(function(z){return '<tr class="chsal"><td></td><td>'+z[0]+' <span class="chtag sal">Salaire</span></td><td>Salaire</td><td></td><td class="r"><b>'+dep(z[1])+'</b></td><td class="r"><small>dans « Mes salaires »</small></td></tr>'}).join(''):'')+'</table>':(sal?'<table>'+[['Salaire net',SO.net],['Cotisations sociales',SO.cot]].filter(function(z){return num(z[1])}).map(function(z){return '<tr class="chsal"><td>'+z[0]+' <span class="chtag sal">Salaire</span></td><td class="r"><b>'+dep(z[1])+'</b></td></tr>'}).join('')+'</table>':'<p class="chvide">Aucune charge pour ce mois.</p>'))+'</div>';
   /* mes abonnements : mensuels et annuels */
   var AM=C.charges.filter(function(c){return c.rec&&!c.an&&(!c.fin||c.fin>auj().slice(0,7))}).sort(function(a,b){return (a.d||'').slice(8).localeCompare((b.d||'').slice(8))}),
       AA=C.charges.filter(function(c){return c.rec&&c.an&&(!c.fin||c.fin>auj().slice(0,7))}).sort(function(a,b){return (a.d||'').slice(5).localeCompare((b.d||'').slice(5))});
@@ -2766,7 +2768,7 @@ function save(){KCH.save()}
 function num(v){v=String(v==null?'':v).replace(/[\s €]/g,'').replace(',','.');var n=parseFloat(v);return isNaN(n)?0:n}
 function eur(n){return (Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
 function auj(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function dfr(d){return d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):''}
+function dfr(d){if(!d)return '';var M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];return (+d.slice(8,10))+' '+M[+d.slice(5,7)-1]+' '+d.slice(0,4)}
 function plusMois(d,n){var p=d.split('-').map(Number),x=new Date(p[0],p[1]-1+n,1),der=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(Math.min(p[2],der)).padStart(2,'0')}
 function retard(e){return !e.regle&&e.d&&e.d<auj()}
 var OUV={};
@@ -2893,7 +2895,7 @@ if(!window.KCH)return;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function num(v){var n=parseFloat(String(v==null?'':v).replace(',','.'));return isNaN(n)?0:n}
 function eur(n){return (Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
-function dfr(d){return d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):''}
+function dfr(d){if(!d)return '';var M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];return (+d.slice(8,10))+' '+M[+d.slice(5,7)-1]+' '+d.slice(0,4)}
 function cle(n){return String(n||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
 function auj(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 var pr=document.querySelector('#sideF .prw');if(!pr)return;
@@ -2979,7 +2981,7 @@ var b=document.querySelector('#v-nl .nlban');if(b)monte(b,'newsletter');
 <script>
 (function(){
 /* Version affichée sous la date (heure de ton ordinateur) */
-var V='2026-12-02T14:19:00Z';
+var V='2026-12-02T15:18:00Z';
 var c=document.querySelector('#hd .clk');if(!c)return;
 var d=new Date(V),t=isNaN(d)?V:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).replace(':','h');
 var s=document.createElement('div');s.className='kver';s.textContent='Version du '+t;c.insertAdjacentElement('afterend',s);
@@ -2990,4 +2992,6 @@ var s=document.createElement('div');s.className='kver';s.textContent='Version du
 <style>.chtag.aff{background:#FFEBDC;color:#B4510E}.chaff{border-color:#F6C9A6!important;background:#FFF8F2!important}.chaff span,.chaff b{color:#B4510E!important}</style>
 <style>input.manq{border-color:#F0A35E!important;background:#FFF8F2}</style>
 <style>tr.chsal td{background:#FFF8D6}.chtag.sal{background:#FCE98A;color:#6B5300}.chsalk{background:#FFF8D6!important;border-color:#F2D56B!important}th.chsalc,td.chsalc{background:#FFFBE8}</style>
+<style>.chk.chk6{grid-template-columns:repeat(6,1fr)!important}@media(max-width:1200px){.chk.chk6{grid-template-columns:repeat(3,1fr)!important}}</style>
+<style>.chk small .rouge,.chk small .vert{font:inherit;font-weight:700;text-transform:none;letter-spacing:inherit;display:inline}</style>
 </body></html>
