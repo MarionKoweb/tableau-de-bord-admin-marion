@@ -2962,11 +2962,12 @@ var b=document.querySelector('#v-nl .nlban');if(b)monte(b,'newsletter');
 </style>
 <script>
 (function(){
-/* Version affichée sous la date */
-var V='2 déc. 2026 à 11h22 (UTC)';
+/* Version affichée sous la date (heure de ton ordinateur) */
+var V='2026-12-02T11:26:00Z';
 var c=document.querySelector('#hd .clk');if(!c)return;
-var s=document.createElement('div');s.className='kver';s.textContent='Version du '+V;c.insertAdjacentElement('afterend',s);
+var d=new Date(V),t=isNaN(d)?V:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).replace(':','h');
+var s=document.createElement('div');s.className='kver';s.textContent='Version du '+t;c.insertAdjacentElement('afterend',s);
 })();
 </script>
-<style>.kver{font:600 12px 'Karla',sans-serif;color:#5E6F70;margin-top:6px;text-align:center}</style>
+<style>.kver{font:600 12px 'Karla',sans-serif;color:#5E6F70;margin:5px 0 14px;text-align:center}</style>
 </body></html>
