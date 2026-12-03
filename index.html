@@ -2146,6 +2146,7 @@ function rEch(){
   try{var VF=((JSON.parse(localStorage.getItem('koweb-chiffres'))||{}).ventes||[]).filter(function(v){return v.cat==='Prestation de service'&&!v.facture&&v.d>='2026-01-01'}).sort(function(a,b){return a.d.localeCompare(b.d)});
     if(VF.length)L.push({t:'🧾 '+VF.length+' facture'+(VF.length>1?'s':'')+' manquante'+(VF.length>1?'s':''),d:VF[0].d,note:VF.slice(0,3).map(function(v){return (v.client||String(v.note||'').split(' · ')[0])+' · '+String(v.mt).replace('.',',')+' € · '+(+v.d.slice(8,10))+' '+['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][+v.d.slice(5,7)-1]}).join(' — ')+(VF.length>3?' — …':'')+'. Ajoute le n° dans Mes prestations (Virements reçus) ou Mes ventes.',k:'fact'})}catch(e){}
   try{(JSON.parse(localStorage.getItem('koweb-chiffres'))||{}).prest.forEach(function(p){p.ech.forEach(function(e,i){if(!e.regle&&e.d&&jours(e.d)<0)L.push({t:'💸 Paiement en retard : '+p.cliente+' · '+String(e.mt).replace('.',',')+' €',d:e.d,note:p.produit+(p.ech.length>1?' · paiement '+(i+1)+'/'+p.ech.length:'')+(e.env?'':' · facture pas encore envoyée'),k:'retard'})})})}catch(e){}
+  try{var tb=new Date(),yb=tb.getFullYear();D.bilanFait=D.bilanFait||{};if(tb.getMonth()>=4&&!D.bilanFait[yb])L.push({t:'📊 Mon bilan annuel',d:yb+'-06-15',note:'Ta deadline : le 15 juin. Coche « C\'est fait » une fois ton bilan terminé.',k:'bilan',y:yb})}catch(e){}
   D.anniv.forEach(function(a){var d=prochainAnniv(a.md);if(d&&jours(d)<=7)L.push({t:/^moi$/i.test((a.n||'').trim())?'🎉 Ton anniversaire'+(age(a,d)?' ('+age(a,d)+')':''):'🎂 Anniversaire '+de(a.n)+a.n+(age(a,d)?' ('+age(a,d)+')':''),d:d,note:a.note,k:'anniv'})});
   L.sort(function(a,b){return a.d.localeCompare(b.d)});
   /* compta du mois précédent, à partir du 1er */
@@ -2160,8 +2161,9 @@ function rEch(){
   if(cm){var nf=ETAPES.filter(function(e){return CK[e.k]}).length;
     h+='<div class="ech compta"><span class="ej">'+nf+' / '+ETAPES.length+'</span><div><b>🧮 Ma compta '+de(nm)+esc(nm)+'</b><small>À faire dès le 1er du mois : coche au fur et à mesure.</small><div class="ckl">'+ETAPES.map(function(e){var lien='';if(e.l){if(EDIT===e.l)lien='<span class="ckin"><input class="ns" id="ck_url" placeholder="Colle le lien de '+esc(LNOM[e.l])+'" value="'+esc(LK[e.l]||'')+'"><span class="cklk" id="ck_ok">OK</span></span>';else if(LK[e.l])lien='<span class="cklk" data-open="'+e.l+'">↗ Ouvrir '+esc(LNOM[e.l])+'</span><span class="ckedit" data-edit="'+e.l+'" title="Modifier le lien">✎</span>';else lien='<span class="cklk add" data-edit="'+e.l+'">+ Ajouter le lien</span>'}return '<div class="ckline"><label class="ckr'+(CK[e.k]?' ckok':'')+'"><input type="checkbox" class="ns" data-ck="'+e.k+'"'+(CK[e.k]?' checked':'')+'> '+esc(e.t)+'</label>'+lien+'</div>'}).join('')+'</div></div></div>'}
   L.forEach(function(x){var j=jours(x.d),cl=x.k==='anniv'?'anniv':x.k==='retard'||x.k==='fact'?'urg':j<0?'pass':j<=7?'urg':'proche';
-    h+='<div class="ech '+cl+'"><span class="ej">'+(x.k==='sal'?'Ce mois-ci':x.k==='fact'?'À compléter':j<0?(x.k==='retard'?'En retard':'Passée'):j===0?'Aujourd\'hui':j===1?'Demain':'J-'+j)+'</span><div><b>'+esc(x.t)+'</b><small>'+esc(dfr(x.d))+(x.k==='ech'?(x.c?' · ✓ confirmée':' · à confirmer'):'')+'</small>'+(x.note?'<small class="en">'+esc(x.note)+'</small>':'')+'</div></div>'});
+    h+='<div class="ech '+cl+'"><span class="ej">'+(x.k==='sal'?'Ce mois-ci':x.k==='fact'?'À compléter':j<0?(x.k==='retard'?'En retard':'Passée'):j===0?'Aujourd\'hui':j===1?'Demain':'J-'+j)+'</span><div><b>'+esc(x.t)+'</b><small>'+esc(dfr(x.d))+(x.k==='ech'?(x.c?' · ✓ confirmée':' · à confirmer'):'')+'</small>'+(x.note?'<small class="en">'+esc(x.note)+'</small>':'')+(x.k==='bilan'?'<label style="display:inline-flex;align-items:center;gap:8px;margin-top:8px;font:600 14px Karla,sans-serif;color:#3B6D11;cursor:pointer" class="bilok"><input type="checkbox" data-bil="'+x.y+'"> C\'est fait</label>':'')+'</div></div>'});
   box.innerHTML=h;
+  box.querySelectorAll('[data-bil]').forEach(function(c){c.onchange=function(){if(c.checked){D.bilanFait=D.bilanFait||{};D.bilanFait[c.dataset.bil]=true;save();rEch()}}});
   box.querySelectorAll('[data-ck]').forEach(function(c){c.onchange=function(){var a=D.compta[mk]=D.compta[mk]||{};a[c.dataset.ck]=c.checked;save();rEch()}});
   box.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){var u=(D.liensCompta[b.dataset.open]||'').trim();if(!/^https?:\/\//i.test(u))u='https://'+u;var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}});
   box.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){EDIT=b.dataset.edit;rEch();var i=$('ck_url');if(i)i.focus()}});
@@ -3031,7 +3033,7 @@ var b=document.querySelector('#v-nl .nlban');if(b)monte(b,'newsletter');
 <script>
 (function(){
 /* Version affichée sous la date (heure de ton ordinateur) */
-var V='2026-12-03T09:24:00Z';
+var V='2026-12-03T10:55:00Z';
 var c=document.querySelector('#hd .clk');if(!c)return;
 var d=new Date(V),t=isNaN(d)?V:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).replace(':','h');
 var s=document.createElement('div');s.className='kver';s.textContent='Version du '+t;c.insertAdjacentElement('afterend',s);
@@ -3055,9 +3057,9 @@ function eur(n){return (Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFr
 function auj(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 var MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 function dl(d){return d?(+d.slice(8,10))+' '+MO[+d.slice(5,7)-1]+' '+d.slice(0,4):''}
-var K='koweb-invest',I;try{I=JSON.parse(localStorage.getItem(K))}catch(e){}I=I||{};I.ops=I.ops||[];I.val=I.val||{};
+var K='koweb-invest',I;try{I=JSON.parse(localStorage.getItem(K))}catch(e){}I=I||{};I.ops=I.ops||[];I.val=I.val||{};I.outils=I.outils||[];I.info=I.info||{};I.plan=I.plan||{budget:100,l:[]};
 function save(){try{localStorage.setItem(K,JSON.stringify(I))}catch(e){}}
-var TYPES=[['achat','Achat'],['vente','Vente'],['div','Dividende'],['verse','Versement sur le compte']];
+var TYPES=[['verse','Versement (de ta banque vers ton PEA)'],['achat','Achat'],['vente','Vente'],['div','Dividende'],['retrait','Retrait (du PEA vers ta banque)']];
 function tnom(t){return (TYPES.filter(function(x){return x[0]===t})[0]||['',t])[1]}
 /* colonne de gauche : section « Mon perso » */
 var hs=[].slice.call(document.querySelectorAll('#sideF .sh')).filter(function(h){return h.textContent.trim()==='Mes chiffres'})[0];if(!hs)return;
@@ -3072,14 +3074,41 @@ sec.innerHTML='<div class="soon param"><h3 class="pt">📈 Mes investissements</
 vp.parentNode.insertBefore(sec,vp);
 row.onclick=function(){document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-inv'});document.querySelectorAll('.puce,#gear,#sideF .lk').forEach(function(p){p.classList.remove('on')});row.classList.add('on');rInv();window.scrollTo(0,0)};
 document.querySelectorAll('.puce,#gear,#sideF .lk,#hd .klogo').forEach(function(p){if(p!==row)p.addEventListener('click',function(){row.classList.remove('on')})});
-function positions(){var P={};I.ops.slice().sort(function(a,b){return a.d.localeCompare(b.d)}).forEach(function(o){if(o.type!=='achat'&&o.type!=='vente')return;var k=(o.titre||'').trim();if(!k)return;var p=P[k]=P[k]||{titre:k,qte:0,inv:0};
-  if(o.type==='achat'){p.qte+=num(o.qte);p.inv+=num(o.mt)+num(o.frais)}else{var q=num(o.qte),pm=p.qte?p.inv/p.qte:0;if(q&&p.qte){p.inv-=pm*Math.min(q,p.qte);p.qte-=q}else p.inv-=num(o.mt)}});
-  return Object.keys(P).map(function(k){return P[k]}).filter(function(p){return p.qte>0.0000001||Math.abs(p.inv)>0.005})}
+function positions(){var P={},REAL={v:0};I.ops.slice().sort(function(a,b){return a.d.localeCompare(b.d)}).forEach(function(o){if(o.type!=='achat'&&o.type!=='vente')return;var k=(o.titre||'').trim();if(!k)return;var p=P[k]=P[k]||{titre:k,qte:0,inv:0};
+  if(o.type==='achat'){p.qte+=num(o.qte);p.inv+=num(o.mt)+num(o.frais)}else{var q=num(o.qte),pm=p.qte?p.inv/p.qte:0,cout;if(q&&p.qte){cout=pm*Math.min(q,p.qte);p.inv-=cout;p.qte-=q}else{cout=Math.min(p.inv,num(o.mt));p.inv-=cout}REAL.v+=num(o.mt)-num(o.frais)-cout}});
+  var R=Object.keys(P).map(function(k){return P[k]}).filter(function(p){return p.qte>0.0000001||Math.abs(p.inv)>0.005});R.realise=REAL.v;return R}
+function rPlan(){
+  var B=num(I.plan.budget),L=I.plan.l,ok=L.filter(function(x){return num(x.prix)>0}),tot=0;L.forEach(function(x){tot+=num(x.prix)*num(x.q)});
+  var noms={};P0().forEach(function(p){noms[p.titre]=1});Object.keys(I.info).forEach(function(t){noms[t]=1});
+  var h='<div class="chtab"><div class="chft ivoh">🧮 Répartir mes achats du mois<span class="chadd" id="pl_add">+ Ajouter un ETF</span></div><div class="chrow"><label>Mon budget ce mois-ci (€)<input class="ns" id="pl_b" style="max-width:200px" inputmode="decimal" value="'+String(I.plan.budget||'').replace('.',',')+'"></label></div>';
+  h+='<datalist id="pl_noms">'+Object.keys(noms).sort().map(function(t){return '<option value="'+esc(t)+'">'}).join('')+'</datalist>';
+  if(!L.length)return h+'<p class="chh">Clique sur « + Ajouter un ETF », tape son prix d\'une part et combien tu veux en acheter : je te dis si ça rentre dans ton budget.</p></div>';
+  h+='<table class="plt"><tr><th>ETF</th><th class="r">Prix d\'une part</th><th class="r">Parts voulues</th><th class="r">Total</th><th></th></tr>'+L.map(function(x,k){return '<tr><td><input class="ns ivin" style="width:100%" list="pl_noms" data-pl="'+k+'" data-pf="nom" value="'+esc(x.nom)+'" placeholder="Nom de l\'ETF"></td><td class="r"><input class="ns ivin r" style="width:90px" inputmode="decimal" data-pl="'+k+'" data-pf="prix" value="'+(x.prix?String(x.prix).replace('.',','):'')+'" placeholder="Ex. : 21"></td><td class="r"><input class="ns ivin r" style="width:70px" inputmode="numeric" data-pl="'+k+'" data-pf="q" value="'+(x.q||0)+'"></td><td class="r"><b>'+eur(num(x.prix)*num(x.q))+'</b></td><td class="r"><span class="irx" data-plx="'+k+'" title="Retirer">×</span></td></tr>'}).join('')+'</table>';
+  var reste=B-tot;
+  h+='<div class="plres '+(reste<0?'plko':'plok')+'">'+(reste<0?'❌ Ça ne passe pas : ça fait <b>'+eur(tot)+'</b>, soit <b>'+eur(-reste)+'</b> de trop pour ton budget de '+eur(B)+'.':'✅ Ça passe : ça fait <b>'+eur(tot)+'</b>, il te reste <b>'+eur(reste)+'</b> sur ton budget de '+eur(B)+'.')+'</div>';
+  /* meilleures combinaisons : au moins 1 part de chaque ETF, budget le mieux utilisé */
+  if(ok.length&&B>0){var idx=[],px=[];L.forEach(function(x,k){if(num(x.prix)>0){idx.push(k);px.push(num(x.prix))}});
+    var min=px.reduce(function(a,b){return a+b},0),R=[],cur=[],n=0;
+    if(min>B)h+='<p class="chh">Même avec 1 seule part de chaque, ça fait '+eur(min)+' : enlève un ETF ou augmente ton budget.</p>';
+    else{(function go(i,s){if(++n>300000)return;if(i===px.length){R.push({q:cur.slice(),s:s});return}for(var q=1;s+q*px[i]<=B+1e-9;q++){cur[i]=q;go(i+1,s+q*px[i])}})(0,0);
+      R.sort(function(a,b){return b.s-a.s||Math.max.apply(null,a.q)-Math.max.apply(null,b.q)});
+      var vu={},top=R.filter(function(r){var k=r.q.join(',');if(vu[k])return false;vu[k]=1;return true}).slice(0,3);
+      h+='<div class="plsug"><b>Ce que tu peux acheter avec '+eur(B)+'</b> (au moins 1 part de chaque) :'+top.map(function(r){var c={};idx.forEach(function(k,j){c[k]=r.q[j]});return '<div class="pls"><span>'+idx.map(function(k,j){return r.q[j]+' × '+esc(L[k].nom||'ETF '+(k+1))}).join(' + ')+'</span><span>= <b>'+eur(r.s)+'</b> · reste '+eur(B-r.s)+'</span><span class="chadd" data-plc=\''+JSON.stringify(c)+'\'>Choisir</span></div>'}).join('')+'</div>'}}
+  return h+'<small class="chh">Pense à garder un peu de marge pour les frais de courtage de ta plateforme.</small></div>';
+}
+function P0(){return positions()}
 function rInv(){
   var box=$('iv_c');if(!box)return;var y=auj().slice(0,4);
-  var ach=0,ven=0,div=0,fr=0,ver=0,divY=0;I.ops.forEach(function(o){var m=num(o.mt);if(o.type==='achat')ach+=m;if(o.type==='vente')ven+=m;if(o.type==='div'){div+=m;if(o.d.slice(0,4)===y)divY+=m}if(o.type==='verse')ver+=m;fr+=num(o.frais)});
+  var ach=0,ven=0,div=0,fr=0,ver=0,ret=0,divY=0,frV=0;I.ops.forEach(function(o){var m=num(o.mt);if(o.type==='achat')ach+=m;if(o.type==='vente'){ven+=m;frV+=num(o.frais)}if(o.type==='div'){div+=m;if(o.d.slice(0,4)===y)divY+=m}if(o.type==='verse')ver+=m;if(o.type==='retrait')ret+=m;fr+=num(o.frais)});
   var P=positions(),vtot=0,itot=0,tousVal=P.length>0;P.forEach(function(p){itot+=p.inv;var v=I.val[p.titre];if(v===undefined||v==='')tousVal=false;else vtot+=num(v)});
-  var h='<div class="chk"><div><span>Total versé sur le compte</span><b>'+eur(ver)+'</b></div><div><span>Investi en ce moment</span><b>'+eur(itot)+'</b><small>achats − ventes, frais compris</small></div><div><span>Dividendes '+y+'</span><b class="pos">'+eur(divY)+'</b><small>'+eur(div)+' au total</small></div><div><span>Frais payés</span><b class="'+(fr?'neg':'')+'">'+(fr?'-':'')+eur(fr)+'</b></div>'+(tousVal?'<div><span>Valeur actuelle</span><b>'+eur(vtot)+'</b><small class="'+(vtot-itot<0?'neg':'pos')+'">'+(vtot-itot>=0?'+':'')+eur(vtot-itot)+' ('+String(itot?Math.round((vtot-itot)/itot*1000)/10:0).replace('.',',')+' %)</small></div>':'')+'</div>';
+  var cashAuto=ver-ret-ach-(fr-frV)+ven-frV+div,cashMan=I.cash!==undefined&&I.cash!=='',cash=cashMan?num(I.cash):cashAuto;
+  var valTitres=tousVal?vtot:itot,valPEA=valTitres+cash,apport=ver-ret,gain=valPEA-apport,gpc=apport?Math.round(gain/apport*1000)/10:0,latent=tousVal?vtot-itot:null;
+  window.KINV_VAL=valPEA;
+  var h='<div class="chtab ivres"><div class="chft">📊 Mon résultat</div>'+(apport||P.length?'<div class="ivr"><div><span>Tu as versé</span><b>'+eur(apport)+'</b><small>versements − retraits</small></div><div class="ivop">→</div><div><span>Ton PEA vaut aujourd\'hui</span><b>'+eur(valPEA)+'</b><small>titres '+eur(valTitres)+' + espèces '+eur(cash)+'</small></div><div class="ivop">=</div><div class="'+(gain<0?'ivneg':'ivpos')+'"><span>'+(gain<0?'Tu es en perte de':'Ça t\'a rapporté')+'</span><b>'+(gain>=0?'+':'')+eur(gain)+'</b><small>'+(gain>=0?'+':'')+String(gpc).replace('.',',')+' % de ce que tu as versé</small></div></div>'+
+    '<div class="ivdet"><span>Dont plus-values sur tes titres actuels : <b class="'+(latent!=null&&latent<0?'neg':'pos')+'">'+(latent==null?'tape la valeur actuelle de chaque titre ci-dessous':(latent>=0?'+':'')+eur(latent))+'</b></span><span>Dont gains sur ce que tu as déjà vendu : <b class="'+(P.realise<0?'neg':'pos')+'">'+(P.realise>=0?'+':'')+eur(P.realise)+'</b></span><span>Dont dividendes : <b class="pos">+'+eur(div)+'</b> (dont '+eur(divY)+' en '+y+')</span><span>Frais payés : <b class="neg">-'+eur(fr)+'</b> (déjà déduits)</span></div>'+(tousVal?'':'<p class="cpm warn">Pour un résultat juste, tape la « valeur actuelle » de chaque titre dans « Mes placements » (tu la vois sur ton appli de bourse).</p>'):'<p class="chvide">Commence par noter ton versement sur ton PEA, puis tes achats.</p>')+'</div>';
+  h+='<div class="chtab"><div class="chft">💶 Mes espèces disponibles</div><p class="chh">L\'argent qui dort sur ton PEA, pas encore investi. Il se calcule tout seul avec tes opérations : <b>'+eur(cashAuto)+'</b>. Si ton appli de bourse affiche un autre montant, tape-le ici.</p><div class="chrow"><label>Espèces selon ton appli (€)<input class="ns" id="iv_cash" inputmode="decimal" value="'+(cashMan?String(I.cash).replace('.',','):'')+'" placeholder="'+eur(cashAuto)+' (calculé)"></label></div></div>';
+  h+='<div class="chtab"><div class="chft ivoh">🔎 Mes outils pour choisir mes ETF<span class="chadd" id="ivo_plus" title="Ajouter un outil">+ Ajouter</span></div>'+(I.outils.length?'<div class="ivout">'+I.outils.map(function(t,k){return '<span class="ivo"><a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.nom)+' ↗</a><button class="ivox" data-ivo="'+k+'" title="Supprimer">×</button></span>'}).join('')+'</div>':'<p class="chh">Clique sur « + Ajouter » pour mettre le lien de ton outil de comparaison d\'ETF.</p>')+'<div class="chrow" id="ivo_f" style="display:none"><label>Nom<input id="ivo_n" placeholder="Ex. : comparateur ETF"></label><label style="flex:2">Lien<input id="ivo_u" placeholder="https://…"></label><span class="chadd" id="ivo_add">Enregistrer</span></div></div>';
+  h+=rPlan();
   h+='<div class="chform"><div class="chft">Ajouter une opération</div><div class="chrow">'+
    '<label>Date<input type="date" id="iv_d" value="'+auj()+'"></label>'+
    '<label>Type<select id="iv_t">'+TYPES.map(function(t){return '<option value="'+t[0]+'">'+t[1]+'</option>'}).join('')+'</select></label>'+
@@ -3088,8 +3117,8 @@ function rInv(){
    '<label>Montant (€)<input id="iv_m" inputmode="decimal" placeholder="Ex. : 150"></label>'+
    '<label>Frais (€)<input id="iv_f" inputmode="decimal" placeholder="Facultatif"></label>'+
    '<label>Plateforme<input id="iv_p" placeholder="Facultatif"></label>'+
-   '<span class="chadd" id="iv_add">Ajouter</span></div><small class="chh">Pour un dividende ou un versement, le titre et la quantité sont facultatifs.</small></div>';
-  h+='<div class="chtab"><div class="chft">Mes placements</div>'+(P.length?'<table><tr><th>Titre</th><th class="r">Quantité</th><th class="r">Investi</th><th class="r">Prix moyen</th><th class="r">Valeur actuelle</th><th class="r">+/−</th></tr>'+P.map(function(p){var v=I.val[p.titre],has=v!==undefined&&v!=='',d=has?num(v)-p.inv:0;return '<tr><td><b>'+esc(p.titre)+'</b></td><td class="r">'+(p.qte?Math.round(p.qte*10000)/10000:'–')+'</td><td class="r">'+eur(p.inv)+'</td><td class="r">'+(p.qte?eur(p.inv/p.qte):'–')+'</td><td class="r"><input class="ns ivval" data-iv="'+esc(p.titre)+'" inputmode="decimal" value="'+(has?String(v).replace('.',','):'')+'" placeholder="À taper"></td><td class="r '+(has?(d<0?'neg':'pos'):'')+'">'+(has?(d>=0?'+':'')+eur(d):'–')+'</td></tr>'}).join('')+'</table><small class="chh">« Valeur actuelle » : tape ce que vaut la ligne aujourd\'hui (tu le vois sur ta plateforme) pour suivre tes plus ou moins-values.</small>':'<p class="chvide">Aucun placement pour l\'instant.</p>')+'</div>';
+   '<span class="chadd" id="iv_add">Ajouter</span></div><small class="chh"><b>Versement</b> = l\'argent que tu transfères de ta banque vers ton PEA (il devient des espèces disponibles). Ensuite, un <b>Achat</b> utilise ces espèces pour acheter un titre. Pour un dividende, un versement ou un retrait, le titre et la quantité sont facultatifs.</small></div>';
+  h+='<div class="chtab"><div class="chft">Mes placements</div>'+(P.length?'<div class="ivscr"><table class="ivpl"><tr><th>Titre</th><th class="r">Quantité</th><th class="r">Investi</th><th class="r">Prix moyen</th><th class="r">Valeur actuelle</th><th class="r">+/−</th></tr>'+P.map(function(p){var v=I.val[p.titre],has=v!==undefined&&v!=='',d=has?num(v)-p.inv:0;var f=I.info[p.titre]||{},ch=function(k,lb,ph,w){return '<label>'+lb+'<input class="ns ivin" style="width:'+w+'px" data-ii="'+esc(p.titre)+'" data-ik="'+k+'" value="'+esc(f[k]||'')+'" placeholder="'+ph+'"></label>'},sous='<tr class="ivsub"><td colspan="6">'+ch('isin','ISIN','Ex. : FR0011550185',150)+ch('code','Code','Ex. : ESE',70)+ch('indice','Indice','Ex. : S&amp;P 500',150)+ch('frais','Frais de gestion','Ex. : 0,14 %',90)+'<label>Capitalisant / Distribuant<select class="ns ivin" data-ii="'+esc(p.titre)+'" data-ik="cap"><option value="">–</option><option'+(f.cap==='Capitalisant'?' selected':'')+'>Capitalisant</option><option'+(f.cap==='Distribuant'?' selected':'')+'>Distribuant</option></select></label></td></tr>';return '<tr class="ivtop"><td><b>'+esc(p.titre)+'</b></td><td class="r">'+(p.qte?Math.round(p.qte*10000)/10000:'–')+'</td><td class="r">'+eur(p.inv)+'</td><td class="r">'+(p.qte?eur(p.inv/p.qte):'–')+'</td><td class="r"><input class="ns ivval" data-iv="'+esc(p.titre)+'" inputmode="decimal" value="'+(has?String(v).replace('.',','):'')+'" placeholder="À taper"></td><td class="r '+(has?(d<0?'neg':'pos'):'')+'">'+(has?(d>=0?'+':'')+eur(d):'–')+'</td></tr>'+sous}).join('')+'</table></div><small class="chh">« Valeur actuelle » : tape ce que vaut la ligne aujourd\'hui (tu le vois sur ta plateforme) pour suivre tes plus ou moins-values.</small>':'<p class="chvide">Aucun placement pour l\'instant.</p>')+'</div>';
   var L=I.ops.slice().sort(function(a,b){return b.d.localeCompare(a.d)});
   h+='<div class="chtab"><div class="chft">Mes opérations</div>'+(L.length?'<table><tr><th>Date</th><th>Type</th><th>Titre</th><th class="r">Quantité</th><th class="r">Montant</th><th class="r">Frais</th><th>Plateforme</th><th></th></tr>'+L.map(function(o){return '<tr><td>'+esc(dl(o.d))+'</td><td><span class="chtag ivt-'+o.type+'">'+esc(tnom(o.type))+'</span></td><td>'+esc(o.titre||'')+'</td><td class="r">'+(o.qte?esc(String(o.qte).replace('.',',')):'')+'</td><td class="r"><b>'+eur(num(o.mt))+'</b></td><td class="r">'+(num(o.frais)?eur(num(o.frais)):'')+'</td><td>'+esc(o.pf||'')+'</td><td class="r"><span class="chdel" data-ivdel="'+o.id+'">Supprimer</span></td></tr>'}).join('')+'</table>':'<p class="chvide">Aucune opération notée.</p>')+'</div>';
   box.innerHTML=h;
@@ -3097,11 +3126,21 @@ function rInv(){
     var t=$('iv_t').value,ti=$('iv_ti').value.trim();if((t==='achat'||t==='vente')&&!ti){$('iv_ti').classList.add('bad');$('iv_ti').focus();return}
     I.ops.push({id:'iv'+Date.now().toString(36),d:$('iv_d').value||auj(),type:t,titre:ti,qte:num($('iv_q').value)||'',mt:m,frais:num($('iv_f').value)||'',pf:$('iv_p').value.trim()});save();rInv()};
   box.querySelectorAll('[data-ivdel]').forEach(function(b){b.onclick=function(){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Sûre ?';return}I.ops=I.ops.filter(function(o){return o.id!==b.dataset.ivdel});save();rInv()}});
+  $('ivo_plus').onclick=function(){var f=$('ivo_f');f.style.display=f.style.display==='none'?'':'none';if(f.style.display==='')$('ivo_n').focus()};
+  $('ivo_add').onclick=function(){var nm=$('ivo_n').value.trim(),u=$('ivo_u').value.trim();if(!u)return;if(!/^https?:\/\//i.test(u))u='https://'+u;I.outils.push({nom:nm||u.replace(/^https?:\/\/(www\.)?/i,'').split('/')[0],url:u});save();rInv()};
+  box.querySelectorAll('[data-ivo]').forEach(function(x){x.onclick=function(){I.outils.splice(+x.dataset.ivo,1);save();rInv()}});
+  box.querySelectorAll('.ivin').forEach(function(i){i.onchange=function(){var t=i.dataset.ii,f=I.info[t]=I.info[t]||{},v=i.value.trim();if(i.dataset.ik==='isin')v=v.toUpperCase().replace(/\s/g,'');if(i.dataset.ik==='code')v=v.toUpperCase();if(i.dataset.ik==='frais'&&v&&!/%/.test(v))v+=' %';f[i.dataset.ik]=v;save();i.value=v}});
+  box.querySelectorAll('[data-pl]').forEach(function(i){i.onchange=function(){var k=+i.dataset.pl,f=i.dataset.pf,v=f==='nom'?i.value.trim():num(i.value);I.plan.l[k][f]=v;save();rInv()}});
+  box.querySelectorAll('[data-plx]').forEach(function(b){b.onclick=function(){I.plan.l.splice(+b.dataset.plx,1);save();rInv()}});
+  $('pl_add').onclick=function(){I.plan.l.push({nom:'',prix:0,q:1});save();rInv();var x=box.querySelectorAll('[data-pf=nom]');if(x.length)x[x.length-1].focus()};
+  $('pl_b').onchange=function(){I.plan.budget=num(this.value);save();rInv()};
+  box.querySelectorAll('[data-plc]').forEach(function(b){b.onclick=function(){var c=JSON.parse(b.dataset.plc);I.plan.l.forEach(function(x,k){if(c[k]!=null)x.q=c[k]});save();rInv()}});
+  $('iv_cash').onchange=function(){var v=this.value.trim();if(v==='')delete I.cash;else I.cash=num(v);save();rInv()};
   box.querySelectorAll('[data-iv]').forEach(function(x){x.onchange=function(){var v=x.value.trim();if(v==='')delete I.val[x.dataset.iv];else I.val[x.dataset.iv]=num(v);save();rInv()};x.onkeydown=function(e){if(e.key==='Enter')x.blur()}});
 }
 })();
 </script>
-<style>.ivval{width:110px;border:1px solid #D7DEDC;border-radius:8px;padding:5px 8px;font:14px 'Karla',sans-serif;text-align:right}.chtag.ivt-achat{background:#E1F5EE;color:#0F6E56}.chtag.ivt-vente{background:#EEEDFE;color:#3C3489}.chtag.ivt-div{background:#EAF3DE;color:#3B6D11}.chtag.ivt-verse{background:#F1EFE8;color:#5F5E5A}</style>
+<style>.plt{width:100%}.plt td{vertical-align:middle}.ivin.r{text-align:right}.plres{margin:12px 0 4px;padding:12px 14px;border-radius:12px;font:15px 'Karla',sans-serif}.plok{background:#EAF3DE;color:#2F5A0D}.plko{background:#FCEBEB;color:#A32D2D}.plsug{margin-top:10px;font:14px 'Karla',sans-serif}.pls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid #D7DEDC;border-radius:10px;padding:8px 12px;margin-top:6px}.pls span:first-child{flex:1;font-weight:600}.pls .chadd{font-size:13px;padding:5px 12px}.ivscr{overflow-x:auto}.ivpl tr.ivtop td{border-bottom:0;padding-bottom:4px}.ivsub td{padding-top:0;padding-bottom:14px}.ivsub label{display:inline-flex;flex-direction:column;gap:3px;margin:0 14px 0 0;font:600 11px 'Karla',sans-serif;color:#5E6F70;text-transform:uppercase;letter-spacing:.04em;vertical-align:top}.ivsub select.ivin{min-width:150px}.ivin{border:1px solid #D7DEDC;border-radius:8px;padding:6px 8px;font:14px 'Karla',sans-serif;color:#2B3A3B;background:#fff}.ivin:focus{outline:2px solid #6566D6;border-color:transparent}.ivoh{display:flex;align-items:center;justify-content:space-between;gap:10px}.ivoh .chadd{font-size:14px;padding:6px 14px}.ivout{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.ivo{display:inline-flex;align-items:center;gap:4px;background:#EEF0FF;border-radius:999px;padding:6px 8px 6px 14px}.ivo a{font:600 14px 'Karla',sans-serif;color:#4B47C9;text-decoration:none}.ivo a:hover{text-decoration:underline}.ivox{border:0;background:none;color:#5E6F70;font-size:16px;cursor:pointer;padding:0 4px}.ivres{border-color:#9FE1CB}.ivr{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}.ivr>div:not(.ivop){flex:1;min-width:200px;border:1px solid #D7DEDC;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}.ivr span{font:600 12px 'Karla',sans-serif;color:#5E6F70;text-transform:uppercase;letter-spacing:.04em}.ivr b{font:600 22px 'Poppins',sans-serif}.ivr small{color:#5E6F70}.ivop{display:flex;align-items:center;font:700 22px 'Karla',sans-serif;color:#5E6F70}.ivpos{background:#EAF3DE;border-color:#C0DD97!important}.ivpos b{color:#3B6D11}.ivneg{background:#FCEBEB;border-color:#F7C1C1!important}.ivneg b{color:#A32D2D}.ivdet{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font:14px 'Karla',sans-serif}.chtag.ivt-retrait{background:#FCEBEB;color:#A32D2D}.ivval{width:110px;border:1px solid #D7DEDC;border-radius:8px;padding:5px 8px;font:14px 'Karla',sans-serif;text-align:right}.chtag.ivt-achat{background:#E1F5EE;color:#0F6E56}.chtag.ivt-vente{background:#EEEDFE;color:#3C3489}.chtag.ivt-div{background:#EAF3DE;color:#3B6D11}.chtag.ivt-verse{background:#F1EFE8;color:#5F5E5A}</style>
 <script>
 (function(){
 /* Paramètres : mot de passe */
@@ -3136,7 +3175,7 @@ function mk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')
 var K='koweb-comptes',A;try{A=JSON.parse(localStorage.getItem(K))}catch(e){}A=A||{};A.cpt=A.cpt||[];A.fait=A.fait||{};
 function save(){try{localStorage.setItem(K,JSON.stringify(A))}catch(e){}}
 var ENV=[['ess','Essentiel',0.55,'Loyer, courses, transport : le maximum à dépenser','#5F5E5A'],['pla','Plaisir',0.05,'À dépenser sans culpabiliser','#D4537E'],['sec','Dettes ou épargne',0.10,'Rembourser tes dettes, sinon mettre de côté ou investir','#185FA5'],['pro','Projets',0.15,'Voiture, maison, vacances…','#BA7517'],['inv','Investir',0.15,'Construire ta richesse sur le long terme','#0F6E56']];
-var TYPES=[['courant','Compte courant','ess'],['pel','Plan épargne logement (PEL)','pro'],['lep','Livret d\'épargne populaire (LEP)','sec'],['per','Plan épargne retraite (PER)','inv'],['av','Assurance vie','inv'],['pea','PEA','inv'],['autre','Autre','sec']];
+var TYPES=[['courant','Compte courant','ess'],['pel','Plan épargne logement (PEL)','pro'],['livreta','Livret A','sec'],['lep','Livret d\'épargne populaire (LEP)','sec'],['per','Plan épargne retraite (PER)','inv'],['av','Assurance vie','inv'],['pea','PEA','inv'],['autre','Autre','sec']];
 function tnom(t){return (TYPES.filter(function(x){return x[0]===t})[0]||['',t])[1]}
 function enom(e){return (ENV.filter(function(x){return x[0]===e})[0]||['',e])[1]}
 /* mois du salaire : ce mois-ci s'il est versé, sinon le dernier versé */
@@ -3153,7 +3192,7 @@ vp.parentNode.insertBefore(sec,vp);
 row.onclick=function(){document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-cpt'});document.querySelectorAll('.puce,#gear,#sideF .lk').forEach(function(p){p.classList.remove('on')});row.classList.add('on');rCpt();window.scrollTo(0,0)};
 window.KCOMPTES.ouvre=function(){row.click()};
 document.querySelectorAll('.puce,#gear,#sideF .lk,#hd .klogo').forEach(function(p){if(p!==row)p.addEventListener('click',function(){row.classList.remove('on')})});
-function valeurPEA(){try{var I=JSON.parse(localStorage.getItem('koweb-invest'))||{},v=0,ok=false;var P={};(I.ops||[]).forEach(function(o){if(o.type==='achat'){P[o.titre]=(P[o.titre]||0)+num(o.mt)+num(o.frais)}if(o.type==='vente'){P[o.titre]=(P[o.titre]||0)-num(o.mt)}});Object.keys(P).forEach(function(t){var x=(I.val||{})[t];v+=(x!==undefined&&x!=='')?num(x):Math.max(0,P[t]);ok=true});return ok?v:null}catch(e){return null}}
+function valeurPEA(){if(typeof window.KINV_VAL==='number')return window.KINV_VAL;try{var I=JSON.parse(localStorage.getItem('koweb-invest'))||{},v=0,ok=false;var P={};(I.ops||[]).forEach(function(o){if(o.type==='achat'){P[o.titre]=(P[o.titre]||0)+num(o.mt)+num(o.frais)}if(o.type==='vente'){P[o.titre]=(P[o.titre]||0)-num(o.mt)}});Object.keys(P).forEach(function(t){var x=(I.val||{})[t];v+=(x!==undefined&&x!=='')?num(x):Math.max(0,P[t]);ok=true});return ok?v:null}catch(e){return null}}
 function rCpt(){
   var box=$('cp_c');if(!box)return;var t0=new Date(),m=mk(t0),S=KCH.data().salaires||{},so=S[m]||{},has=so.net!==undefined&&so.net!=='',sal=num(so.net),nm=MO[+m.slice(5)-1]+' '+m.slice(0,4);
   var prevu={},vauto=0;A.cpt.forEach(function(c){prevu[c.env]=(prevu[c.env]||0)+num(c.vers);vauto+=num(c.vers)});
@@ -3207,9 +3246,14 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function sa(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim()}
 var K='koweb-mdp',M;try{M=JSON.parse(localStorage.getItem(K))}catch(e){}M=M||{};M.l=M.l||[];
 function save(){try{localStorage.setItem(K,JSON.stringify(M))}catch(e){}}
+var CATS=[['pro','💼 Pro'],['perso','🏡 Perso'],['irlande','🇮🇪 Irlande'],['client','👥 Clients']],IRLRX=/ros\.ie|revenue|\bcro\b|cro\.ie|mygov|welfare\.ie|gov\.ie|\bpps\b|core\.cro/i;
+function estIrl(x){return IRLRX.test((x.nom||'')+' '+(x.url||''))}
+if(!M.mailMig){M.l.forEach(function(x){if(!x.mail&&/@/.test(x.id_||'')){x.mail=x.id_;x.id_=''}});M.mailMig=1;save()}
+if(!M.irlMig){M.l.forEach(function(x){if((x.cat||'pro')==='pro'&&estIrl(x))x.cat='irlande'});M.irlMig=1;save()}
+window.KMDP={liste:function(c){return M.l.filter(function(x){return (x.cat||'pro')===c}).sort(function(a,b){return a.nom.localeCompare(b.nom,'fr',{sensitivity:'base'})})},ouvre:function(){var b=$('md_open');if(b)b.click()}};
 var pv=$('v-param'),pt=pv&&pv.querySelector('.pt');if(!pt)return;
 var bx=document.createElement('div');bx.className='pbox';
-bx.innerHTML='<div class="pbt">🔑 Mes mots de passe</div><p class="phelp">Tous tes identifiants pro et perso, rangés par ordre alphabétique.</p><div class="prow"><span class="pbtn" id="md_open">🔑 Ouvrir mes mots de passe</span></div>';
+bx.innerHTML='<div class="pbt">🔑 Mes mots de passe</div><p class="phelp">Tous tes identifiants pro, perso, Irlande et clients, rangés par ordre alphabétique.</p><div class="prow"><span class="pbtn" id="md_open">🔑 Ouvrir mes mots de passe</span></div>';
 var after=$('p_mdp')||pt;after.insertAdjacentElement(after===pt?'afterend':'afterend',bx);
 var sec=document.createElement('section');sec.className='view';sec.id='v-mdp';sec.hidden=true;
 sec.innerHTML='<div class="soon param"><span class="kback" id="md_back">← Paramètres</span><h3 class="pt">🔑 Mes mots de passe</h3><div id="md_c"></div></div>';
@@ -3220,16 +3264,18 @@ $('md_open').onclick=function(){document.querySelectorAll('.view').forEach(funct
 $('md_back').onclick=function(){if(gear)gear.click()};
 function copie(t,el){navigator.clipboard.writeText(t).then(function(){var o=el.textContent;el.textContent='✓ Copié';setTimeout(function(){el.textContent=o},1200)})}
 function ligne(x){
-  if(EDIT===x.id)return '<tr class="mded"><td colspan="6"><div class="chrow">'+champs(x)+'<span class="chadd" data-mok="'+x.id+'">Enregistrer</span><span class="chdel" data-mx="1">Annuler</span></div></td></tr>';
+  if(EDIT===x.id)return '<tr class="mded"><td colspan="7"><div class="chrow">'+champs(x)+'<span class="chadd" data-mok="'+x.id+'">Enregistrer</span><span class="chdel" data-mx="1">Annuler</span></div></td></tr>';
   var u=(x.url||'').trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
   return '<tr><td><b>'+esc(x.nom)+'</b>'+(u?' <a class="mdl" href="'+esc(u)+'" target="_blank" rel="noopener" title="Ouvrir le site">↗</a>':'')+(x.note?'<br><small class="cls">'+esc(x.note)+'</small>':'')+'</td>'+
+   '<td>'+(x.mail?'<span class="mdv">'+esc(x.mail)+'</span> <span class="mdc" data-cp="mail" data-m="'+x.id+'">Copier</span>':'')+'</td>'+
    '<td>'+(x.id_?'<span class="mdv">'+esc(x.id_)+'</span> <span class="mdc" data-cp="id" data-m="'+x.id+'">Copier</span>':'')+'</td>'+
    '<td>'+(x.pw?'<span class="mdv mdpw">'+(VOIR[x.id]?esc(x.pw):'••••••••')+'</span> <span class="mdc" data-voir="'+x.id+'">'+(VOIR[x.id]?'Cacher':'Voir')+'</span> <span class="mdc" data-cp="pw" data-m="'+x.id+'">Copier</span>':'')+'</td>'+
    '<td>'+(function(){var s=secu(x.sec);return '<span class="mdsec'+(s[0]?'':' non')+'" title="'+esc(s[2])+'">'+s[1]+(s[0]?' '+esc(s[2]):'')+'</span>'})()+'</td><td class="r"><span class="mdc" data-ed="'+x.id+'">Modifier</span> <span class="chdel" data-md="'+x.id+'">Supprimer</span></td></tr>';
 }
-function champs(x){x=x||{};return '<label>Catégorie<select class="ns mdi" data-f="cat"><option value="pro"'+(x.cat!=='perso'?' selected':'')+'>Pro</option><option value="perso"'+(x.cat==='perso'?' selected':'')+'>Perso</option></select></label>'+
+function champs(x){x=x||{};return '<label>Catégorie<select class="ns mdi" data-f="cat">'+CATS.map(function(c){return '<option value="'+c[0]+'"'+((x.cat||'pro')===c[0]?' selected':'')+'>'+c[1].replace(/^\S+ /,'')+'</option>'}).join('')+'</select></label>'+
   '<label class="wide">Nom<input class="ns mdi" data-f="nom" value="'+esc(x.nom||'')+'" placeholder="Ex. : Canva"></label>'+
-  '<label>Identifiant<input class="ns mdi" data-f="id_" value="'+esc(x.id_||'')+'" placeholder="E-mail ou pseudo" autocomplete="off"></label>'+
+  '<label>E-mail<input class="ns mdi" data-f="mail" list="md_ids" value="'+esc(x.mail||'')+'" placeholder="Facultatif" autocomplete="off"></label>'+
+  '<label>Identifiant (ID)<input class="ns mdi" data-f="id_" value="'+esc(x.id_||'')+'" placeholder="Facultatif" autocomplete="off"></label>'+
   '<label>Mot de passe<input class="ns mdi" data-f="pw" value="'+esc(x.pw||'')+'" autocomplete="off"></label>'+
   '<label>Lien<input class="ns mdi" data-f="url" value="'+esc(x.url||'')+'" placeholder="Facultatif"></label>'+
   '<label>Double sécurité<select class="ns mdi" data-f="sec">'+SECU.map(function(s){return '<option value="'+s[0]+'"'+((x.sec||'')===s[0]?' selected':'')+'>'+s[1]+' '+s[2]+'</option>'}).join('')+'</select></label>'+
@@ -3238,17 +3284,19 @@ function lit(root){var o={};root.querySelectorAll('.mdi').forEach(function(i){o[
 function rMdp(){
   var box=$('md_c');if(!box)return;
   if(!(window.KCOFFRE&&KCOFFRE.actif())){box.innerHTML='<div class="pbox"><p class="phelp">🔒 Pour ranger tes mots de passe ici, active d\'abord <b>le mot de passe de l\'appli</b> (Paramètres → Mon mot de passe). Comme ça, ils sont chiffrés et personne ne peut les lire sans lui.</p></div>';return}
-  var q=sa(Q),L=M.l.filter(function(x){return !q||sa(x.nom+' '+x.id_+' '+x.url+' '+x.note).indexOf(q)>=0});
+  var q=sa(Q),L=M.l.filter(function(x){return !q||sa(x.nom+' '+(x.mail||'')+' '+x.id_+' '+x.url+' '+x.note).indexOf(q)>=0});
   function bloc(cat,tit){var T=L.filter(function(x){return (x.cat||'pro')===cat}).sort(function(a,b){return a.nom.localeCompare(b.nom,'fr',{sensitivity:'base'})});
-    return '<div class="chtab"><div class="chft">'+tit+' <small class="cls">('+T.length+')</small></div>'+(T.length?'<table><tr><th>Nom</th><th>Identifiant</th><th>Mot de passe</th><th>Double sécurité</th><th></th></tr>'+T.map(ligne).join('')+'</table>':'<p class="chvide">'+(q?'Rien ne correspond à ta recherche.':'Aucun mot de passe pour l\'instant.')+'</p>')+'</div>'}
+    return '<div class="chtab"><div class="chft">'+tit+' <small class="cls">('+T.length+')</small></div>'+(T.length?'<table><tr><th>Nom</th><th>E-mail</th><th>Identifiant (ID)</th><th>Mot de passe</th><th>Double sécurité</th><th></th></tr>'+T.map(ligne).join('')+'</table>':'<p class="chvide">'+(q?'Rien ne correspond à ta recherche.':'Aucun mot de passe pour l\'instant.')+'</p>')+'</div>'}
   var h='<div class="srch mds"><span>🔍</span><input class="ns sq" id="md_q" placeholder="Chercher (Canva, QuickBooks…)" value="'+esc(Q)+'" autocomplete="off"></div>';
-  h+=bloc('pro','💼 Pro')+bloc('perso','🏡 Perso');
+  h+=CATS.map(function(c){return bloc(c[0],c[1])}).join('');
+  var IDS={};M.l.forEach(function(x){var v=(x.mail||'').trim();if(v)IDS[v.toLowerCase()]=v});
+  h+='<datalist id="md_ids">'+Object.keys(IDS).sort().map(function(k){return '<option value="'+esc(IDS[k])+'">'}).join('')+'</datalist>';
   h+='<div class="chform" id="md_new"><div class="chft">Ajouter un mot de passe</div><div class="chrow">'+champs({})+'<span class="chadd" id="md_add">Ajouter</span></div></div>';
-  h+='<div class="chform"><div class="chft">Importer un fichier (CSV)</div><div class="chrow"><label>Ranger dans<select class="ns" id="md_ic"><option value="pro">Pro</option><option value="perso">Perso</option></select></label><label class="chimp">⬆ Choisir le fichier CSV<input type="file" accept=".csv,text/csv" class="ns" id="md_if" hidden></label></div><span class="chimsg" id="md_im"></span><small class="chh">Le fichier doit avoir une ligne de titres (par exemple « name, url, username, password, notes », comme l\'export de Dropbox Passwords). Les doublons (même nom et même identifiant) ne sont pas ajoutés deux fois.</small></div>';
+  h+='<div class="chform"><div class="chft">Importer un fichier (CSV)</div><div class="chrow"><label>Ranger dans<select class="ns" id="md_ic">'+CATS.map(function(c){return '<option value="'+c[0]+'">'+c[1].replace(/^\S+ /,'')+'</option>'}).join('')+'</select></label><label class="chimp">⬆ Choisir le fichier CSV<input type="file" accept=".csv,text/csv" class="ns" id="md_if" hidden></label></div><span class="chimsg" id="md_im"></span><small class="chh">Le fichier doit avoir une ligne de titres (par exemple « name, url, username, password, notes », comme l\'export de Dropbox Passwords). Les doublons (même nom et même identifiant) ne sont pas ajoutés deux fois.</small></div>';
   box.innerHTML=h;
   var qi=$('md_q');qi.oninput=function(){Q=qi.value;var p=qi.selectionStart;rMdp();var n=$('md_q');n.focus();n.setSelectionRange(p,p)};
   $('md_add').onclick=function(){var o=lit($('md_new'));if(!o.nom){$('md_new').querySelector('[data-f=nom]').classList.add('bad');return}o.id='md'+Date.now().toString(36);M.l.push(o);save();rMdp()};
-  box.querySelectorAll('[data-cp]').forEach(function(b){b.onclick=function(){var x=M.l.filter(function(y){return y.id===b.dataset.m})[0];copie(b.dataset.cp==='pw'?x.pw:x.id_,b)}});
+  box.querySelectorAll('[data-cp]').forEach(function(b){b.onclick=function(){var x=M.l.filter(function(y){return y.id===b.dataset.m})[0];copie(b.dataset.cp==='pw'?x.pw:b.dataset.cp==='mail'?x.mail:x.id_,b)}});
   box.querySelectorAll('[data-voir]').forEach(function(b){b.onclick=function(){VOIR[b.dataset.voir]=!VOIR[b.dataset.voir];rMdp()}});
   box.querySelectorAll('[data-ed]').forEach(function(b){b.onclick=function(){EDIT=b.dataset.ed;rMdp()}});
   box.querySelectorAll('[data-mx]').forEach(function(b){b.onclick=function(){EDIT=null;rMdp()}});
@@ -3256,12 +3304,13 @@ function rMdp(){
   box.querySelectorAll('[data-md]').forEach(function(b){b.onclick=function(){if(!b.dataset.s){b.dataset.s=1;b.textContent='Sûre ?';return}M.l=M.l.filter(function(y){return y.id!==b.dataset.md});save();rMdp()}});
   $('md_if').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){
     try{var L2=csv(t.replace(/^﻿/,'')),H=L2[0].map(sa),ix=function(){for(var i=0;i<arguments.length;i++){var k=H.indexOf(arguments[i]);if(k>=0)return k}return -1};
-      var iN=ix('name','nom','title','titre','site','service','account'),iU=ix('url','website','lien','login_uri','adresse'),iI=ix('username','login','identifiant','user','email','e-mail','login_username'),iP=ix('password','mot de passe','mdp','login_password','pass'),iO=ix('notes','note','extra','commentaire','comments');
-      if(iP<0&&iI<0)throw 0;var n=0,dj=0,cat=$('md_ic').value;
+      var iN=ix('name','nom','title','titre','site','service','account'),iU=ix('url','website','lien','login_uri','adresse'),iI=ix('username','login','identifiant','user','login_username','id'),iM=ix('email','e-mail','mail'),iP=ix('password','mot de passe','mdp','login_password','pass'),iO=ix('notes','note','extra','commentaire','comments');
+      if(iP<0&&iI<0&&iM<0)throw 0;var n=0,dj=0,ni=0,cat=$('md_ic').value;
       L2.slice(1).forEach(function(r){var nom=(r[iN]||'').trim()||(r[iU]||'').replace(/^https?:\/\/(www\.)?/,'').split('/')[0];if(!nom&&!r[iP])return;
         var o={id:'md'+Date.now().toString(36)+n,cat:cat,nom:nom||'Sans nom',url:iU>=0?(r[iU]||'').trim():'',id_:iI>=0?(r[iI]||'').trim():'',pw:iP>=0?(r[iP]||''):'',note:iO>=0?(r[iO]||'').trim():''};
-        if(M.l.some(function(x){return sa(x.nom)===sa(o.nom)&&sa(x.id_)===sa(o.id_)})){dj++;return}M.l.push(o);n++});
-      save();rMdp();$('md_im').textContent='✓ '+n+' mot'+(n>1?'s':'')+' de passe importé'+(n>1?'s':'')+(dj?' · '+dj+' déjà présent'+(dj>1?'s':''):'')+'. Supprime maintenant le fichier CSV de ton ordinateur : il n\'est pas protégé.'}
+        o.mail=iM>=0?(r[iM]||'').trim():'';if(!o.mail&&/@/.test(o.id_)){o.mail=o.id_;o.id_=''}if(o.mail&&sa(o.mail)===sa(o.id_))o.id_='';
+        if(M.l.some(function(x){return sa(x.nom)===sa(o.nom)&&sa(x.id_)===sa(o.id_)&&sa(x.mail)===sa(o.mail)})){dj++;return}if(estIrl(o)){o.cat='irlande';ni++}M.l.push(o);n++});
+      save();rMdp();$('md_im').textContent='✓ '+n+' mot'+(n>1?'s':'')+' de passe importé'+(n>1?'s':'')+(dj?' · '+dj+' déjà présent'+(dj>1?'s':''):'')+(ni?' · '+ni+' rangé'+(ni>1?'s':'')+' tout seul dans 🇮🇪 Irlande':'')+'. Supprime maintenant le fichier CSV de ton ordinateur : il n\'est pas protégé.'}
     catch(x){$('md_im').textContent='⚠️ Je ne reconnais pas les colonnes de ce fichier. Envoie-moi juste la première ligne (les titres), sans les mots de passe.'}});e.target.value=''};
 }
 function csv(t){var d=[';',',','\t'].map(function(c){return [c,(t.split('\n')[0].split(c).length)]}).sort(function(a,b){return b[1]-a[1]})[0][0];var L=[],r=[],c='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"'&&c==='')q=true;else if(ch===d){r.push(c);c=''}else if(ch==='\n'){r.push(c.replace(/\r$/,''));L.push(r);r=[];c=''}else c+=ch}if(c||r.length){r.push(c);L.push(r)}return L}
@@ -3284,6 +3333,64 @@ b.onclick=function(){
 <style>#a_veille{position:absolute;top:18px;right:92px;width:56px;height:56px;border-radius:16px;background:#3C3489;color:#fff;display:flex;align-items:center;justify-content:center;font:700 26px/1 'Karla',sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(60,52,137,.25)}#a_veille:hover{background:#26215C}</style>
 <style>.chres{border-color:#C3C4EE}.chresv{display:flex;flex-direction:column;gap:2px;padding:6px 14px;border-left:3px solid #6566D6}.chresv span{font:600 12px 'Karla',sans-serif;color:#5E6F70;text-transform:uppercase;letter-spacing:.04em}.chresv b{font:600 22px 'Poppins',sans-serif}.chresv small{color:#5E6F70}</style>
 <style>.chres .cpfait{flex-direction:row!important;align-items:center;align-self:center;gap:8px}.cpsec .objbar{height:10px;background:#EEF1F0;border-radius:999px;overflow:hidden;margin:8px 0}.cpsec .objbar i{display:block;height:100%;background:linear-gradient(90deg,#6566D6,#3B6D11);border-radius:999px}</style>
+<script>
+(function(){
+/* Mon Irlande : fiche Koweb Limited (infos, sites, accès) — données uniquement dans l'appli */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function lien(u){u=(u||'').trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;return u}
+var K='koweb-irl',R;try{R=JSON.parse(localStorage.getItem(K))}catch(e){}R=R||{};
+if(!R.infos)R.infos=[['PPS number',''],['Numéro CRO (company number)',''],['Tax reference number (TRN)',''],['Numéro de TVA',''],['Date de l\'annual return (ARD)',''],['Fin de l\'exercice comptable',''],['Adresse du siège (registered office)','']].map(function(x){return {l:x[0],v:x[1]}});
+if(!R.sites){R.sites=[];try{(JSON.parse(localStorage.getItem('koweb-side2'))||[]).forEach(function(f){if(f&&f.n==='Irlande')(f.l||[]).forEach(function(x){if(x.u)R.sites.push({nom:x.n||x.u,url:x.u})})})}catch(e){}}
+function save(){try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}}
+save();
+var hs=[].slice.call(document.querySelectorAll('#sideF .sh')).filter(function(h){return h.textContent.trim()==='Mes chiffres'})[0];if(!hs)return;
+var ls=hs.nextElementSibling;
+var row=document.createElement('span');row.className='lk prod irw';row.title='Mon Irlande';
+row.innerHTML='<span class="ic emo" style="background:#169B62;color:#fff">🇮🇪</span><span class="nm">Mon Irlande<small>Koweb Limited · infos et accès</small></span>';
+ls.appendChild(row);
+var vp=$('v-param'),sec=document.createElement('section');sec.className='view';sec.id='v-irl';sec.hidden=true;
+sec.innerHTML='<div class="soon param"><h3 class="pt">🇮🇪 Mon Irlande</h3><p class="phelp">Toutes tes infos Koweb Limited au même endroit. Elles restent uniquement dans ton appli.</p><div id="ir_c"></div></div>';
+vp.parentNode.insertBefore(sec,vp);
+row.onclick=function(){document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-irl'});document.querySelectorAll('.puce,#gear,#sideF .lk').forEach(function(p){p.classList.remove('on')});row.classList.add('on');rIrl();window.scrollTo(0,0)};
+document.querySelectorAll('.puce,#gear,#sideF .lk,#hd .klogo').forEach(function(p){if(p!==row)p.addEventListener('click',function(){row.classList.remove('on')})});
+var OUV={};
+function copie(t,el){try{navigator.clipboard.writeText(t).then(function(){var o=el.textContent;el.textContent='✓ Copié';setTimeout(function(){el.textContent=o},1200)})}catch(e){}}
+function rIrl(){
+  var box=$('ir_c');if(!box)return;
+  var coffre=window.KCOFFRE&&KCOFFRE.actif();
+  var h='';
+  if(!coffre)h+='<p class="cpm warn">🔒 Active le mot de passe de l\'appli (Paramètres → Mon mot de passe) pour que ces infos soient chiffrées.</p>';
+  /* infos */
+  h+='<div class="chtab"><div class="chft irh">🪪 Mes infos<span class="chadd" data-tg="info">+ Ajouter</span></div><div class="irinf">'+R.infos.map(function(x,k){return '<div class="iri"><span class="irl">'+esc(x.l)+'</span><input class="ns irv" data-iv="'+k+'" value="'+esc(x.v)+'" placeholder="À compléter" autocomplete="off">'+(x.v?'<span class="mdc" data-ic="'+k+'">Copier</span>':'<span></span>')+'<span class="irx" data-ix="'+k+'" title="Supprimer">×</span></div>'}).join('')+'</div>'+
+    '<div class="chrow" id="ir_f_info" style="'+(OUV.info?'':'display:none')+'"><label>Nom de l\'info<input class="ns" id="ir_il" placeholder="Ex. : Numéro d\'employeur"></label><label style="flex:2">Valeur<input class="ns" id="ir_iv" autocomplete="off"></label><span class="chadd" id="ir_iadd">Enregistrer</span></div></div>';
+  /* sites */
+  h+='<div class="chtab"><div class="chft irh">🔗 Mes sites<span class="chadd" data-tg="site">+ Ajouter</span></div>'+(R.sites.length?'<div class="ivout">'+R.sites.map(function(t,k){return '<span class="ivo"><a href="'+esc(lien(t.url))+'" target="_blank" rel="noopener">'+esc(t.nom)+' ↗</a><button class="ivox" data-sx="'+k+'" title="Supprimer">×</button></span>'}).join('')+'</div>':'<p class="chh">Clique sur « + Ajouter » pour mettre tes sites (ROS, CRO…).</p>')+
+    '<div class="chrow" id="ir_f_site" style="'+(OUV.site?'':'display:none')+'"><label>Nom<input class="ns" id="ir_sn" placeholder="Ex. : ROS"></label><label style="flex:2">Lien<input class="ns" id="ir_su" placeholder="https://…"></label><span class="chadd" id="ir_sadd">Enregistrer</span></div></div>';
+  /* accès */
+  h+='<div class="chtab"><div class="chft irh">🔑 Mes accès Irlande<span class="chadd" id="ir_mdp">Gérer mes mots de passe</span></div>';
+  if(!coffre)h+='<p class="chh">Tes accès s\'affichent ici dès que le mot de passe de l\'appli est activé.</p>';
+  else{var A=window.KMDP?KMDP.liste('irlande'):[];
+    h+=A.length?'<div class="iracc">'+A.map(function(x){var u=lien(x.url);return '<div class="iri"><span class="irl"><b>'+esc(x.nom)+'</b>'+(u?' <a class="mdl" href="'+esc(u)+'" target="_blank" rel="noopener">↗</a>':'')+'</span><span class="mdv">'+esc([x.mail,x.id_].filter(Boolean).join(' · '))+'</span>'+(x.mail?'<span class="mdc" data-am="'+esc(x.id)+'">Copier l\'e-mail</span>':'<span></span>')+(x.id_?'<span class="mdc" data-ai="'+esc(x.id)+'">Copier l\'ID</span>':'<span></span>')+(x.pw?'<span class="mdc" data-ap="'+esc(x.id)+'">Copier le mot de passe</span>':'<span></span>')+'</div>'}).join('')+'</div>':'<p class="chh">Aucun accès pour l\'instant. Dans Mes mots de passe, mets la catégorie « Irlande » (ROS, CRO, myAccount… y vont tout seuls à l\'import).</p>'}
+  h+='</div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-tg]').forEach(function(b){b.onclick=function(){var t=b.dataset.tg;OUV[t]=!OUV[t];rIrl();var i=$(t==='info'?'ir_il':'ir_sn');if(OUV[t]&&i)i.focus()}});
+  box.querySelectorAll('[data-iv]').forEach(function(i){i.onchange=function(){R.infos[+i.dataset.iv].v=i.value.trim();save();rIrl()}});
+  box.querySelectorAll('[data-ic]').forEach(function(b){b.onclick=function(){copie(R.infos[+b.dataset.ic].v,b)}});
+  box.querySelectorAll('[data-ix]').forEach(function(b){b.onclick=function(){var x=R.infos[+b.dataset.ix];if(x.v&&!confirm('Supprimer « '+x.l+' » ?'))return;R.infos.splice(+b.dataset.ix,1);save();rIrl()}});
+  $('ir_iadd').onclick=function(){var l=$('ir_il').value.trim();if(!l)return;R.infos.push({l:l,v:$('ir_iv').value.trim()});OUV.info=false;save();rIrl()};
+  $('ir_sadd').onclick=function(){var u=lien($('ir_su').value);if(!u)return;R.sites.push({nom:$('ir_sn').value.trim()||u.replace(/^https?:\/\/(www\.)?/i,'').split('/')[0],url:u});OUV.site=false;save();rIrl()};
+  box.querySelectorAll('[data-sx]').forEach(function(b){b.onclick=function(){R.sites.splice(+b.dataset.sx,1);save();rIrl()}});
+  function trouve(id){return (window.KMDP?KMDP.liste('irlande'):[]).filter(function(x){return x.id===id})[0]}
+  box.querySelectorAll('[data-am]').forEach(function(b){b.onclick=function(){var x=trouve(b.dataset.am);if(x)copie(x.mail,b)}});
+  box.querySelectorAll('[data-ai]').forEach(function(b){b.onclick=function(){var x=trouve(b.dataset.ai);if(x)copie(x.id_,b)}});
+  box.querySelectorAll('[data-ap]').forEach(function(b){b.onclick=function(){var x=trouve(b.dataset.ap);if(x)copie(x.pw,b)}});
+  $('ir_mdp').onclick=function(){if(window.KMDP)KMDP.ouvre()};
+}
+})();
+</script>
+<style>.irh{display:flex;align-items:center;justify-content:space-between;gap:10px}.irh .chadd{font-size:14px;padding:6px 14px}.irinf,.iracc{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}.iri{display:grid;grid-template-columns:300px 1fr 70px 24px;align-items:center;gap:10px}.irl{font:600 14px 'Karla',sans-serif;color:#2B3A3B}.irv{width:100%;box-sizing:border-box;border:1px solid #D7DEDC;border-radius:10px;padding:9px 12px;font:15px 'Karla',sans-serif;color:#2B3A3B;background:#fff}.irv:focus{outline:2px solid #6566D6;border-color:transparent}.irx{cursor:pointer;color:#5E6F70;font-size:18px;padding:0 4px}.iracc .iri{grid-template-columns:300px 1fr auto auto auto;border-bottom:1px solid #EEF1F0;padding-bottom:8px}</style>
+
 <script>
 (function(){
 /* Colonne : « Mes produits » (formations + outils) et « Mes chiffres » avec onglets Pro / Perso */
