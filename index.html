@@ -2077,11 +2077,11 @@ document.querySelectorAll('.puce,#gear,#sideF .nlrow').forEach(function(p){p.add
 
 /* ---------- objectif du mois ---------- */
 function rObj(){
-  var box=$('obj_box');if(!box)return;var o=D.obj,c=+o.cible||0,a=window.KCH?window.KCH.totalVentes(window.KCH.mois()):(+o.actuel||0),p=c?Math.min(100,Math.round(a/c*100)):0;
+  var box=$('obj_box');if(!box)return;var o=D.obj,c=+o.cible||0,a=window.KCH?window.KCH.totalVentes(window.KCH.mois()):(+o.actuel||0),p=c?Math.round(a/c*100):0,pw=Math.min(100,p);
   var mois=new Date().toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
   box.innerHTML='<div class="objt">🎯 Mon objectif du mois <small>'+esc(mois)+'</small></div>'+
-   '<div class="objn"><b>'+a.toLocaleString('fr-FR')+' €</b><span>sur '+c.toLocaleString('fr-FR')+' €</span><em>'+p+' %</em></div>'+
-   '<div class="objbar"><i style="width:'+p+'%"></i></div>'+
+   '<div class="objn"><b>'+a.toLocaleString('fr-FR')+' €</b><span>sur '+c.toLocaleString('fr-FR')+' €</span><em'+(p>100?' class="objplus"':'')+'>'+p+' %'+(p>100?' 🎉':'')+'</em></div>'+
+   '<div class="objbar"><i style="width:'+pw+'%"></i></div>'+
    '<small class="objh">Calculé avec « Mes ventes ». L\'objectif se règle dans Mes chiffres → Mes ventes.</small>';
 
 }
@@ -2413,11 +2413,11 @@ function rVentes(){
   var box=$('ch_v');if(!box)return;
   var L=ventesDu(M).sort(function(a,b){return b.d.localeCompare(a.d)}),tot=totalVentes(M),fr=fraisDu(M);
   var obj=window.KCC?window.KCC.getObj():0;
-  var p=obj?Math.min(100,Math.round(tot/obj*100)):0;
+  var p=obj?Math.round(tot/obj*100):0,pw=Math.min(100,p);
   var parCat=CATV.map(function(c){return [c,L.filter(function(v){return v.cat===c}).reduce(function(s,v){return s+num(v.mt)},0)]});
   var o=offres().concat(['Autre']);
   var h=barreMois('v');h+=boutonStripe()+boutonPayPal()+boutonRevolut()+boutonImport();
-  h+='<div class="chobj"><div><span class="chl">🎯 Objectif de '+esc(nomMois(M,1))+'</span><b>'+eur(tot,1)+'</b> <span class="chs">sur '+eur(obj)+'</span></div><em>'+p+' %</em><div class="objbar"><i style="width:'+p+'%"></i></div><label class="chobjin">Mon objectif du mois<input type="number" min="0" id="v_obj" value="'+obj+'"> €</label><small>Le montant se calcule tout seul avec tes ventes, et s\'affiche aussi sur l\'accueil.</small></div>';
+  h+='<div class="chobj"><div><span class="chl">🎯 Objectif de '+esc(nomMois(M,1))+'</span><b>'+eur(tot,1)+'</b> <span class="chs">sur '+eur(obj)+'</span></div><em'+(p>100?' class="objplus"':'')+'>'+p+' %'+(p>100?' 🎉':'')+'</em><div class="objbar"><i style="width:'+pw+'%"></i></div><label class="chobjin">Mon objectif du mois<input type="number" min="0" id="v_obj" value="'+obj+'"> €</label><small>Le montant se calcule tout seul avec tes ventes, et s\'affiche aussi sur l\'accueil.</small></div>';
   h+='<div class="chk"><div><span>CA encaissé</span><b>'+eur(tot,1)+'</b><small>'+L.length+' vente'+(L.length>1?'s':'')+'</small></div><div><span>Panier moyen</span><b>'+(L.length?eur(tot/L.length,1):'–')+'</b></div><div><span>Frais de paiement</span><b>'+dep(fr)+'</b><small>Stripe, GoCardless…</small></div>'+parCat.map(function(c){return '<div'+(c[0]==='Affiliation'?' class="chaff"':'')+'><span>'+esc(c[0])+'</span><b>'+eur(c[1],1)+'</b></div>'}).join('')+'</div>';
   h+='<div class="chform"><div class="chft">Ajouter une vente</div><div class="chrow">'+
      '<label>Date<input type="date" id="v_d" value="'+auj()+'"></label>'+
@@ -2981,7 +2981,7 @@ var b=document.querySelector('#v-nl .nlban');if(b)monte(b,'newsletter');
 <script>
 (function(){
 /* Version affichée sous la date (heure de ton ordinateur) */
-var V='2026-12-02T15:18:00Z';
+var V='2026-12-02T17:44:00Z';
 var c=document.querySelector('#hd .clk');if(!c)return;
 var d=new Date(V),t=isNaN(d)?V:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).replace(':','h');
 var s=document.createElement('div');s.className='kver';s.textContent='Version du '+t;c.insertAdjacentElement('afterend',s);
@@ -2994,4 +2994,5 @@ var s=document.createElement('div');s.className='kver';s.textContent='Version du
 <style>tr.chsal td{background:#FFF8D6}.chtag.sal{background:#FCE98A;color:#6B5300}.chsalk{background:#FFF8D6!important;border-color:#F2D56B!important}th.chsalc,td.chsalc{background:#FFFBE8}</style>
 <style>.chk.chk6{grid-template-columns:repeat(6,1fr)!important}@media(max-width:1200px){.chk.chk6{grid-template-columns:repeat(3,1fr)!important}}</style>
 <style>.chk small .rouge,.chk small .vert{font:inherit;font-weight:700;text-transform:none;letter-spacing:inherit;display:inline}</style>
+<style>em.objplus{color:#3B6D11;font-weight:800}</style>
 </body></html>
