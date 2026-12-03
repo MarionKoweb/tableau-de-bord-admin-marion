@@ -1,4 +1,49 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tableau de bord Koweb · Admin (v1)</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#6926F1"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<!DOCTYPE html><html lang="fr"><head><script>
+/* Coffre-fort : tes données chiffrées avec ton mot de passe (AES-GCM, clé dérivée PBKDF2) */
+(function(){
+var LS=window.localStorage,SS=window.sessionStorage,P=Storage.prototype,G=P.getItem,S=P.setItem,R=P.removeItem,KEY=P.key,LEN=Object.getOwnPropertyDescriptor(P,'length');
+var CK='koweb-coffre',actif=!!G.call(LS,CK),MEM=null,locked=false,timer=null;
+function vise(st,k){return actif&&st===LS&&/^koweb/.test(k)&&k!==CK}
+function b64(a){var s='';new Uint8Array(a).forEach(function(c){s+=String.fromCharCode(c)});return btoa(s)}
+function unb64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function cleDe(mdp,sel){return crypto.subtle.importKey('raw',new TextEncoder().encode(mdp),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:sel,iterations:250000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},true,['encrypt','decrypt'])})}
+function chiffre(key,sel,obj){var iv=crypto.getRandomValues(new Uint8Array(12));return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(JSON.stringify(obj))).then(function(ct){S.call(LS,CK,JSON.stringify({v:1,sel:b64(sel),iv:b64(iv),data:b64(ct)}))})}
+function cleSession(){var r=G.call(SS,'koweb-k');return r?crypto.subtle.importKey('raw',unb64(r),{name:'AES-GCM'},true,['encrypt','decrypt']):Promise.reject()}
+function enregistre(){clearTimeout(timer);timer=setTimeout(function(){var c=JSON.parse(G.call(LS,CK));cleSession().then(function(k){return chiffre(k,unb64(c.sel),MEM)}).then(function(){R.call(SS,'koweb-dirty')})},300)}
+if(actif){var clair=G.call(SS,'koweb-clair');if(clair){try{MEM=JSON.parse(clair)}catch(e){MEM={}}if(G.call(SS,'koweb-dirty'))enregistre()}else{MEM={};locked=true}}
+P.getItem=function(k){if(vise(this,k))return MEM.hasOwnProperty(k)?MEM[k]:null;return G.call(this,k)};
+P.setItem=function(k,v){if(vise(this,k)){if(locked)return;MEM[k]=String(v);S.call(SS,'koweb-clair',JSON.stringify(MEM));S.call(SS,'koweb-dirty','1');enregistre();return}return S.call(this,k,v)};
+P.removeItem=function(k){if(vise(this,k)){if(locked)return;delete MEM[k];S.call(SS,'koweb-clair',JSON.stringify(MEM));S.call(SS,'koweb-dirty','1');enregistre();return}return R.call(this,k)};
+window.KCOFFRE={
+  actif:function(){return actif},
+  cles:function(){return actif?Object.keys(MEM):null},
+  active:function(mdp){var sel=crypto.getRandomValues(new Uint8Array(16)),data={};for(var i=0;i<LEN.get.call(LS);i++){var k=KEY.call(LS,i);if(/^koweb/.test(k)&&k!==CK)data[k]=G.call(LS,k)}
+    return cleDe(mdp,sel).then(function(key){return chiffre(key,sel,data).then(function(){return crypto.subtle.exportKey('raw',key)})}).then(function(raw){
+      Object.keys(data).forEach(function(k){R.call(LS,k)});S.call(SS,'koweb-k',b64(raw));S.call(SS,'koweb-clair',JSON.stringify(data));R.call(SS,'koweb-dirty');location.reload()})},
+  ouvre:function(mdp){var c=JSON.parse(G.call(LS,CK));return cleDe(mdp,unb64(c.sel)).then(function(key){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(c.iv)},key,unb64(c.data)).then(function(pt){return crypto.subtle.exportKey('raw',key).then(function(raw){S.call(SS,'koweb-k',b64(raw));S.call(SS,'koweb-clair',new TextDecoder().decode(pt));location.reload()})})})},
+  retire:function(){if(!actif||locked)return;Object.keys(MEM).forEach(function(k){S.call(LS,k,MEM[k])});R.call(LS,CK);['koweb-k','koweb-clair','koweb-dirty'].forEach(function(k){R.call(SS,k)});location.reload()},
+  verrouille:function(){['koweb-k','koweb-clair','koweb-dirty'].forEach(function(k){R.call(SS,k)});location.reload()},
+  oublie:function(){R.call(LS,CK);['koweb-k','koweb-clair','koweb-dirty'].forEach(function(k){R.call(SS,k)});location.reload()}
+};
+if(locked){document.addEventListener('DOMContentLoaded',function(){
+  var o=document.createElement('div');o.id='kcoffre';
+  o.innerHTML='<div class="kcf"><div class="kcf-i">🔒</div><h2>Ton tableau de bord est protégé</h2><p>Entre ton mot de passe pour l\'ouvrir.</p><input type="password" id="kcf_m" placeholder="Mot de passe" autocomplete="current-password"><span id="kcf_go">Ouvrir</span><p class="kcf-e" id="kcf_e"></p><p class="kcf-o"><span id="kcf_ou">J\'ai oublié mon mot de passe</span></p></div>';
+  document.body.appendChild(o);document.documentElement.style.overflow='hidden';var m=document.getElementById('kcf_m');m.focus();
+  function go(){var v=m.value;if(!v)return;document.getElementById('kcf_e').textContent='Ouverture…';KCOFFRE.ouvre(v).catch(function(){document.getElementById('kcf_e').textContent='Mot de passe incorrect.';m.select()})}
+  document.getElementById('kcf_go').onclick=go;m.onkeydown=function(e){if(e.key==='Enter')go()};
+  var ou=document.getElementById('kcf_ou');ou.onclick=function(){if(!ou.dataset.s){ou.dataset.s=1;ou.textContent='Sans le mot de passe, tes données ne peuvent pas être lues. Clique encore pour repartir de zéro, puis restaure ta dernière sauvegarde dans Paramètres.';return}if(!ou.dataset.t){ou.dataset.t=1;ou.textContent='Sûre ? Tout ce qui n\'est pas dans une sauvegarde sera perdu. Clique une dernière fois.';return}KCOFFRE.oublie()};
+})}
+})();
+</script>
+<style>
+#kcoffre{position:fixed;inset:0;z-index:99999;background:#F3F2FA;display:flex;align-items:center;justify-content:center}
+.kcf{background:#fff;border:1px solid #D7DEDC;border-radius:18px;padding:34px 30px;width:380px;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(60,52,137,.12)}
+.kcf-i{font-size:34px}.kcf h2{font:600 20px 'Poppins',sans-serif;margin:8px 0 6px;color:#121A1C}.kcf p{font:14px 'Karla',sans-serif;color:#5E6F70;margin:0 0 14px}
+#kcf_m{width:100%;box-sizing:border-box;border:1px solid #D7DEDC;border-radius:10px;padding:11px 12px;font:15px 'Karla',sans-serif;margin-bottom:12px}
+#kcf_go{display:block;background:#6566D6;color:#fff;border-radius:10px;padding:11px;font:700 15px 'Karla',sans-serif;cursor:pointer}
+.kcf-e{color:#A32D2D!important;min-height:18px;margin:10px 0 0!important}.kcf-o span{font:600 12.5px 'Karla',sans-serif;color:#6566D6;cursor:pointer}
+</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tableau de bord Koweb · Admin (v1)</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#6926F1"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Fraunces:opsz,wght@9..144,600&family=Montserrat:wght@600;700&family=Lora:wght@400;600&family=Playfair+Display:wght@600&family=Raleway:wght@500;700&family=Lato:wght@400;700&display=swap">
 <style>body{margin:0;background:#F4F3F8;padding:24px}
 .view[hidden]{display:none!important}
@@ -1787,7 +1832,7 @@ gear.onclick=function(){
 };
 document.querySelectorAll('.puce').forEach(function(p){p.addEventListener('click',function(){gear.classList.remove('on')})});
 
-function cles(){var a=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^koweb/.test(k)&&k!=='koweb-lastbackup')a.push(k)}return a}
+function cles(){if(window.KCOFFRE&&KCOFFRE.actif())return KCOFFRE.cles().filter(function(k){return k!=='koweb-lastbackup'});var a=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^koweb/.test(k)&&k!=='koweb-lastbackup'&&k!=='koweb-coffre')a.push(k)}return a}
 function rParam(){
   var last=localStorage.getItem('koweb-lastbackup');
   $('p_last').textContent=last?'Dernière sauvegarde : '+new Date(+last).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+' à '+new Date(+last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'Aucune sauvegarde pour l\'instant.';
@@ -2097,6 +2142,7 @@ function rEch(){
   var box=$('ech_box');if(!box)return;
   var L=D.ech.filter(function(x){if(!x.d)return false;var j=jours(x.d);return j<=30&&j>=-14}).map(function(x){return {t:x.t,d:x.d,note:x.note,c:x.c,k:'ech'}});
   try{(JSON.parse(localStorage.getItem('koweb-chiffres'))||{charges:[]}).charges.forEach(function(x){if(x.an&&!x.fin&&x.d){var t=new Date(),y=t.getFullYear(),nx=y+x.d.slice(4);if(jours(nx)<-3)nx=(y+1)+x.d.slice(4);if(nx<x.d)nx=x.d;var jj=jours(nx);if(jj<=10&&jj>=-3)L.push({t:'🔁 Prélèvement annuel : '+x.lib+' ('+String(x.mt).replace('.',',')+' €)',d:nx,note:'Prévois-le dans ton mois. Garde-le ou résilie-le avant cette date.',k:'renouv'})}if(x.ren&&!x.fin){var j=jours(x.ren);if(j<=10&&j>=-3)L.push({t:'🔁 Renouvellement : '+x.lib+' ('+String(x.mt).replace('.',',')+' €)',d:x.ren,note:'Garde-le ou résilie-le avant cette date.',k:'renouv'})}})}catch(e){}
+  try{if(window.KCOMPTES){var ms=KCOMPTES.moisSalaire(),t0=new Date(),mc=t0.getFullYear()+'-'+String(t0.getMonth()+1).padStart(2,'0');if(ms===mc&&!KCOMPTES.fait(ms)){var sn=+(((JSON.parse(localStorage.getItem('koweb-chiffres'))||{}).salaires||{})[ms]||{}).net||0;L.push({t:'💰 Salaire versé : fais ta répartition',d:mc+'-'+String(t0.getDate()).padStart(2,'0'),note:'Projets '+(Math.round(sn*15)/100).toLocaleString('fr-FR')+' € · Investir '+(Math.round(sn*15)/100).toLocaleString('fr-FR')+' € · Dettes ou épargne '+(Math.round(sn*10)/100).toLocaleString('fr-FR')+' €. Détails dans Mes comptes.',k:'sal'})}}}catch(e){}
   try{var VF=((JSON.parse(localStorage.getItem('koweb-chiffres'))||{}).ventes||[]).filter(function(v){return v.cat==='Prestation de service'&&!v.facture&&v.d>='2026-01-01'}).sort(function(a,b){return a.d.localeCompare(b.d)});
     if(VF.length)L.push({t:'🧾 '+VF.length+' facture'+(VF.length>1?'s':'')+' manquante'+(VF.length>1?'s':''),d:VF[0].d,note:VF.slice(0,3).map(function(v){return (v.client||String(v.note||'').split(' · ')[0])+' · '+String(v.mt).replace('.',',')+' € · '+(+v.d.slice(8,10))+' '+['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][+v.d.slice(5,7)-1]}).join(' — ')+(VF.length>3?' — …':'')+'. Ajoute le n° dans Mes prestations (Virements reçus) ou Mes ventes.',k:'fact'})}catch(e){}
   try{(JSON.parse(localStorage.getItem('koweb-chiffres'))||{}).prest.forEach(function(p){p.ech.forEach(function(e,i){if(!e.regle&&e.d&&jours(e.d)<0)L.push({t:'💸 Paiement en retard : '+p.cliente+' · '+String(e.mt).replace('.',',')+' €',d:e.d,note:p.produit+(p.ech.length>1?' · paiement '+(i+1)+'/'+p.ech.length:'')+(e.env?'':' · facture pas encore envoyée'),k:'retard'})})})}catch(e){}
@@ -2114,7 +2160,7 @@ function rEch(){
   if(cm){var nf=ETAPES.filter(function(e){return CK[e.k]}).length;
     h+='<div class="ech compta"><span class="ej">'+nf+' / '+ETAPES.length+'</span><div><b>🧮 Ma compta '+de(nm)+esc(nm)+'</b><small>À faire dès le 1er du mois : coche au fur et à mesure.</small><div class="ckl">'+ETAPES.map(function(e){var lien='';if(e.l){if(EDIT===e.l)lien='<span class="ckin"><input class="ns" id="ck_url" placeholder="Colle le lien de '+esc(LNOM[e.l])+'" value="'+esc(LK[e.l]||'')+'"><span class="cklk" id="ck_ok">OK</span></span>';else if(LK[e.l])lien='<span class="cklk" data-open="'+e.l+'">↗ Ouvrir '+esc(LNOM[e.l])+'</span><span class="ckedit" data-edit="'+e.l+'" title="Modifier le lien">✎</span>';else lien='<span class="cklk add" data-edit="'+e.l+'">+ Ajouter le lien</span>'}return '<div class="ckline"><label class="ckr'+(CK[e.k]?' ckok':'')+'"><input type="checkbox" class="ns" data-ck="'+e.k+'"'+(CK[e.k]?' checked':'')+'> '+esc(e.t)+'</label>'+lien+'</div>'}).join('')+'</div></div></div>'}
   L.forEach(function(x){var j=jours(x.d),cl=x.k==='anniv'?'anniv':x.k==='retard'||x.k==='fact'?'urg':j<0?'pass':j<=7?'urg':'proche';
-    h+='<div class="ech '+cl+'"><span class="ej">'+(x.k==='fact'?'À compléter':j<0?(x.k==='retard'?'En retard':'Passée'):j===0?'Aujourd\'hui':j===1?'Demain':'J-'+j)+'</span><div><b>'+esc(x.t)+'</b><small>'+esc(dfr(x.d))+(x.k==='ech'?(x.c?' · ✓ confirmée':' · à confirmer'):'')+'</small>'+(x.note?'<small class="en">'+esc(x.note)+'</small>':'')+'</div></div>'});
+    h+='<div class="ech '+cl+'"><span class="ej">'+(x.k==='sal'?'Ce mois-ci':x.k==='fact'?'À compléter':j<0?(x.k==='retard'?'En retard':'Passée'):j===0?'Aujourd\'hui':j===1?'Demain':'J-'+j)+'</span><div><b>'+esc(x.t)+'</b><small>'+esc(dfr(x.d))+(x.k==='ech'?(x.c?' · ✓ confirmée':' · à confirmer'):'')+'</small>'+(x.note?'<small class="en">'+esc(x.note)+'</small>':'')+'</div></div>'});
   box.innerHTML=h;
   box.querySelectorAll('[data-ck]').forEach(function(c){c.onchange=function(){var a=D.compta[mk]=D.compta[mk]||{};a[c.dataset.ck]=c.checked;save();rEch()}});
   box.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){var u=(D.liensCompta[b.dataset.open]||'').trim();if(!/^https?:\/\//i.test(u))u='https://'+u;var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}});
@@ -2446,6 +2492,9 @@ function rCharges(){
   var h=barreMois('c');h+=boutonRevolut()+boutonImport();
   var abo=L.filter(function(x){return x.c.rec||x.c.couvre||x.c.cat==='Outils et abonnements'}).reduce(function(s,x){return s+num(x.c.mt)},0),autres=tot-abo,frM=fraisDu(M),totAll=tot+sal+frM,ca=totalVentes(M);
   h+='<div class="chk chk6"><div><span>Mes abonnements</span><b>'+dep(abo)+'</b><small>outils et abonnements du mois</small></div><div><span>Autres paiements</span><b>'+dep(autres)+'</b><small>hors abonnements</small></div><div class="chsalk"><span>Mon salaire</span><b>'+dep(SO.net)+'</b><small>Charges sociales : '+dep(SO.cot)+'</small></div><div><span>Total de mes charges</span><b>'+dep(totAll)+'</b><small>abonnements + paiements + salaire'+(frM?' + frais ('+eur(frM,1)+')':'')+'</small></div><div><span>Mon CA du mois</span><b>'+eur(ca,1)+'</b><small>encaissé</small></div><div><span>Ce qui me reste</span><b class="'+(ca-totAll<0?'neg':'pos')+'">'+eur(ca-totAll,1)+'</b><small>CA − total de mes charges</small></div></div>';
+  /* réserve impôts : un pourcentage de chaque encaissement à mettre de côté */
+  C.reserve=C.reserve||{};var rp=num(C.reserve.pc),rm=ca*rp/100,rf=!!(C.reserve.fait||{})[M];
+  h+='<div class="chtab chres"><div class="chft">🏛️ Ma réserve impôts</div><div class="chrow"><label>Pourcentage à mettre de côté<input class="ns" id="r_pc" inputmode="decimal" value="'+(C.reserve.pc!==undefined&&C.reserve.pc!==''?String(C.reserve.pc).replace('.',','):'')+'" placeholder="Ex. : 20 (à voir avec ton comptable)"></label>'+(rp?'<div class="chresv"><span>À mettre de côté pour '+esc(nomMois(M,1))+'</span><b>'+eur(rm,1)+'</b><small>'+String(rp).replace('.',',')+' % de '+eur(ca,1)+' encaissés</small></div><label class="cpfait"><input type="checkbox" class="ns" id="r_fait"'+(rf?' checked':'')+'> Je l\'ai mis de côté sur mon compte réserve</label>':'')+'</div><small class="chh">Un compte à part chez Revolut où tu ranges ce montant chaque mois : l\'argent des impôts n\'est jamais dépensé par erreur. Le bon pourcentage dépend de ta situation : demande-le à ton comptable.</small></div>';
   h+='<div class="chform"><div class="chft">Ajouter une charge</div><div class="chrow">'+
      '<label>Date (jour de prélèvement)<input type="date" id="c_d" value="'+auj()+'"></label>'+
      '<label class="wide">Libellé<input id="c_l" placeholder="Ex. : Canva"></label>'+
@@ -2476,6 +2525,7 @@ function rCharges(){
   box.innerHTML=h;
   box.querySelectorAll('.salin').forEach(function(x){x.onchange=function(){var o=C.salaires[x.dataset.m]=C.salaires[x.dataset.m]||{};o[x.dataset.k]=num(x.value);save();var t=[0,0];Object.keys(C.salaires).forEach(function(k){if(k.slice(0,4)===y){t[0]+=num(C.salaires[k].net);t[1]+=num(C.salaires[k].cot)}});box.querySelector('[data-st="'+x.dataset.m+'"]').textContent=eur(num(o.net)+num(o.cot),1);$('sal_tn').textContent=eur(t[0],1);$('sal_tc').textContent=eur(t[1],1);$('sal_tt').textContent=eur(t[0]+t[1],1)}});
   $('c_exp').onclick=function(){exporteBilan(y)};
+  $('r_pc').onchange=function(){C.reserve.pc=this.value.trim()===''?'':num(this.value);save();rCharges()};var rfa=$('r_fait');if(rfa)rfa.onchange=function(){C.reserve.fait=C.reserve.fait||{};C.reserve.fait[M]=rfa.checked;save()};
   $('c_add').onclick=function(){
     var mt=num($('c_mt').value),l=$('c_l').value.trim();if(!l){$('c_l').focus();$('c_l').classList.add('bad');return}if(!mt){$('c_mt').focus();$('c_mt').classList.add('bad');return}
     C.charges.push({id:uid(),d:$('c_d').value||auj(),lib:l,mt:mt,cat:$('c_c').value,rec:$('c_f').value!=='une',an:$('c_f').value==='an',fin:null,ren:$('c_ren').value||''});
@@ -2981,7 +3031,7 @@ var b=document.querySelector('#v-nl .nlban');if(b)monte(b,'newsletter');
 <script>
 (function(){
 /* Version affichée sous la date (heure de ton ordinateur) */
-var V='2026-12-02T17:44:00Z';
+var V='2026-12-03T09:24:00Z';
 var c=document.querySelector('#hd .clk');if(!c)return;
 var d=new Date(V),t=isNaN(d)?V:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).replace(':','h');
 var s=document.createElement('div');s.className='kver';s.textContent='Version du '+t;c.insertAdjacentElement('afterend',s);
@@ -2995,4 +3045,259 @@ var s=document.createElement('div');s.className='kver';s.textContent='Version du
 <style>.chk.chk6{grid-template-columns:repeat(6,1fr)!important}@media(max-width:1200px){.chk.chk6{grid-template-columns:repeat(3,1fr)!important}}</style>
 <style>.chk small .rouge,.chk small .vert{font:inherit;font-weight:700;text-transform:none;letter-spacing:inherit;display:inline}</style>
 <style>em.objplus{color:#3B6D11;font-weight:800}</style>
+<script>
+(function(){
+/* Mes investissements (perso) : à part de la compta de Koweb */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(v){v=String(v==null?'':v).replace(/[\s €]/g,'').replace(',','.');var n=parseFloat(v);return isNaN(n)?0:n}
+function eur(n){return (Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+function auj(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+var MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function dl(d){return d?(+d.slice(8,10))+' '+MO[+d.slice(5,7)-1]+' '+d.slice(0,4):''}
+var K='koweb-invest',I;try{I=JSON.parse(localStorage.getItem(K))}catch(e){}I=I||{};I.ops=I.ops||[];I.val=I.val||{};
+function save(){try{localStorage.setItem(K,JSON.stringify(I))}catch(e){}}
+var TYPES=[['achat','Achat'],['vente','Vente'],['div','Dividende'],['verse','Versement sur le compte']];
+function tnom(t){return (TYPES.filter(function(x){return x[0]===t})[0]||['',t])[1]}
+/* colonne de gauche : section « Mon perso » */
+var hs=[].slice.call(document.querySelectorAll('#sideF .sh')).filter(function(h){return h.textContent.trim()==='Mes chiffres'})[0];if(!hs)return;
+var ls=hs.nextElementSibling;
+var sh=document.createElement('div');sh.className='sh sec2';sh.innerHTML='<div class="st">Mon perso</div>';
+var l2=document.createElement('div');l2.className='ls';
+l2.innerHTML='<span class="lk prod ivw" title="Mes investissements"><span class="ic emo" style="background:#0F6E56;color:#fff">📈</span><span class="nm">Mes investissements<small>Bourse · hors compta Koweb</small></span></span>';
+ls.insertAdjacentElement('afterend',l2);ls.insertAdjacentElement('afterend',sh);
+var row=l2.firstChild;
+var vp=$('v-param'),sec=document.createElement('section');sec.className='view';sec.id='v-inv';sec.hidden=true;
+sec.innerHTML='<div class="soon param"><h3 class="pt">📈 Mes investissements</h3><p class="phelp">Ton argent perso placé en bourse. Rien ici ne compte dans les chiffres de Koweb Limited (ventes, charges, bilan).</p><div id="iv_c"></div></div>';
+vp.parentNode.insertBefore(sec,vp);
+row.onclick=function(){document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-inv'});document.querySelectorAll('.puce,#gear,#sideF .lk').forEach(function(p){p.classList.remove('on')});row.classList.add('on');rInv();window.scrollTo(0,0)};
+document.querySelectorAll('.puce,#gear,#sideF .lk,#hd .klogo').forEach(function(p){if(p!==row)p.addEventListener('click',function(){row.classList.remove('on')})});
+function positions(){var P={};I.ops.slice().sort(function(a,b){return a.d.localeCompare(b.d)}).forEach(function(o){if(o.type!=='achat'&&o.type!=='vente')return;var k=(o.titre||'').trim();if(!k)return;var p=P[k]=P[k]||{titre:k,qte:0,inv:0};
+  if(o.type==='achat'){p.qte+=num(o.qte);p.inv+=num(o.mt)+num(o.frais)}else{var q=num(o.qte),pm=p.qte?p.inv/p.qte:0;if(q&&p.qte){p.inv-=pm*Math.min(q,p.qte);p.qte-=q}else p.inv-=num(o.mt)}});
+  return Object.keys(P).map(function(k){return P[k]}).filter(function(p){return p.qte>0.0000001||Math.abs(p.inv)>0.005})}
+function rInv(){
+  var box=$('iv_c');if(!box)return;var y=auj().slice(0,4);
+  var ach=0,ven=0,div=0,fr=0,ver=0,divY=0;I.ops.forEach(function(o){var m=num(o.mt);if(o.type==='achat')ach+=m;if(o.type==='vente')ven+=m;if(o.type==='div'){div+=m;if(o.d.slice(0,4)===y)divY+=m}if(o.type==='verse')ver+=m;fr+=num(o.frais)});
+  var P=positions(),vtot=0,itot=0,tousVal=P.length>0;P.forEach(function(p){itot+=p.inv;var v=I.val[p.titre];if(v===undefined||v==='')tousVal=false;else vtot+=num(v)});
+  var h='<div class="chk"><div><span>Total versé sur le compte</span><b>'+eur(ver)+'</b></div><div><span>Investi en ce moment</span><b>'+eur(itot)+'</b><small>achats − ventes, frais compris</small></div><div><span>Dividendes '+y+'</span><b class="pos">'+eur(divY)+'</b><small>'+eur(div)+' au total</small></div><div><span>Frais payés</span><b class="'+(fr?'neg':'')+'">'+(fr?'-':'')+eur(fr)+'</b></div>'+(tousVal?'<div><span>Valeur actuelle</span><b>'+eur(vtot)+'</b><small class="'+(vtot-itot<0?'neg':'pos')+'">'+(vtot-itot>=0?'+':'')+eur(vtot-itot)+' ('+String(itot?Math.round((vtot-itot)/itot*1000)/10:0).replace('.',',')+' %)</small></div>':'')+'</div>';
+  h+='<div class="chform"><div class="chft">Ajouter une opération</div><div class="chrow">'+
+   '<label>Date<input type="date" id="iv_d" value="'+auj()+'"></label>'+
+   '<label>Type<select id="iv_t">'+TYPES.map(function(t){return '<option value="'+t[0]+'">'+t[1]+'</option>'}).join('')+'</select></label>'+
+   '<label class="wide">Titre ou ETF<input id="iv_ti" list="iv_dl" placeholder="Ex. : ETF MSCI World"><datalist id="iv_dl">'+P.map(function(p){return '<option value="'+esc(p.titre)+'">'}).join('')+'</datalist></label>'+
+   '<label>Quantité<input id="iv_q" inputmode="decimal" placeholder="Facultatif"></label>'+
+   '<label>Montant (€)<input id="iv_m" inputmode="decimal" placeholder="Ex. : 150"></label>'+
+   '<label>Frais (€)<input id="iv_f" inputmode="decimal" placeholder="Facultatif"></label>'+
+   '<label>Plateforme<input id="iv_p" placeholder="Facultatif"></label>'+
+   '<span class="chadd" id="iv_add">Ajouter</span></div><small class="chh">Pour un dividende ou un versement, le titre et la quantité sont facultatifs.</small></div>';
+  h+='<div class="chtab"><div class="chft">Mes placements</div>'+(P.length?'<table><tr><th>Titre</th><th class="r">Quantité</th><th class="r">Investi</th><th class="r">Prix moyen</th><th class="r">Valeur actuelle</th><th class="r">+/−</th></tr>'+P.map(function(p){var v=I.val[p.titre],has=v!==undefined&&v!=='',d=has?num(v)-p.inv:0;return '<tr><td><b>'+esc(p.titre)+'</b></td><td class="r">'+(p.qte?Math.round(p.qte*10000)/10000:'–')+'</td><td class="r">'+eur(p.inv)+'</td><td class="r">'+(p.qte?eur(p.inv/p.qte):'–')+'</td><td class="r"><input class="ns ivval" data-iv="'+esc(p.titre)+'" inputmode="decimal" value="'+(has?String(v).replace('.',','):'')+'" placeholder="À taper"></td><td class="r '+(has?(d<0?'neg':'pos'):'')+'">'+(has?(d>=0?'+':'')+eur(d):'–')+'</td></tr>'}).join('')+'</table><small class="chh">« Valeur actuelle » : tape ce que vaut la ligne aujourd\'hui (tu le vois sur ta plateforme) pour suivre tes plus ou moins-values.</small>':'<p class="chvide">Aucun placement pour l\'instant.</p>')+'</div>';
+  var L=I.ops.slice().sort(function(a,b){return b.d.localeCompare(a.d)});
+  h+='<div class="chtab"><div class="chft">Mes opérations</div>'+(L.length?'<table><tr><th>Date</th><th>Type</th><th>Titre</th><th class="r">Quantité</th><th class="r">Montant</th><th class="r">Frais</th><th>Plateforme</th><th></th></tr>'+L.map(function(o){return '<tr><td>'+esc(dl(o.d))+'</td><td><span class="chtag ivt-'+o.type+'">'+esc(tnom(o.type))+'</span></td><td>'+esc(o.titre||'')+'</td><td class="r">'+(o.qte?esc(String(o.qte).replace('.',',')):'')+'</td><td class="r"><b>'+eur(num(o.mt))+'</b></td><td class="r">'+(num(o.frais)?eur(num(o.frais)):'')+'</td><td>'+esc(o.pf||'')+'</td><td class="r"><span class="chdel" data-ivdel="'+o.id+'">Supprimer</span></td></tr>'}).join('')+'</table>':'<p class="chvide">Aucune opération notée.</p>')+'</div>';
+  box.innerHTML=h;
+  $('iv_add').onclick=function(){var m=num($('iv_m').value);if(!m){$('iv_m').classList.add('bad');$('iv_m').focus();return}
+    var t=$('iv_t').value,ti=$('iv_ti').value.trim();if((t==='achat'||t==='vente')&&!ti){$('iv_ti').classList.add('bad');$('iv_ti').focus();return}
+    I.ops.push({id:'iv'+Date.now().toString(36),d:$('iv_d').value||auj(),type:t,titre:ti,qte:num($('iv_q').value)||'',mt:m,frais:num($('iv_f').value)||'',pf:$('iv_p').value.trim()});save();rInv()};
+  box.querySelectorAll('[data-ivdel]').forEach(function(b){b.onclick=function(){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Sûre ?';return}I.ops=I.ops.filter(function(o){return o.id!==b.dataset.ivdel});save();rInv()}});
+  box.querySelectorAll('[data-iv]').forEach(function(x){x.onchange=function(){var v=x.value.trim();if(v==='')delete I.val[x.dataset.iv];else I.val[x.dataset.iv]=num(v);save();rInv()};x.onkeydown=function(e){if(e.key==='Enter')x.blur()}});
+}
+})();
+</script>
+<style>.ivval{width:110px;border:1px solid #D7DEDC;border-radius:8px;padding:5px 8px;font:14px 'Karla',sans-serif;text-align:right}.chtag.ivt-achat{background:#E1F5EE;color:#0F6E56}.chtag.ivt-vente{background:#EEEDFE;color:#3C3489}.chtag.ivt-div{background:#EAF3DE;color:#3B6D11}.chtag.ivt-verse{background:#F1EFE8;color:#5F5E5A}</style>
+<script>
+(function(){
+/* Paramètres : mot de passe */
+var $=function(i){return document.getElementById(i)};if(!window.KCOFFRE)return;
+var pv=$('v-param'),b1=pv&&pv.querySelector('.pbox');if(!b1)return;
+var bx=document.createElement('div');bx.className='pbox';bx.id='p_mdp';b1.insertAdjacentElement('beforebegin',bx);
+function r(){
+  if(KCOFFRE.actif()){bx.innerHTML='<div class="pbt">🔒 Mon mot de passe</div><p class="phelp">Ton tableau de bord est protégé : tes données sont chiffrées sur ton ordinateur, et le mot de passe est demandé à chaque ouverture de l\'appli.</p><div class="prow"><span class="pbtn" id="m_lock">🔒 Verrouiller maintenant</span><span class="pbtn gh" id="m_chg">Changer le mot de passe</span><span class="pbtn warn" id="m_off">Retirer le mot de passe</span></div><div id="m_form"></div><p class="pmsg" id="m_msg"></p>';
+    $('m_lock').onclick=function(){KCOFFRE.verrouille()};
+    $('m_off').onclick=function(){var b=$('m_off');if(!b.dataset.s){b.dataset.s=1;b.textContent='Sûre ? Tes données ne seront plus chiffrées';return}KCOFFRE.retire()};
+    $('m_chg').onclick=function(){form(true)};
+  }else{bx.innerHTML='<div class="pbt">🔒 Mon mot de passe</div><p class="phelp">Protège ton tableau de bord : le mot de passe sera demandé à chaque ouverture de l\'appli, et tes données seront chiffrées sur ton ordinateur (illisibles sans lui).<br><b>Important :</b> télécharge d\'abord une sauvegarde ci-dessous. Si tu oublies ton mot de passe, personne ne pourra récupérer tes données, sauf avec cette sauvegarde.</p><div id="m_form"></div><p class="pmsg" id="m_msg"></p>';form(false)}
+}
+function form(chg){$('m_form').innerHTML='<div class="prow"><input type="password" class="ns pin" id="m_a" placeholder="'+(chg?'Nouveau mot de passe':'Mot de passe')+'" autocomplete="new-password"><input type="password" class="ns pin" id="m_b" placeholder="Retape-le" autocomplete="new-password"><span class="pbtn" id="m_ok">'+(chg?'Changer':'Activer le mot de passe')+'</span></div>';
+  $('m_ok').onclick=function(){var a=$('m_a').value,b=$('m_b').value;if(a.length<6){$('m_msg').textContent='⚠️ 6 caractères minimum.';return}if(a!==b){$('m_msg').textContent='⚠️ Les deux mots de passe ne sont pas identiques.';return}
+    $('m_msg').textContent='Chiffrement en cours…';
+    if(chg){/* on déchiffre en mémoire puis on rechiffre avec le nouveau */sessionStorage.setItem('koweb-nouveau',a);KCOFFRE.retire()}else KCOFFRE.active(a)}}
+var nv=sessionStorage.getItem('koweb-nouveau');if(nv&&!KCOFFRE.actif()){sessionStorage.removeItem('koweb-nouveau');KCOFFRE.active(nv);return}
+r();
+})();
+</script>
+<style>#p_mdp .pin{border:1px solid #D7DEDC;border-radius:9px;padding:9px 10px;font:14px 'Karla',sans-serif;min-width:200px}</style>
+<script>
+(function(){
+/* Mes comptes (perso) : comptes, versements automatiques, répartition du salaire selon ta règle */
+var $=function(i){return document.getElementById(i)};if(!window.KCH)return;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(v){v=String(v==null?'':v).replace(/[\s €]/g,'').replace(',','.');var n=parseFloat(v);return isNaN(n)?0:n}
+function eur(n){return (Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+var MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function mk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+var K='koweb-comptes',A;try{A=JSON.parse(localStorage.getItem(K))}catch(e){}A=A||{};A.cpt=A.cpt||[];A.fait=A.fait||{};
+function save(){try{localStorage.setItem(K,JSON.stringify(A))}catch(e){}}
+var ENV=[['ess','Essentiel',0.55,'Loyer, courses, transport : le maximum à dépenser','#5F5E5A'],['pla','Plaisir',0.05,'À dépenser sans culpabiliser','#D4537E'],['sec','Dettes ou épargne',0.10,'Rembourser tes dettes, sinon mettre de côté ou investir','#185FA5'],['pro','Projets',0.15,'Voiture, maison, vacances…','#BA7517'],['inv','Investir',0.15,'Construire ta richesse sur le long terme','#0F6E56']];
+var TYPES=[['courant','Compte courant','ess'],['pel','Plan épargne logement (PEL)','pro'],['lep','Livret d\'épargne populaire (LEP)','sec'],['per','Plan épargne retraite (PER)','inv'],['av','Assurance vie','inv'],['pea','PEA','inv'],['autre','Autre','sec']];
+function tnom(t){return (TYPES.filter(function(x){return x[0]===t})[0]||['',t])[1]}
+function enom(e){return (ENV.filter(function(x){return x[0]===e})[0]||['',e])[1]}
+/* mois du salaire : ce mois-ci s'il est versé, sinon le dernier versé */
+function moisSalaire(){var S=KCH.data().salaires||{},m=mk(new Date());return num((S[m]||{}).net)>0?m:null}
+window.KCOMPTES={moisSalaire:moisSalaire,fait:function(m){return !!A.fait[m]},regle:function(){return ENV}};
+/* colonne : sous « Mon perso » */
+var iv=document.querySelector('#sideF .ivw');if(!iv)return;
+var row=document.createElement('span');row.className='lk prod cpw';row.title='Mes comptes';
+row.innerHTML='<span class="ic emo" style="background:#185FA5;color:#fff">🏦</span><span class="nm">Mes comptes<small>Épargne et répartition du salaire</small></span>';
+iv.insertAdjacentElement('beforebegin',row);
+var vp=$('v-inv'),sec=document.createElement('section');sec.className='view';sec.id='v-cpt';sec.hidden=true;
+sec.innerHTML='<div class="soon param"><h3 class="pt">🏦 Mes comptes</h3><p class="phelp">Ton argent perso : tes comptes, tes versements automatiques, et la répartition de ton salaire selon ta règle (55 / 5 / 10 / 15 / 15). Rien ici ne compte dans les chiffres de Koweb Limited.</p><div id="cp_c"></div></div>';
+vp.parentNode.insertBefore(sec,vp);
+row.onclick=function(){document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-cpt'});document.querySelectorAll('.puce,#gear,#sideF .lk').forEach(function(p){p.classList.remove('on')});row.classList.add('on');rCpt();window.scrollTo(0,0)};
+window.KCOMPTES.ouvre=function(){row.click()};
+document.querySelectorAll('.puce,#gear,#sideF .lk,#hd .klogo').forEach(function(p){if(p!==row)p.addEventListener('click',function(){row.classList.remove('on')})});
+function valeurPEA(){try{var I=JSON.parse(localStorage.getItem('koweb-invest'))||{},v=0,ok=false;var P={};(I.ops||[]).forEach(function(o){if(o.type==='achat'){P[o.titre]=(P[o.titre]||0)+num(o.mt)+num(o.frais)}if(o.type==='vente'){P[o.titre]=(P[o.titre]||0)-num(o.mt)}});Object.keys(P).forEach(function(t){var x=(I.val||{})[t];v+=(x!==undefined&&x!=='')?num(x):Math.max(0,P[t]);ok=true});return ok?v:null}catch(e){return null}}
+function rCpt(){
+  var box=$('cp_c');if(!box)return;var t0=new Date(),m=mk(t0),S=KCH.data().salaires||{},so=S[m]||{},has=so.net!==undefined&&so.net!=='',sal=num(so.net),nm=MO[+m.slice(5)-1]+' '+m.slice(0,4);
+  var prevu={},vauto=0;A.cpt.forEach(function(c){prevu[c.env]=(prevu[c.env]||0)+num(c.vers);vauto+=num(c.vers)});
+  /* argent dispo / bloqué / placé */
+  var pea=valeurPEA(),G={dispo:0,bloque:0,place:0};
+  function grp(t){return t==='pel'||t==='per'?'bloque':(t==='av'||t==='pea'?'place':'dispo')}
+  A.cpt.forEach(function(c){var v=(c.type==='pea'&&c.solde===''&&pea!=null)?pea:num(c.solde);G[grp(c.type)]+=v});
+  var aPEA=A.cpt.some(function(c){return c.type==='pea'});if(!aPEA&&pea!=null)G.place+=pea;
+  var tot=G.dispo+G.bloque+G.place;
+  var h='<div class="chk"><div><span>Argent dispo</span><b>'+eur(G.dispo)+'</b><small>compte courant, livrets</small></div><div><span>Argent bloqué</span><b>'+eur(G.bloque)+'</b><small>PEL, PER</small></div><div><span>Argent placé</span><b>'+eur(G.place)+'</b><small>assurance vie, PEA, bourse</small></div><div><span>Mon patrimoine</span><b>'+eur(tot)+'</b><small>'+A.cpt.length+' compte'+(A.cpt.length>1?'s':'')+'</small></div></div>';
+  /* fenêtre de recommandations : se met à jour dès que le salaire du mois est tapé */
+  h+='<div class="chtab cprep"><div class="chft">💡 Mes recommandations de '+esc(nm)+'</div><div class="chrow"><label>Mon salaire net de '+esc(MO[+m.slice(5)-1])+' (€)<input class="ns" id="cp_sal" inputmode="decimal" value="'+(has?String(so.net).replace('.',','):'')+'" placeholder="0 si pas de salaire ce mois-ci"></label></div>';
+  if(!has){h+='<p class="chvide">Tape ton salaire du mois (ou 0 si tu ne t\'es pas versé de salaire) : tout se calcule tout de suite.</p>'}
+  else if(!sal){h+='<div class="cpno"><b>Pas de salaire ce mois-ci.</b><br>'+(vauto?'Tes versements automatiques (<b>'+eur(vauto)+'</b> par mois) vont puiser dans ton argent dispo ('+eur(G.dispo)+'). Si c\'est serré, mets-les en pause ce mois-ci.':'Aucun versement automatique prévu : rien ne part de ton compte.')+'<br>Garde ton argent dispo pour l\'essentiel, et ne touche à ton épargne de sécurité qu\'en cas de besoin.</div>'}
+  else{h+='<table><tr><th>Enveloppe</th><th class="r">Règle</th><th class="r">Conseillé</th><th class="r">Tes versements auto</th><th>Ce que ça donne</th></tr>'+ENV.map(function(e){var c=sal*e[2],p=prevu[e[0]]||0,d=c-p,msg;
+      if(e[0]==='ess'||e[0]==='pla')msg='<span class="cpm">Maximum à dépenser : <b>'+eur(c)+'</b></span>';
+      else if(!p)msg='<span class="cpm warn">Rien de prévu : mets <b>'+eur(c)+'</b> de côté</span>';
+      else if(Math.abs(d)<1)msg='<span class="cpm ok">✓ Pile ce qu\'il faut</span>';
+      else if(d>0)msg='<span class="cpm warn">Tu peux ajouter <b>'+eur(d)+'</b></span>';
+      else msg='<span class="cpm">Tu mets <b>'+eur(-d)+'</b> de plus que la règle</span>';
+      return '<tr><td><span class="cpdot" style="background:'+e[4]+'"></span><b>'+esc(e[1])+'</b><br><small class="cls">'+esc(e[3])+'</small></td><td class="r">'+Math.round(e[2]*100)+' %</td><td class="r"><b>'+eur(c)+'</b></td><td class="r">'+(e[0]==='ess'||e[0]==='pla'?'–':eur(p))+'</td><td>'+msg+'</td></tr>'}).join('')+'</table>'+
+      (vauto>sal*0.45?'<p class="cpm warn">⚠️ Tes versements automatiques ('+eur(vauto)+') dépassent ce que ta règle met de côté ('+eur(sal*0.45)+') : ils vont réduire ton budget essentiel.</p>':'')+
+      '<label class="cpfait"><input type="checkbox" class="ns" id="cp_fait"'+(A.fait[m]?' checked':'')+'> J\'ai fait ma répartition de '+esc(nm)+'</label>'}
+  h+='<small class="chh">Ta règle : 55 % essentiel · 5 % plaisir · 10 % dettes ou épargne · 15 % projets · 15 % investir, appliquée à ton salaire net. Ce n\'est pas un conseil financier personnalisé. Le salaire tapé ici est le même que dans « Mes salaires » (Mes charges).</small></div>';
+  /* épargne de sécurité : X mois de dépenses essentielles */
+  var secu=A.cpt.filter(function(c){return c.env==='sec'}).reduce(function(s,c){return s+num(c.solde)},0),nbm=A.mois||3,ess=A.ess!==undefined&&A.ess!==''?num(A.ess):(sal*0.55),obj=ess*nbm,pc=obj?Math.round(secu/obj*100):0;
+  h+='<div class="chtab cpsec"><div class="chft">🛟 Mon épargne de sécurité</div><p class="chh">De quoi tenir plusieurs mois si tout s\'arrête. Elle compte les soldes de tes comptes rangés dans l\'enveloppe « Dettes ou épargne ».</p><div class="chrow"><label>Combien de mois<select class="ns" id="cp_nm">'+[3,4,5,6].map(function(x){return '<option'+(x===nbm?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label><label>Mes dépenses essentielles / mois (€)<input class="ns" id="cp_ess" inputmode="decimal" value="'+(A.ess!==undefined&&A.ess!==''?String(A.ess).replace('.',','):'')+'" placeholder="'+(sal?'Par défaut 55 % du salaire : '+eur(sal*0.55):'Ex. : 900')+'"></label></div>'+
+    (obj?'<div class="objn"><b>'+eur(secu)+'</b><span>sur '+eur(obj)+' ('+nbm+' mois)</span><em class="'+(pc>=100?'objplus':'')+'">'+pc+' %'+(pc>=100?' 🎉':'')+'</em></div><div class="objbar"><i style="width:'+Math.min(100,pc)+'%"></i></div><p class="cpm '+(pc>=100?'ok':'warn')+'">'+(pc>=100?'✓ Ton épargne de sécurité est complète.':'Il te manque <b>'+eur(obj-secu)+'</b>.')+'</p>':'<p class="chvide">Indique tes dépenses essentielles pour voir ton objectif.</p>')+'</div>';
+
+  h+='<div class="chtab"><div class="chft">Mes comptes</div>'+(A.cpt.length?'<table><tr><th>Compte</th><th>Type</th><th class="r">Solde</th><th class="r">Versement auto / mois</th><th>Enveloppe</th><th></th></tr>'+A.cpt.map(function(c){var sp=c.type==='pea'&&c.solde===''&&pea!=null;return '<tr><td><input class="ns cpin" data-c="'+c.id+'" data-k="nom" value="'+esc(c.nom)+'"></td><td>'+esc(tnom(c.type))+'</td><td class="r"><input class="ns cpin r" data-c="'+c.id+'" data-k="solde" inputmode="decimal" value="'+esc(String(c.solde).replace('.',','))+'" placeholder="'+(sp?eur(pea)+' (bourse)':'0')+'"></td><td class="r"><input class="ns cpin r" data-c="'+c.id+'" data-k="vers" inputmode="decimal" value="'+esc(String(c.vers).replace('.',','))+'" placeholder="0"></td><td><select class="ns cpin" data-c="'+c.id+'" data-k="env">'+ENV.map(function(e){return '<option value="'+e[0]+'"'+(c.env===e[0]?' selected':'')+'>'+e[1]+'</option>'}).join('')+'</select></td><td class="r"><span class="chdel" data-cdel="'+c.id+'">Supprimer</span></td></tr>'}).join('')+'</table>':'<p class="chvide">Ajoute tes comptes ci-dessous.</p>')+
+   '<div class="chrow cpadd"><label>Type<select id="cp_t">'+TYPES.map(function(t){return '<option value="'+t[0]+'">'+t[1]+'</option>'}).join('')+'</select></label><label class="wide">Nom<input id="cp_n" placeholder="Ex. : Livret de la banque postale"></label><label>Solde (€)<input id="cp_s" inputmode="decimal" placeholder="Facultatif"></label><label>Versement auto / mois (€)<input id="cp_v" inputmode="decimal" placeholder="0"></label><span class="chadd" id="cp_add">Ajouter</span></div>'+
+   '<small class="chh">L\'enveloppe dit à quoi sert l\'argent versé sur ce compte (PEL → Projets, LEP → Dettes ou épargne, PER / assurance vie / PEA → Investir). Tu peux la changer. Pour ton PEA, laisse le solde vide : il reprend la valeur de « Mes investissements ».</small></div>';
+  box.innerHTML=h;
+  $('cp_sal').onchange=function(){var C=KCH.data();C.salaires=C.salaires||{};var o=C.salaires[m]=C.salaires[m]||{};var v=this.value.trim();if(v==='')delete o.net;else o.net=num(v);KCH.save();rCpt()};$('cp_sal').onkeydown=function(e){if(e.key==='Enter')this.blur()};
+  $('cp_nm').onchange=function(){A.mois=+this.value;save();rCpt()};$('cp_ess').onchange=function(){A.ess=this.value.trim()===''?'':num(this.value);save();rCpt()};
+  var f=$('cp_fait');if(f)f.onchange=function(){A.fait[m]=f.checked;save();window.dispatchEvent(new Event('koweb-chiffres'))};
+  $('cp_add').onclick=function(){var t=$('cp_t').value,n=$('cp_n').value.trim()||tnom(t);A.cpt.push({id:'cp'+Date.now().toString(36),type:t,nom:n,solde:$('cp_s').value.trim()===''?'':num($('cp_s').value),vers:num($('cp_v').value),env:(TYPES.filter(function(x){return x[0]===t})[0]||[])[2]||'sec'});save();rCpt()};
+  box.querySelectorAll('[data-k]').forEach(function(x){x.onchange=function(){var c=A.cpt.filter(function(y){return y.id===x.dataset.c})[0];if(!c)return;var k=x.dataset.k;c[k]=(k==='solde'||k==='vers')?(x.value.trim()===''?'':num(x.value)):x.value;save();rCpt()}});
+  box.querySelectorAll('[data-cdel]').forEach(function(b){b.onclick=function(){if(!b.dataset.s){b.dataset.s=1;b.textContent='Sûre ?';return}A.cpt=A.cpt.filter(function(c){return c.id!==b.dataset.cdel});save();rCpt()}});
+}
+window.addEventListener('koweb-chiffres',function(){if(!sec.hidden)rCpt()});
+setTimeout(function(){window.dispatchEvent(new Event('koweb-chiffres'))},0);
+})();
+</script>
+<style>.cpno{background:#FFF8F2;border:1px solid #F6C9A6;border-radius:12px;padding:12px 14px;font:14px/1.5 'Karla',sans-serif;margin:6px 0}.cprep #cp_sal{border:1px solid #D7DEDC;border-radius:9px;padding:9px 10px;font:15px 'Karla',sans-serif;width:220px}.cpsec .objn{display:flex;align-items:baseline;gap:10px;margin-top:10px}.cpsec .objn b{font:600 22px 'Poppins',sans-serif}.cpsec .objn span{color:#5E6F70}.cpsec .objn em{margin-left:auto;font-style:normal;font-weight:700;color:#3B6D11}.cprep{border-color:#B5D4F4}.cpdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.cpm{font:14px 'Karla',sans-serif}.cpm.ok{color:#3B6D11;font-weight:700}.cpm.warn{color:#B4510E}.cpfait{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font:600 14px 'Karla',sans-serif;cursor:pointer}.cpfait input{width:17px;height:17px;accent-color:#6566D6}.cpin{border:1px solid #D7DEDC;border-radius:8px;padding:6px 8px;font:14px 'Karla',sans-serif;max-width:220px}.cpin.r{text-align:right;width:120px}.cpadd{margin-top:14px}</style>
+<script>
+(function(){
+/* Mes mots de passe : coffre perso/pro, classé par ordre alphabétique (uniquement avec le mot de passe de l'appli activé) */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function sa(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim()}
+var K='koweb-mdp',M;try{M=JSON.parse(localStorage.getItem(K))}catch(e){}M=M||{};M.l=M.l||[];
+function save(){try{localStorage.setItem(K,JSON.stringify(M))}catch(e){}}
+var pv=$('v-param'),pt=pv&&pv.querySelector('.pt');if(!pt)return;
+var bx=document.createElement('div');bx.className='pbox';
+bx.innerHTML='<div class="pbt">🔑 Mes mots de passe</div><p class="phelp">Tous tes identifiants pro et perso, rangés par ordre alphabétique.</p><div class="prow"><span class="pbtn" id="md_open">🔑 Ouvrir mes mots de passe</span></div>';
+var after=$('p_mdp')||pt;after.insertAdjacentElement(after===pt?'afterend':'afterend',bx);
+var sec=document.createElement('section');sec.className='view';sec.id='v-mdp';sec.hidden=true;
+sec.innerHTML='<div class="soon param"><span class="kback" id="md_back">← Paramètres</span><h3 class="pt">🔑 Mes mots de passe</h3><div id="md_c"></div></div>';
+pv.parentNode.insertBefore(sec,pv.nextSibling);
+var SECU=[['','✕','Aucune'],['iphone','📱','Mots de passe iPhone'],['app','🔐','Appli d\'authentification'],['sms','💬','Code par SMS'],['mail','✉️','Code par e-mail'],['cle','🔑','Clé de sécurité']];function secu(v){return SECU.filter(function(s){return s[0]===(v||'')})[0]||SECU[0]}
+var gear=$('gear'),Q='',VOIR={},EDIT=null;
+$('md_open').onclick=function(){document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-mdp'});rMdp();window.scrollTo(0,0)};
+$('md_back').onclick=function(){if(gear)gear.click()};
+function copie(t,el){navigator.clipboard.writeText(t).then(function(){var o=el.textContent;el.textContent='✓ Copié';setTimeout(function(){el.textContent=o},1200)})}
+function ligne(x){
+  if(EDIT===x.id)return '<tr class="mded"><td colspan="6"><div class="chrow">'+champs(x)+'<span class="chadd" data-mok="'+x.id+'">Enregistrer</span><span class="chdel" data-mx="1">Annuler</span></div></td></tr>';
+  var u=(x.url||'').trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
+  return '<tr><td><b>'+esc(x.nom)+'</b>'+(u?' <a class="mdl" href="'+esc(u)+'" target="_blank" rel="noopener" title="Ouvrir le site">↗</a>':'')+(x.note?'<br><small class="cls">'+esc(x.note)+'</small>':'')+'</td>'+
+   '<td>'+(x.id_?'<span class="mdv">'+esc(x.id_)+'</span> <span class="mdc" data-cp="id" data-m="'+x.id+'">Copier</span>':'')+'</td>'+
+   '<td>'+(x.pw?'<span class="mdv mdpw">'+(VOIR[x.id]?esc(x.pw):'••••••••')+'</span> <span class="mdc" data-voir="'+x.id+'">'+(VOIR[x.id]?'Cacher':'Voir')+'</span> <span class="mdc" data-cp="pw" data-m="'+x.id+'">Copier</span>':'')+'</td>'+
+   '<td>'+(function(){var s=secu(x.sec);return '<span class="mdsec'+(s[0]?'':' non')+'" title="'+esc(s[2])+'">'+s[1]+(s[0]?' '+esc(s[2]):'')+'</span>'})()+'</td><td class="r"><span class="mdc" data-ed="'+x.id+'">Modifier</span> <span class="chdel" data-md="'+x.id+'">Supprimer</span></td></tr>';
+}
+function champs(x){x=x||{};return '<label>Catégorie<select class="ns mdi" data-f="cat"><option value="pro"'+(x.cat!=='perso'?' selected':'')+'>Pro</option><option value="perso"'+(x.cat==='perso'?' selected':'')+'>Perso</option></select></label>'+
+  '<label class="wide">Nom<input class="ns mdi" data-f="nom" value="'+esc(x.nom||'')+'" placeholder="Ex. : Canva"></label>'+
+  '<label>Identifiant<input class="ns mdi" data-f="id_" value="'+esc(x.id_||'')+'" placeholder="E-mail ou pseudo" autocomplete="off"></label>'+
+  '<label>Mot de passe<input class="ns mdi" data-f="pw" value="'+esc(x.pw||'')+'" autocomplete="off"></label>'+
+  '<label>Lien<input class="ns mdi" data-f="url" value="'+esc(x.url||'')+'" placeholder="Facultatif"></label>'+
+  '<label>Double sécurité<select class="ns mdi" data-f="sec">'+SECU.map(function(s){return '<option value="'+s[0]+'"'+((x.sec||'')===s[0]?' selected':'')+'>'+s[1]+' '+s[2]+'</option>'}).join('')+'</select></label>'+
+  '<label class="wide">Note<input class="ns mdi" data-f="note" value="'+esc(x.note||'')+'" placeholder="Facultatif"></label>'}
+function lit(root){var o={};root.querySelectorAll('.mdi').forEach(function(i){o[i.dataset.f]=i.value.trim()});return o}
+function rMdp(){
+  var box=$('md_c');if(!box)return;
+  if(!(window.KCOFFRE&&KCOFFRE.actif())){box.innerHTML='<div class="pbox"><p class="phelp">🔒 Pour ranger tes mots de passe ici, active d\'abord <b>le mot de passe de l\'appli</b> (Paramètres → Mon mot de passe). Comme ça, ils sont chiffrés et personne ne peut les lire sans lui.</p></div>';return}
+  var q=sa(Q),L=M.l.filter(function(x){return !q||sa(x.nom+' '+x.id_+' '+x.url+' '+x.note).indexOf(q)>=0});
+  function bloc(cat,tit){var T=L.filter(function(x){return (x.cat||'pro')===cat}).sort(function(a,b){return a.nom.localeCompare(b.nom,'fr',{sensitivity:'base'})});
+    return '<div class="chtab"><div class="chft">'+tit+' <small class="cls">('+T.length+')</small></div>'+(T.length?'<table><tr><th>Nom</th><th>Identifiant</th><th>Mot de passe</th><th>Double sécurité</th><th></th></tr>'+T.map(ligne).join('')+'</table>':'<p class="chvide">'+(q?'Rien ne correspond à ta recherche.':'Aucun mot de passe pour l\'instant.')+'</p>')+'</div>'}
+  var h='<div class="srch mds"><span>🔍</span><input class="ns sq" id="md_q" placeholder="Chercher (Canva, QuickBooks…)" value="'+esc(Q)+'" autocomplete="off"></div>';
+  h+=bloc('pro','💼 Pro')+bloc('perso','🏡 Perso');
+  h+='<div class="chform" id="md_new"><div class="chft">Ajouter un mot de passe</div><div class="chrow">'+champs({})+'<span class="chadd" id="md_add">Ajouter</span></div></div>';
+  h+='<div class="chform"><div class="chft">Importer un fichier (CSV)</div><div class="chrow"><label>Ranger dans<select class="ns" id="md_ic"><option value="pro">Pro</option><option value="perso">Perso</option></select></label><label class="chimp">⬆ Choisir le fichier CSV<input type="file" accept=".csv,text/csv" class="ns" id="md_if" hidden></label></div><span class="chimsg" id="md_im"></span><small class="chh">Le fichier doit avoir une ligne de titres (par exemple « name, url, username, password, notes », comme l\'export de Dropbox Passwords). Les doublons (même nom et même identifiant) ne sont pas ajoutés deux fois.</small></div>';
+  box.innerHTML=h;
+  var qi=$('md_q');qi.oninput=function(){Q=qi.value;var p=qi.selectionStart;rMdp();var n=$('md_q');n.focus();n.setSelectionRange(p,p)};
+  $('md_add').onclick=function(){var o=lit($('md_new'));if(!o.nom){$('md_new').querySelector('[data-f=nom]').classList.add('bad');return}o.id='md'+Date.now().toString(36);M.l.push(o);save();rMdp()};
+  box.querySelectorAll('[data-cp]').forEach(function(b){b.onclick=function(){var x=M.l.filter(function(y){return y.id===b.dataset.m})[0];copie(b.dataset.cp==='pw'?x.pw:x.id_,b)}});
+  box.querySelectorAll('[data-voir]').forEach(function(b){b.onclick=function(){VOIR[b.dataset.voir]=!VOIR[b.dataset.voir];rMdp()}});
+  box.querySelectorAll('[data-ed]').forEach(function(b){b.onclick=function(){EDIT=b.dataset.ed;rMdp()}});
+  box.querySelectorAll('[data-mx]').forEach(function(b){b.onclick=function(){EDIT=null;rMdp()}});
+  box.querySelectorAll('[data-mok]').forEach(function(b){b.onclick=function(){var o=lit(b.closest('tr')),x=M.l.filter(function(y){return y.id===b.dataset.mok})[0];Object.keys(o).forEach(function(k){x[k]=o[k]});EDIT=null;save();rMdp()}});
+  box.querySelectorAll('[data-md]').forEach(function(b){b.onclick=function(){if(!b.dataset.s){b.dataset.s=1;b.textContent='Sûre ?';return}M.l=M.l.filter(function(y){return y.id!==b.dataset.md});save();rMdp()}});
+  $('md_if').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){
+    try{var L2=csv(t.replace(/^﻿/,'')),H=L2[0].map(sa),ix=function(){for(var i=0;i<arguments.length;i++){var k=H.indexOf(arguments[i]);if(k>=0)return k}return -1};
+      var iN=ix('name','nom','title','titre','site','service','account'),iU=ix('url','website','lien','login_uri','adresse'),iI=ix('username','login','identifiant','user','email','e-mail','login_username'),iP=ix('password','mot de passe','mdp','login_password','pass'),iO=ix('notes','note','extra','commentaire','comments');
+      if(iP<0&&iI<0)throw 0;var n=0,dj=0,cat=$('md_ic').value;
+      L2.slice(1).forEach(function(r){var nom=(r[iN]||'').trim()||(r[iU]||'').replace(/^https?:\/\/(www\.)?/,'').split('/')[0];if(!nom&&!r[iP])return;
+        var o={id:'md'+Date.now().toString(36)+n,cat:cat,nom:nom||'Sans nom',url:iU>=0?(r[iU]||'').trim():'',id_:iI>=0?(r[iI]||'').trim():'',pw:iP>=0?(r[iP]||''):'',note:iO>=0?(r[iO]||'').trim():''};
+        if(M.l.some(function(x){return sa(x.nom)===sa(o.nom)&&sa(x.id_)===sa(o.id_)})){dj++;return}M.l.push(o);n++});
+      save();rMdp();$('md_im').textContent='✓ '+n+' mot'+(n>1?'s':'')+' de passe importé'+(n>1?'s':'')+(dj?' · '+dj+' déjà présent'+(dj>1?'s':''):'')+'. Supprime maintenant le fichier CSV de ton ordinateur : il n\'est pas protégé.'}
+    catch(x){$('md_im').textContent='⚠️ Je ne reconnais pas les colonnes de ce fichier. Envoie-moi juste la première ligne (les titres), sans les mots de passe.'}});e.target.value=''};
+}
+function csv(t){var d=[';',',','\t'].map(function(c){return [c,(t.split('\n')[0].split(c).length)]}).sort(function(a,b){return b[1]-a[1]})[0][0];var L=[],r=[],c='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"'&&c==='')q=true;else if(ch===d){r.push(c);c=''}else if(ch==='\n'){r.push(c.replace(/\r$/,''));L.push(r);r=[];c=''}else c+=ch}if(c||r.length){r.push(c);L.push(r)}return L}
+})();
+</script>
+<style>.mdsec{font:600 13px 'Karla',sans-serif;color:#0F6E56;white-space:nowrap}.mdsec.non{color:#A32D2D;font-size:15px}.mds{max-width:520px;margin:0 0 14px;display:flex;align-items:center;gap:8px;border:1px solid #D7DEDC;border-radius:999px;padding:9px 16px;background:#fff}.mds input{border:0;outline:0;flex:1;font:15px 'Karla',sans-serif;background:transparent}.mdv{font:14px 'Karla',sans-serif}.mdpw{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em}.mdc{font:600 12.5px 'Karla',sans-serif;color:#6566D6;cursor:pointer;margin-left:6px}.mdl{color:#6566D6;text-decoration:none;font-weight:700}.mded td{background:#F7F6FE}.mdi{border:1px solid #D7DEDC;border-radius:8px;padding:7px 9px;font:14px 'Karla',sans-serif}</style>
+<script>
+(function(){
+/* Bouton veille : verrouille l'appli (le mot de passe est redemandé) */
+var env=document.getElementById('a_env');if(!env)return;
+var b=document.createElement('span');b.id='a_veille';b.setAttribute('role','button');b.title='Verrouiller (mettre en veille)';b.textContent='⏻';
+env.insertAdjacentElement('afterend',b);
+b.onclick=function(){
+  if(window.KCOFFRE&&KCOFFRE.actif()){KCOFFRE.verrouille();return}
+  var g=document.getElementById('gear');if(g)g.click();
+  setTimeout(function(){var m=document.getElementById('p_mdp');if(m){m.scrollIntoView({behavior:'smooth',block:'center'});var x=document.getElementById('m_msg');if(x)x.textContent='Active d\'abord ton mot de passe : le bouton ⏻ pourra ensuite verrouiller ton tableau de bord.'}},50);
+};
+})();
+</script>
+<style>#a_veille{position:absolute;top:18px;right:92px;width:56px;height:56px;border-radius:16px;background:#3C3489;color:#fff;display:flex;align-items:center;justify-content:center;font:700 26px/1 'Karla',sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(60,52,137,.25)}#a_veille:hover{background:#26215C}</style>
+<style>.chres{border-color:#C3C4EE}.chresv{display:flex;flex-direction:column;gap:2px;padding:6px 14px;border-left:3px solid #6566D6}.chresv span{font:600 12px 'Karla',sans-serif;color:#5E6F70;text-transform:uppercase;letter-spacing:.04em}.chresv b{font:600 22px 'Poppins',sans-serif}.chresv small{color:#5E6F70}</style>
+<style>.chres .cpfait{flex-direction:row!important;align-items:center;align-self:center;gap:8px}.cpsec .objbar{height:10px;background:#EEF1F0;border-radius:999px;overflow:hidden;margin:8px 0}.cpsec .objbar i{display:block;height:100%;background:linear-gradient(90deg,#6566D6,#3B6D11);border-radius:999px}</style>
+<script>
+(function(){
+/* Colonne : « Mes produits » (formations + outils) et « Mes chiffres » avec onglets Pro / Perso */
+function hd(t){return [].slice.call(document.querySelectorAll('#sideF .sh')).filter(function(h){return h.textContent.trim()===t})[0]}
+var hf=hd('Mes formations'),ho=hd('Mes outils');
+if(hf){hf.querySelector('.st').textContent='Mes produits';if(ho){var lf=hf.nextElementSibling,lo=ho.nextElementSibling;if(lo){[].slice.call(lo.children).forEach(function(c){lf.appendChild(c)});lo.remove()}ho.remove()}}
+var hp=hd('Mon perso'),hc=hd('Mes chiffres');if(!hc)return;var lc=hc.nextElementSibling;
+if(hp){var lp=hp.nextElementSibling;if(lp){[].slice.call(lp.children).forEach(function(c){c.dataset.perso='1';lc.appendChild(c)});lp.remove()}hp.remove()}
+var tabs=document.createElement('div');tabs.className='chtabs';tabs.innerHTML='<span data-t="pro">💼 Pro</span><span data-t="perso">🏡 Perso</span>';
+hc.insertAdjacentElement('afterend',tabs);
+var cur;try{cur=localStorage.getItem('koweb-chtab')}catch(e){}cur=cur==='perso'?'perso':'pro';
+function aff(t){cur=t;try{localStorage.setItem('koweb-chtab',t)}catch(e){}tabs.querySelectorAll('[data-t]').forEach(function(s){s.classList.toggle('on',s.dataset.t===t)});[].slice.call(lc.children).forEach(function(c){c.style.display=(!!c.dataset.perso)===(t==='perso')?'':'none'})}
+tabs.querySelectorAll('[data-t]').forEach(function(s){s.onclick=function(){aff(s.dataset.t)}});aff(cur);
+})();
+</script>
+<style>.chtabs{display:flex;gap:6px;margin:2px 0 10px}.chtabs span{flex:1;text-align:center;border:1px solid #D7DEDC;border-radius:999px;padding:6px 8px;font:600 13px 'Karla',sans-serif;color:#5E6F70;cursor:pointer;background:#fff}.chtabs span.on{background:#6566D6;border-color:#6566D6;color:#fff}</style>
 </body></html>
