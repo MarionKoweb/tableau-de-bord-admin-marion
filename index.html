@@ -3046,7 +3046,7 @@ var b=document.querySelector('#v-nl .nlban');if(b)monte(b,'newsletter');
 <script>
 (function(){
 /* Version affichée sous la date (heure de ton ordinateur) */
-var V='2026-12-06T23:20:00Z';
+var V='2026-12-08T11:00:00Z';
 var c=document.querySelector('#hd .clk');if(!c)return;
 var d=new Date(V),t=isNaN(d)?V:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).replace(':','h');
 var s=document.createElement('div');s.className='kver';s.textContent='Version du '+t;c.insertAdjacentElement('afterend',s);
@@ -3513,6 +3513,99 @@ if(env){env.onclick=ouvre;env.title='Ouvrir ma boîte SAV (webmail IONOS)';var c
 if(window.KW&&KW.go){var g0=KW.go;KW.go=function(k){if(k==='adm'){ouvre();return}return g0.apply(this,arguments)}}
 })();
 </script>
+
+<script>
+(function(){
+/* Ma semaine : semaine type répétée chaque semaine + tâches mensuelles + dates limites de Mes rappels */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var acc=document.querySelector('#b [data-p="acc"]');if(!acc)return;
+var after=acc.querySelector('.duo3');if(!after)return;
+var box=document.createElement('div');box.className='box smbox';box.id='sem_box';after.insertAdjacentElement('afterend',box);
+var K='koweb-sem',S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}S=S||{};S.done=S.done||{};
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+/* j : 1=lundi … 5=vendredi · p : am/pm · n : semaine du mois (1 = la semaine dont le lundi tombe du 1 au 7) */
+var CAT={pub:['#7D7EE1','#F1F0FF'],cre:['#ff751f','#FFF4EA'],cli:['#0995ae','#E6F6F8'],adm:['#8A8FA3','#F3F4F2'],pro:['#3B9C3F','#EAF3DE'],mo:['#C9A227','#FFFBEA']};
+var TPL=[
+ {id:'boost',j:1,p:'am',c:'pub',t:'💰 Booster mon meilleur post'},
+ {id:'nlr',j:1,p:'am',c:'cre',t:'✍️ Rédiger la newsletter',s:'publication jeudi 8h'},
+ {id:'fact',j:1,p:'am',c:'adm',t:'🧾 Factures, e-mails, SAV'},
+ {id:'prod1',j:1,p:'pm',c:'pro',t:'🎓 Mes produits & formations'},
+ {id:'reel',j:2,p:'am',c:'pub',t:'Publication 11h50 · 🎬 Réel Insta'},
+ {id:'tour1',j:2,p:'am',c:'mo',t:'🎥 Tournage vidéo longue',n:[1],tag:'1re semaine du mois'},
+ {id:'cli2',j:2,p:'pm',c:'cli',t:'👩‍💻 Mes clientes'},
+ {id:'crea',j:3,p:'am',c:'cre',t:'✍️ Créer mes posts',s:'accroches, légendes, visuels Canva',n:[1,3],tag:'1re et 3e semaine'},
+ {id:'treel',j:3,p:'am',c:'mo',t:'🎬 Tourner mes réels du mois',n:[2],tag:'2e semaine du mois'},
+ {id:'compta',j:3,p:'pm',c:'adm',t:'🧮 Comptabilité',n:[1],tag:'1re semaine du mois'},
+ {id:'decoupe',j:3,p:'pm',c:'mo',t:'✂️ Découper la vidéo en réels',n:[2],tag:'2e semaine du mois'},
+ {id:'nl',j:4,p:'am',c:'pub',t:'Publication 8h · ✉️ Newsletter',s:'Le coin café'},
+ {id:'tour2',j:4,p:'am',c:'mo',t:'🎥 Tournage vidéo longue',n:[1],tag:'1re semaine du mois'},
+ {id:'ytl',j:4,p:'am',c:'mo',t:'Publication 11h · ▶️ Vidéo longue YouTube',n:[2],tag:'2e semaine du mois'},
+ {id:'post',j:4,p:'am',c:'pub',t:'Publication 11h50 · 📷 Post Insta'},
+ {id:'cli4',j:4,p:'pm',c:'cli',t:'👩‍💻 Mes clientes'},
+ {id:'short',j:5,p:'am',c:'pub',t:'▶️ Short YouTube',s:'le réel du mardi recyclé'},
+ {id:'welc',j:5,p:'am',c:'pub',t:'👋 Message de bienvenue',s:'aux nouvelles abonnées'},
+ {id:'prod5',j:5,p:'pm',c:'pro',t:'🎓 Mes produits & formations'},
+ {id:'mont',j:5,p:'pm',c:'mo',t:'🎞️ Monter la vidéo longue',n:[1],tag:'1re semaine du mois'}];
+var JN=['Lundi','Mardi','Mercredi','Jeudi','Vendredi'],MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function lundi(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());var w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x}
+var DEC=0;
+function echeances(){var L=[];try{var C=JSON.parse(localStorage.getItem('koweb-cc'))||{};(C.ech||[]).forEach(function(x){if(x.d)L.push({d:x.d,t:x.t})})}catch(e){}return L}
+/* Stories : boîte à questions fixe le mercredi, les 3 autres se placent au choix (1 fois chacune par semaine) */
+var STY={cou:'🎬 Coulisses',ast:'💡 Conseil / astuce',ven:'🛍️ Séquence vente'};S.st=S.st||{};
+var MENU=null;function ferme(){if(MENU){MENU.remove();MENU=null}}
+document.addEventListener('click',function(e){if(MENU&&!MENU.contains(e.target)&&!e.target.closest('[data-sty]'))ferme()});
+function r(){
+  ferme();var l0=lundi(new Date());l0.setDate(l0.getDate()+DEC*7);var jours=[];for(var i=0;i<5;i++){var d=new Date(l0);d.setDate(l0.getDate()+i);jours.push(d)}
+  var auj=iso(new Date()),E=echeances(),fin=new Date(l0);fin.setDate(l0.getDate()+4);
+  var tot=0,ok=0;
+  var h='<div class="smh"><b>🗓️ Ma semaine</b><span class="smnav"><button data-sm="-1">‹</button><span>'+jours[0].getDate()+' '+MO[jours[0].getMonth()]+' → '+fin.getDate()+' '+MO[fin.getMonth()]+'</span><button data-sm="1">›</button>'+(DEC?'<button data-sm="0" class="smt">Cette semaine</button>':'')+'</span><span class="smc" id="sm_cnt"></span></div><div class="smg"><div></div>'+jours.map(function(d){return '<div class="smd'+(iso(d)===auj?' auj':'')+'">'+JN[(d.getDay()+6)%7]+' <small>'+d.getDate()+'</small></div>'}).join('');
+  var wk=iso(jours[0]),W=S.st[wk]||{};
+  h+='<div class="sml">📱 Story</div>';
+  jours.forEach(function(d,k){var ds=iso(d),c='<div class="smcell smst'+(ds===auj?' auj':'')+'">';
+    if(k===2){var key=ds+'|stq',f=!!S.done[key];tot++;if(f)ok++;
+      c+='<label class="smt2 smsy'+(f?' fait':'')+'"><input type="checkbox" data-smk="'+key+'"'+(f?' checked':'')+'><span><b>📦 Boîte à questions</b> <i class="smlock">🔒 fixe</i><small>sur mes produits</small></span></label>'}
+    else if(W[k]){var key2=ds+'|st'+W[k],f2=!!S.done[key2];tot++;if(f2)ok++;
+      c+='<div class="smt2 smsy'+(f2?' fait':'')+'"><input type="checkbox" data-smk="'+key2+'"'+(f2?' checked':'')+'><span data-sty="'+k+'" class="smch"><b>'+STY[W[k]]+'</b> <i class="smed">changer</i></span></div>'}
+    else c+='<button class="smadd" data-sty="'+k+'">+ Choisir ma story</button>';
+    h+=c+'</div>'});
+  ['am','pm'].forEach(function(p){
+    h+='<div class="sml">'+(p==='am'?'Matin':'Après-midi')+'</div>';
+    jours.forEach(function(d,k){var nth=Math.ceil(jours[0].getDate()/7),ds=iso(d);
+      var T=TPL.filter(function(x){return x.j===k+1&&x.p===p&&(!x.n||x.n.indexOf(nth)>=0)});
+      var c='<div class="smcell'+(ds===auj?' auj':'')+'">';
+      if(p==='am')E.forEach(function(e){if(e.d===ds){c+='<div class="smt2 smdl">⏰ <b>Date limite</b> · '+esc(e.t)+'</div>'}});
+      T.forEach(function(x){var key=ds+'|'+x.id,f=!!S.done[key],cc=CAT[x.c];tot++;if(f)ok++;
+        c+='<label class="smt2'+(f?' fait':'')+'" style="border-left-color:'+cc[0]+';background:'+cc[1]+'"><input type="checkbox" data-smk="'+key+'"'+(f?' checked':'')+'><span><b>'+esc(x.t)+'</b>'+(x.tag?' <i class="smtag">'+esc(x.tag)+'</i>':'')+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</span></label>'});
+      h+=c+'</div>'})});
+  h+='</div><div class="smleg"><span><i style="background:#7D7EE1"></i>Publier</span><span><i style="background:#ff751f"></i>Créer</span><span><i style="background:#0995ae"></i>Clientes</span><span><i style="background:#8A8FA3"></i>Admin</span><span><i style="background:#3B9C3F"></i>Produits</span><span><i style="background:#C9A227"></i>1 fois par mois</span><span><i style="background:#D23B3B"></i>Date limite</span><span><i style="background:#E1306C"></i>Story</span></div>';
+  box.innerHTML=h;$('sm_cnt').textContent=ok+'/'+tot+' fait'+(ok>1?'es':'');
+  box.querySelectorAll('[data-sm]').forEach(function(b){b.onclick=function(){var v=+b.dataset.sm;DEC=v===0?0:DEC+v;r()}});
+  box.querySelectorAll('[data-sty]').forEach(function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();ferme();
+    var k=+b.dataset.sty,pris={};Object.keys(W).forEach(function(x){if(+x!==k)pris[W[x]]=1});
+    var m=document.createElement('div');m.className='smmenu';
+    m.innerHTML=Object.keys(STY).map(function(t){return pris[t]?'':'<button data-t="'+t+'"'+(W[k]===t?' class="on"':'')+'>'+STY[t]+'</button>'}).join('')+(W[k]?'<button data-t="" class="smvid">Retirer</button>':'');
+    if(!m.querySelector('[data-t]:not(.smvid)')&&!W[k])m.innerHTML='<p>Les 3 stories sont déjà placées cette semaine.</p>';
+    b.closest('.smcell').appendChild(m);MENU=m;
+    m.querySelectorAll('[data-t]').forEach(function(x){x.onclick=function(ev){ev.stopPropagation();var ancien=W[k];if(x.dataset.t)W[k]=x.dataset.t;else delete W[k];if(ancien)delete S.done[iso(jours[k])+'|st'+ancien];S.st[wk]=W;if(!Object.keys(W).length)delete S.st[wk];save();r()}})}});
+  box.querySelectorAll('[data-smk]').forEach(function(c){c.onchange=function(){if(c.checked)S.done[c.dataset.smk]=1;else delete S.done[c.dataset.smk];save();r()}});
+}
+r();
+document.querySelectorAll('.puce').forEach(function(p){p.addEventListener('click',function(){setTimeout(r,0)})});
+})();
+</script>
+<style>.smbox{margin:14px 0}.smh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}.smh>b{font:600 18px 'Poppins',sans-serif}.smnav{display:inline-flex;align-items:center;gap:6px;font:600 14px 'Karla',sans-serif}.smnav button{border:1px solid #D7DEDC;background:#fff;border-radius:8px;min-width:28px;height:28px;cursor:pointer;color:#4B47C9;font:600 14px 'Karla',sans-serif}.smnav .smt{padding:0 10px}.smc{margin-left:auto;font:600 13px 'Karla',sans-serif;color:#3B6D11}
+.smg{display:grid;grid-template-columns:84px repeat(5,minmax(0,1fr));gap:6px}.smd{font:700 12.5px 'Karla',sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#4B47C9;text-align:center;padding:6px;background:#EEEFFF;border-radius:10px}.smd.auj{background:#7D7EE1;color:#fff}.smd small{font-size:12px;opacity:.8}
+.sml{font:700 11.5px 'Karla',sans-serif;color:#5E6F70;text-transform:uppercase;display:flex;align-items:center;justify-content:flex-end;padding-right:6px}
+.smcell{background:#fff;border:1px solid #E6E6F2;border-radius:12px;padding:6px;min-height:64px;display:flex;flex-direction:column;gap:5px}.smcell.auj{border-color:#7D7EE1;box-shadow:0 0 0 1px #7D7EE1}
+.smt2{display:flex;gap:6px;align-items:flex-start;border-radius:8px;padding:5px 7px;font:13px/1.3 'Karla',sans-serif;border-left:4px solid #999;cursor:pointer}.smt2 input{margin-top:2px;accent-color:#7D7EE1}.smt2 small{display:block;color:#5E6F70;font-size:11.5px}.smt2.fait{opacity:.5}.smt2.fait b{text-decoration:line-through}
+.smtag{font:700 10px 'Karla',sans-serif;font-style:normal;background:#C9A227;color:#fff;border-radius:99px;padding:1px 6px;white-space:nowrap}.smdl{background:#FCEBEB;border-left-color:#D23B3B;color:#A32D2D;cursor:default}
+.smsy{border-left-color:#E1306C;background:#FDEEF4}.smlock{white-space:nowrap;font:700 10px 'Karla',sans-serif;font-style:normal;background:#E1306C;color:#fff;border-radius:99px;padding:1px 6px}.smed{font:600 11px 'Karla',sans-serif;font-style:normal;color:#B02A5B;text-decoration:underline}.smch{cursor:pointer}
+.smst{position:relative;min-height:44px}.smadd{border:1.5px dashed #E8A3BE;background:#fff;color:#B02A5B;border-radius:8px;padding:7px;font:600 12.5px 'Karla',sans-serif;cursor:pointer}.smadd:hover{background:#FDEEF4}
+.smmenu{position:absolute;z-index:30;top:100%;left:0;right:0;margin-top:4px;background:#fff;border:1px solid #E8A3BE;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;display:flex;flex-direction:column;gap:4px}.smmenu button{border:0;background:#FDEEF4;border-radius:7px;padding:7px 8px;text-align:left;font:600 13px 'Karla',sans-serif;cursor:pointer;color:#2B3A3B}.smmenu button.on{background:#E1306C;color:#fff}.smmenu .smvid{background:#F3F4F2;color:#5E6F70}.smmenu p{margin:4px;font:12.5px 'Karla',sans-serif;color:#5E6F70}
+.smleg{display:flex;flex-wrap:wrap;gap:6px 16px;font:12.5px 'Karla',sans-serif;color:#5E6F70;margin-top:10px}.smleg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media(max-width:900px){.smg{grid-template-columns:1fr}.sml{justify-content:flex-start}}</style>
 
 <script>
 (function(){
