@@ -3136,7 +3136,7 @@ var b=document.querySelector('#v-nl .nlban');if(b)monte(b,'newsletter');
 <script>
 (function(){
 /* Version affichée sous la date (heure de ton ordinateur) */
-var V='2026-12-09T10:44:00Z';
+var V='2026-12-09T12:27:00Z';
 var c=document.querySelector('#hd .clk');if(!c)return;
 var d=new Date(V),t=isNaN(d)?V:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).replace(':','h');
 var s=document.createElement('div');s.className='kver';s.textContent='Version du '+t;c.insertAdjacentElement('afterend',s);
@@ -3422,14 +3422,14 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function sa(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim()}
 var K='koweb-mdp',M;try{M=JSON.parse(localStorage.getItem(K))}catch(e){}M=M||{};M.l=M.l||[];
 function save(){try{localStorage.setItem(K,JSON.stringify(M))}catch(e){}}
-var CATS=[['pro','💼 Pro'],['perso','🏡 Perso'],['irlande','🇮🇪 Irlande'],['client','👥 Clients']],IRLRX=/ros\.ie|revenue|\bcro\b|cro\.ie|mygov|welfare\.ie|gov\.ie|\bpps\b|core\.cro/i;
+var CATS=[['pro','💼 Pro'],['perso','🏡 Perso'],['reseaux','📱 Réseaux sociaux'],['email','✉️ Adresses e-mail'],['irlande','🇮🇪 Irlande'],['client','👥 Clients']],IRLRX=/ros\.ie|revenue|\bcro\b|cro\.ie|mygov|welfare\.ie|gov\.ie|\bpps\b|core\.cro/i;
 function estIrl(x){return IRLRX.test((x.nom||'')+' '+(x.url||''))}
 if(!M.mailMig){M.l.forEach(function(x){if(!x.mail&&/@/.test(x.id_||'')){x.mail=x.id_;x.id_=''}});M.mailMig=1;save()}
 if(!M.irlMig){M.l.forEach(function(x){if((x.cat||'pro')==='pro'&&estIrl(x))x.cat='irlande'});M.irlMig=1;save()}
 window.KMDP={liste:function(c){return M.l.filter(function(x){return (x.cat||'pro')===c}).sort(function(a,b){return a.nom.localeCompare(b.nom,'fr',{sensitivity:'base'})})},ouvre:function(){var b=$('md_open');if(b)b.click()}};
 var pv=$('v-param'),pt=pv&&pv.querySelector('.pt');if(!pt)return;
 var bx=document.createElement('div');bx.className='pbox';
-bx.innerHTML='<div class="pbt">🔑 Mes mots de passe</div><p class="phelp">Tous tes identifiants pro, perso, Irlande et clients, rangés par ordre alphabétique.</p><div class="prow"><span class="pbtn" id="md_open">🔑 Ouvrir mes mots de passe</span></div>';
+bx.innerHTML='<div class="pbt">🔑 Mes mots de passe</div><p class="phelp">Tous tes identifiants pro, perso, réseaux sociaux, adresses e-mail, Irlande et clients, rangés par ordre alphabétique.</p><div class="prow"><span class="pbtn" id="md_open">🔑 Ouvrir mes mots de passe</span></div>';
 var after=$('p_mdp')||pt;after.insertAdjacentElement(after===pt?'afterend':'afterend',bx);
 var sec=document.createElement('section');sec.className='view';sec.id='v-mdp';sec.hidden=true;
 sec.innerHTML='<div class="soon param"><span class="kback" id="md_back">← Paramètres</span><h3 class="pt">🔑 Mes mots de passe</h3><div id="md_c"></div></div>';
